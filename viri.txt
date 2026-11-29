@@ -90,3 +90,6 @@ Evolving NoSQL Databases Without Downtime
 Exploring CQRS and Event Sourcing: A journey into high scalability, availability, and maintainability with Windows Azure
 Understanding database schema evolution: A case study
 
+
+Pojasnilo Malyi & Serdyuk
+Pregled citirajočih člankov: kdaj si iskal, s katerimi poizvedbami in koliko člankov si pregledal.
