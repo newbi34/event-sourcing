@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: eventstore-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:?Copy .env.example to .env and set DB_NAME}
+      POSTGRES_USER: ${DB_USER:?Copy .env.example to .env and set DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env and set DB_PASSWORD}
+    ports:
+      - "${DB_PORT:?Copy .env.example to .env and set DB_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
