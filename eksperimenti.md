@@ -66,15 +66,17 @@ Osnovna konfiguracija eksperimenta:
 
 | Parameter | Vrednost |
 |---|---:|
-| Število agregatov | 10.000 |
+| Število agregatov | min(10.000; (10^7) / E) |
 | Število dogodkov na agregat | 100 |
 | Skupno število dogodkov | 1.000.000 |
-| Število verzij sheme | 3 |
+| Število verzij sheme | 4 |
 | Format dogodkov | JSON |
 | Število ponovitev |  10 + 3 (ogrevanje) |
 | Porazdelitev dostopa | Enakomerna in Zipf (s = 1) |
 
 Za eksperimente, ki preučujejo vpliv dolžine toka dogodkov, se bo število dogodkov spreminjalo neodvisno od osnovne konfiguracije.
+
+Za konfiguracijo z dolžino toka E je število agregatov N = min(10.000; floor(10^7 / E)), tako da skupno število dogodkov ne preseže 10^7. Pri E = 100, 1.000, 5.000 in 10.000 to pomeni največ 10.000, 10.000, 2.000 oziroma 1.000 agregatov. Pri H1 in H7 se za meritve uporabi naključni vzorec 1.000 agregatov, izbran s fiksnim semenom. Pri H4 se uporabi vzorec N_H4 = min(1.000; floor(10^7 / (1,5·E))) agregatov, da skupno število dogodkov ostane pod omejitvijo tudi pri največji dolžini toka; pri E = 10.000 je to 666 agregatov.
 
 Dogodki bodo predstavljeni v enotnem formatu JSON. Transformacije bodo izvedene nad deserializiranim JSON-drevesom, pri čemer bodo vse strategije uporabljale enak postopek deserializacije.
 
@@ -104,7 +106,7 @@ Določa število zaporednih transformacij, potrebnih za pretvorbo dogodka v tren
 |---|---:|
 | V1 | 0 |
 | V2 | 3 |
-| V3 | 10 |
+| V3 | 9 |
 
 Nivo V1 predstavlja osnovni primer brez upcastinga. Vsi dogodki so že v trenutni verziji sheme.
 
@@ -122,17 +124,22 @@ Ta faktor določa, kolikokrat v povprečju dostopamo do agregatov glede na njiho
 
 R = # dostopov / # agregatov
 
-Pri 10.000 agregatih uporabimo naslednje nivoje:
+Za H3 se uporabi 10.000 agregatov. Nivoji R in analitično ocenjeni deleži agregatov, prebranih vsaj enkrat, so:
 
-| Nivo | Število dostopov | Razmerje R |
-|---|---:|---:|
-| R1 | 1.000 | 0,1 |
-| R2 | 10.000 | 1 |
-| R3 | 50.000 | 5 |
-| R4 | 100.000 | 10 |
-| R5 | 1.000.000 | 100 |
+| Porazdelitev | R | Število dostopov | Delež agregatov, prebranih vsaj enkrat |
+|---|---:|---:|---:|
+| Enakomerna | 0,1 | 1.000 | 9,5 % |
+| Enakomerna | 0,5 | 5.000 | 39 % |
+| Enakomerna | 1 | 10.000 | 63 % |
+| Enakomerna | 3 | 20.000 | 95 % |
+| Enakomerna | 10 | 100.000 | 100 % |
 
-Pri razmerju R = 0,1 bo dostopano le do manjšega dela agregatov. Pri R = 1 bo število dostopov enako številu agregatov, pri višjih razmerjih pa bo veliko agregatov dostopanih večkrat.
+| Zipf (s = 1) | 0,1 | 1.000 | 5,1 % |
+| Zipf (s = 1) | 1 | 10.000 | 28 % |
+| Zipf (s = 1) | 10 | 100.000 | 86 % |
+| Zipf (s = 1) | 100 | 1.000.000 | 100 % |
+
+Deleži so zaokrožene analitične ocene pri 10.000 agregatih. Uporabljeni nivoji so R = 0,1/0,25/0,5/1/2/5/10 za enakomerno porazdelitev in R = 0,1/1/10/100 za Zipfovo porazdelitev.
 
 Ta faktor je posebej pomemben za primerjavo lazy transformation z ostalimi strategijami.
 
@@ -176,7 +183,7 @@ Ta faktor se uporablja pri primerjavi weak schema in versioned events.
 | Nivo | Število verzij |
 |---|---:|
 | G1 | 1 |
-| G2 | 3 |
+| G2 | 4 |
 | G3 | 10 |
 
 Pri versioned events bo vsaka verzija zahtevala ustrezen handler. Pri weak schema bo preverjena združljivost med različnimi oblikami dogodkov.
@@ -191,7 +198,7 @@ Pri versioned events bo vsaka verzija zahtevala ustrezen handler. Pri weak schem
 - Čas obnove projekcije (vse strategije)
 - Čas migracije (vse strategije)
 - Čas deserializacije (vse strategije)
-- Čas transformacije (lazy-trnsformation, copy-and-transform)
+- Čas transformacije (upcasting, lazy-transformation, copy-and-transform)
 - Čas prvega branja (lazy-transformation)
 - P95 zakasnitve (vse strategije)
 - Čas na dogodek (vse strategije)
@@ -232,9 +239,11 @@ Te metrike bodo uporabljene kot dopolnilna ocena kompleksnosti implementacije in
 
 **Raziskovalno vprašanje: RQ2**
 
-Upcasting povečuje čas rekonstrukcije agregata sorazmerno s številom dogodkov in dolžino verige transformacij. Pri enakem številu dogodkov je dodatna zakasnitev približno linearno odvisna od števila transformacijskih korakov. Predvidevam, da posamezen transformacijski korak povzroči dodatno zakasnitev med 0,1 in 1 µs na dogodek.
+Upcasting povečuje čas rekonstrukcije agregata sorazmerno s številom dogodkov in dolžino verige transformacij. Pri enakem številu dogodkov je dodatna zakasnitev približno linearno odvisna od števila transformacijskih korakov. Predvidevamo, da posamezen transformacijski korak povzroči dodatno zakasnitev med 0,1 in 1 µs na dogodek.
 
 Upcaster dela nad deserializiranim JSON drevesom. Čas deserializacije je izmerjen ločeno od časa transformacije.
+
+Vsak korak verige obdela vsak dogodek, ne glede na njegov tip, na primer s spremembo ovojnice ali dodajanjem atributa, ki velja za vse tipe. Delež dogodkov, ki se pretvarjajo, je parameter eksperimenta (p). Za H1 je p = 100 %, da se strošek koraka ne razredči. Pri realnih sistemih je ta delež praviloma manjši, kar je treba upoštevati pri posploševanju rezultatov.
 
 **Metrike:**
 - Čas rekonstrukcije brez upcastinga.
@@ -248,7 +257,9 @@ Upcaster dela nad deserializiranim JSON drevesom. Čas deserializacije je izmerj
 
 Hipoteza je podprta, če:
 1. Izmerjeni naklon regresijskega modela znaša med 0,1 in 1 µs na dogodek na transformacijski korak.
-2. Linearni regresijski model med številom transformacijskih korakov in dodatnim časom rekonstrukcije doseže R^2 > 0,90.
+2. JMH meritve pri 0, 1, 3, 6 in 9 korakih pokažejo linearno zvezo med številom korakov in dodatnim časom (R^2 > 0,90). Pet nivojev omogoča smiselnejšo oceno regresije kot samo tri točke.
+
+Meritve od začetka do konca pri 0, 3 in 9 korakih preverijo, ali se trend pokaže tudi pri rekonstrukciji celotnega sistema; iz teh treh točk se ne uveljavlja samostojen prag R^2.
 
 Osnovni primer predstavlja rekonstrukcija toka, v katerem so vsi dogodki že v zadnji verziji sheme.
 
@@ -257,6 +268,8 @@ Osnovni primer predstavlja rekonstrukcija toka, v katerem so vsi dogodki že v z
 **Raziskovalno vprašanje: RQ3**
 
 Copy-and-transform ima zaradi začetne migracije višji začetni strošek kot upcasting, vendar omogoča hitrejše nadaljnje branje. Po določenem številu polnih rekonstrukcij agregatov postane njegov skupni strošek nižji. Točka preloma se zmanjšuje z večanjem dolžine verige transformacij.
+
+Primerjava H2 uporablja samo verigi dolžine 3 in 9 pri strategijah upcasting in copy-and-transform. V1 nima dodatnega stroška upcastinga, zato pri njem ni točke preloma in se uporabi kot osnovni primer za izračun dodatnega stroška.
 
 **Metrike:**
 - Čas začetne migracije.
@@ -288,6 +301,8 @@ Polno predvajanje je definirano kot rekonstrukcija vseh agregatov iz celotne zgo
 
 Pri neenakomerni porazdelitvi dostopa do agregatov (Zipfova porazdelitev) ima lazy transformation nižji skupni strošek kot copy-and-transform in upcasting, saj se transformirajo samo agregati, do katerih dejansko dostopamo. Pri enakomerni porazdelitvi dostopa se njegova prednost zmanjša ali izgine.
 
+V H3 se v shrambo dogodkov ne dodajajo novi dogodki. Pri primerjavi z upcastingom se dodatni strošek upcastinga na branje napove iz pilotnih meritev. Pri 100 dogodkih in 3 korakih znaša njegova začetna ocena 30–300 µs na branje (100 × 3 × 0,1–1 µs). Prvo branje pri lazy transformation stane M_L; predvideno število branj do izenačenja z upcastingom je n* = ceil(M_L / ΔT_U), kjer je ΔT_U izmerjeni dodatni strošek upcastinga na branje. M_L in ΔT_U se ocenita v pilotnih meritvah, napoved pa se primerja z izmerjenim številom branj posameznega agregata.
+
 **Metrike:**
 - Skupni čas izvajanja.
 - Čas začetne migracije.
@@ -312,9 +327,11 @@ Primerjajo se vse tri strategije:
 Uporabita se enakomerna porazdelitev in Zipfova porazdelitev s parametrom s=1, pri različnih razmerjih števila dostopov proti številu agregatov.
 
 Hipoteza je podprta, če:
-1. Lazy transformation doseže nižji skupni strošek kot preostali strategiji pri Zipfovi porazdelitvi.
+1. Pri Zipfovi porazdelitvi lazy transformation doseže nižji skupni strošek kot preostali strategiji pri R ≤ 3. Pri višjih R se izmeri in poroča, pri kateri vrednosti njegova prednost izgine.
 2. Se njena prednost zmanjša pri enakomerni porazdelitvi.
 3. Pri enakomerni porazdelitvi lazy transformation izgubi prednost pred copy-and-transform pri razmerju (R) med 2 in 3.
+
+za točko 3. se izmeri točko preloma in poroča zadnji testirani nivo R s prednostjo in prvi nivo brez nje.
 
 Posebej se preveri vpliv razmerja med številom dostopov in številom agregatov. Pri velikem številu dostopov se postopoma transformira vedno več agregatov, zaradi česar lahko prednost lazy transformation izgine.
 
@@ -324,7 +341,9 @@ Posebej se preveri vpliv razmerja med številom dostopov in številom agregatov.
 
 Uporaba posnetkov zmanjša razliko v času rekonstrukcije agregatov med upcastingom in copy-and-transform, saj je treba obdelati samo dogodke, ki nastanejo po zadnjem posnetku.
 
-Če je posnetek ustvarjen vsakih (S) dogodkov, je pričakovano povprečno število dogodkov po zadnjem posnetku približno (S/2), namesto celotnega toka z (E) dogodki. Zato predvidevamo, da se razlika v času rekonstrukcije med upcastingom in copy-and-transform zmanjša približno za faktor: F = 2E / S
+Za H4 se dolžine tokov za vzorec N_H4 agregatov generirajo enakomerno in neodvisno v intervalu [0,5·E; 1,5·E], tako da je pričakovana povprečna dolžina E. Vzorec se izbere s fiksnim semenom. Pri ostalih hipotezah dolžine tokov ostanejo fiksne. Če je S < E, je zaradi porazdelitve dolžin pričakovano povprečno število dogodkov po zadnjem posnetku približno S/2. Zato je pričakovani faktor zmanjšanja razlike v času rekonstrukcije med upcastingom in copy-and-transform F = Δt brez posnetka / Δt s posnetkom = 2E / S. S0 (brez posnetkov) je osnovni primer in se zanj F ne izračuna.
+
+Pri aktivnih posnetkih (S > 0) se kombinacije, pri katerih je S ≥ E, izločijo. Pri E = 100 ostane samo S0; pri E = 1.000 ostanejo S0, S1 in S2; pri E = 10.000 ostanejo vsi štirje nivoji. To je skupaj 8 veljavnih kombinacij E–S.
 
 Posnetki ne odpravijo potrebe po obdelavi celotne zgodovine dogodkov pri obnovi projekcije.
 
@@ -356,7 +375,6 @@ Primerjata se upcasting in copy-and-transform pri naslednjih konfiguracijah:
 
 Hipoteza je podprta, če:
 1. Izmerjeni faktor zmanjšanja razlike v času rekonstrukcije od napovedanega faktorja odstopa za največ 50 %.
-2. Posnetki ne povzročijo primerljivega zmanjšanja časa obnove projekcije.
 
 Ob spremembi sheme stanja agregata se stari posnetki zavržejo in ponovno zgradijo. Čas invalidacije in ponovne izgradnje posnetkov se meri ločeno in prišteje začetnemu strošku migracije. Čas običajne rekonstrukcije agregatov se meri šele po končani ponovni izgradnji posnetkov.
 
@@ -366,46 +384,46 @@ Ob spremembi sheme stanja agregata se stari posnetki zavržejo in ponovno zgradi
 
 Pri razcepu dogodka (1→N) lahko upcasting izvede transformacijo brez ohranjanja dodatnega stanja med dogodki.
 
-Pri združevanju dogodkov (N→1) mora upcaster ohranjati dodatno stanje, kar poveča porabo pomnilnika in lahko povzroči dodatno zakasnitev. Pričakujemo, da bo copy-and-transform pri združevanju dogodkov učinkovitejši z vidika zakasnitve rekonstrukcije in dodatnega delovnega pomnilnika.
+Pri združevanju dogodkov (N→1) mora upcaster ohranjati dodatno stanje, kar lahko poveča zakasnitev rekonstrukcije. Copy-and-transform isto logiko združevanja izvede med migracijo, ne pa ob branju. H5a primerja zakasnitev branja po migraciji, H5b pa največje število dogodkov v medpomnilniku pri obeh strategijah.
 
 Pri združevanju se dogodki povezujejo z enakim identifikatorjem logične spremembe (changeId). Velikost okna (W) določa največjo razdaljo med zaporednima pozicijama dogodkov v toku, ki ju je še dovoljeno združiti. Uporabijo se vrednosti (W = 2, 4, 8, 16).
+
+Pri H5 se zakasnitev po migraciji primerja med upcastingom in copy-and-transform. Copy-and-transform pri branju ne transformira dogodkov, ne glede na vrsto spremembe; njegovo migracijsko trajanje se poroča ločeno in ni del primerjave časa branja.
 
 Če ustreznega para ni mogoče najti znotraj določenega okna ali do konca toka, se dogodek obravnava kot nepopoln par. migracija agregata se označi kot neuspešna, izvorni tok ostane nespremenjen, transformirani tok pa se označi kot neuspešno migriran. Osnovni scenarij bo vseboval pravilno oblikovane pare.
 
 **H5a – Vpliv združevanja na zakasnitev**
 
-Pri združevanju dogodkov (N→1) se zaradi iskanja ustreznih parov in ohranjanja stanja poveča čas transformacije pri upcastingu. Predvidevamo, da se razlika v zakasnitvi med upcastingom in copy-and-transform povečuje z večanjem transformacijskega okna (W).
+H5a preverja, ali je razlika v času rekonstrukcije po migraciji med upcastingom in copy-and-transform pri združevanju (T4) večja kot pri razcepu (T3) ter ali se ta razlika pri T4 povečuje z večanjem okna W. Označimo ΔT3 = T_upcasting,T3 − T_copy,T3 in ΔT4(W) = T_upcasting,T4(W) − T_copy,T4(W).
 
 **Metrike:**
 - Čas transformacije.
 - Čas rekonstrukcije agregata.
-- Čas migracije.
+- Čas migracije (poroča se ločeno od časa branja).
 - P95 zakasnitev rekonstrukcije.
 - Velikost transformacijskega okna.
 
 **Odločitveno pravilo:**
 
 Hipoteza je podprta, če:
-1. Se čas transformacije pri upcastingu povečuje z večanjem velikosti okna (W).
-2. Je pri združevanju dogodkov zakasnitev rekonstrukcije pri copy-and-transform nižja kot pri upcastingu za vsaj eno od uporabljenih velikosti okna.
+1. Je ΔT4(W) večji od ΔT3.
+2. ΔT4(W) narašča z večanjem W.
 
-Rezultati se analizirajo za vsako velikost okna posebej.
+Čas rekonstrukcije pri copy-and-transform se meri po zaključeni migraciji. Rezultati se analizirajo za vsako velikost okna posebej.
 
 **H5b – Vpliv združevanja na porabo pomnilnika**
 
-Pri združevanju dogodkov (N→1) mora upcaster začasno hraniti dogodke, ki še nimajo ustreznega para. Predvidevamo, da se največja poraba pomnilnika povečuje z velikostjo transformacijskega okna (W), saj lahko večje okno zahteva hkratno hranjenje večjega števila dogodkov.
+Pri združevanju dogodkov (N→1) se pari določijo z changeId in se ne prekrivajo. Združeni dogodek se postavi na mesto prvega dogodka para, zato je treba do prihoda drugega hraniti prvi dogodek in vse vmesne dogodke. Pri oknu W je tako največ W dogodkov v medpomnilniku. Copy-and-transform pri migraciji uporabi isto logiko združevanja in isti medpomnilnik, vendar ga izvede enkrat; upcasting ga uporabi med rekonstrukcijo branja.
 
 **Metrike:**
-- Največja poraba pomnilnika med transformacijo.
-- Velikost medpomnilnika.
-- Število hkrati shranjenih dogodkov.
-- Dodatna poraba pomnilnika glede na osnovni primer.
+- Največje število dogodkov v medpomnilniku, zabeleženo s števcem v kodi.
+- Velikost medpomnilnika in sprememba porabe Java heapa, poročani samo, če presegata šum med ponovitvami.
 
 **Odločitveno pravilo:**
 
 Hipoteza je podprta, če:
-1. Se največja poraba pomnilnika pri upcastingu povečuje z večanjem velikosti okna (W).
-2. Je največja poraba pomnilnika pri copy-and-transform nižja kot pri upcastingu pri združevanju dogodkov.
+1. Števec potrdi, da največje število medpomnjenih dogodkov narašča z W in ne preseže W.
+2. Za isto W je največje število medpomnjenih dogodkov pri copy-and-transform med migracijo enako kot pri upcastingu med rekonstrukcijo.
 
 Rezultati se interpretirajo ločeno za zakasnitev in porabo pomnilnika.
 
@@ -431,13 +449,15 @@ Primerjajo se različne vrste sprememb:
 3. Razcep dogodka (1→N).
 4. Združevanje dogodkov (N→1).
 
-Za versioned events se spreminja tudi število verzij (G1, G3, G10).
+Za versioned events se spreminja tudi število verzij (G1, G2, G3).
 
 Hipoteza je podprta, če:
-1. Dodajanje neobveznega atributa pri weak schema ne zahteva transformacije zgodovinskih dogodkov in povzroči zanemarljiv dodatni čas branja glede na osnovni primer.
+1. Dodajanje neobveznega atributa pri weak schema ne zahteva transformacije zgodovinskih dogodkov in povzroči največ 5 % dodatnega časa branja glede na osnovni primer.
 2. Versioned events pri 10 podprtih verzijah povzroči največ 5 % dodatnega časa rekonstrukcije glede na osnovni primer.
-3. Upcasting pri 10 verzijah povzroči dodatno zakasnitev, ki je skladna z napovedjo iz H1. Pri zaporednih transformacijah med 10 verzijami se pričakuje 9 transformacijskih korakov na dogodek.
+3. Upcasting pri 10 verzijah povzroči dodatno zakasnitev, ki je skladna z napovedjo iz H1. Prehod skozi 10 zaporednih verzij zahteva 9 transformacijskih korakov na dogodek, zato se rezultat primerja z devet-koračno meritvijo H1.
 4. Naklon rasti števila vrstic kode (LOC) glede na število podprtih verzij je pri versioned events večji kot pri upcastingu.
+
+Pri T2, T3 in T4 weak schema spremembe ne podpira, zato je iz teh primerjav izločena; ne izvaja se niti njen pravilnostni test. Kvantitativna primerjava weak schema z drugimi strategijami se izvede pri T1.
 
 ### H7 – priporočilo Overeem et al. (2021)
 
@@ -445,28 +465,34 @@ Hipoteza je podprta, če:
 
 Overeem et al. (2021) priporočajo, da se v zgodnjih fazah razvoja sistema uporabljata predvsem weak schema in versioned events, medtem ko se upcasting in copy-and-transform uvedeta ob večji količini zgodovinskih podatkov oziroma večjem številu sprememb sheme.
 
-Predvidevamo, da imata v zgodnji fazi razvoja sistema (do 3 verzije dogodkov in do 500 dogodkov na agregat) weak schema in versioned events najnižji skupni strošek. V pozni fazi razvoja sistema (10 verzij dogodkov in najmanj 5.000 dogodkov na agregat) pa, da ima copy-and-transform najnižji skupni strošek zaradi nižjega stroška nadaljnjih rekonstrukcij.
+Predvidevamo, da imata v zgodnji fazi razvoja sistema (do 4 verzije dogodkov in do 500 dogodkov na agregat) weak schema in versioned events najnižji skupni strošek. V pozni fazi razvoja sistema (10 verzij dogodkov in najmanj 5.000 dogodkov na agregat) pa, da ima copy-and-transform najnižji skupni strošek zaradi nižjega stroška nadaljnjih rekonstrukcij.
+
+H7 primerja štiri strategije: weak schema, versioned events, upcasting in copy-and-transform. Da lahko sodeluje tudi weak schema, je vseh sprememb v zaporedju različic dodajanje neobveznih atributov; 3 različice vsebujejo 2 taka dodatka, 10 različic pa 9. Zaporedje ne vključuje preimenovanj, razcepov ali združevanj.
+
+Pri vseh konfiguracijah se meritve izvedejo na vzorcu 1.000 agregatov s fiksnim semenom.
 
 **Metrike**:
 
 - Začetni strošek migracije.
 - Čas rekonstrukcije agregatov.
 - Čas obnove projekcij.
-- Skupni čas izvajanja po več polnih rekonstrukcijah.
+- Skupni strošek kot funkcija števila polnih rekonstrukcij k.
 - Dodatna poraba prostora.
 - Število vrstic kode (LOC), namenjenih implementaciji strategije.
 
 **Odločitveno pravilo:**
 
 Za preverjanje hipoteze se uporabita dve skupini konfiguracij:
-1. zgodnja faza: do 3 verzije sheme in med 100 in 500 dogodkov.
+1. zgodnja faza: do 4 verzije sheme in med 100 in 500 dogodkov.
 2. pozna faza: 10 verzij sheme in med 5.000 in 10.000 dogodkov.
+
+Za strategijo s je skupni strošek po k polnih rekonstrukcijah C_s(k) = M_s + k · (R_s + P_s), kjer je M_s začetni strošek migracije, R_s čas rekonstrukcije agregatov, P_s pa čas obnove projekcij. Krivulje in presečišča se poročajo za k; za upcasting proti copy-and-transform se presečišče primerja tudi z napovedjo iz H2.
 
 Hipoteza je podprta, če:
 
-1. V zgodnji fazi razvoja sistema weak schema pri združljivih spremembah oziroma versioned events pri podpori več verzij dosežeta nižji skupni strošek kot strategije, ki zahtevajo transformacijo zgodovinskih dogodkov.
-2. V pozni fazi razvoja sistema copy-and-transform doseže najnižji skupni strošek med primerjanimi strategijami.
-3. Se ugotovljena prednost copy-and-transform v pozni fazi ujema z izmerjeno točko preloma iz H2.
+1. V zgodnji fazi razvoja sistema imata weak schema in versioned events nižji C_s(k) kot upcasting in copy-and-transform.
+2. V pozni fazi se copy-and-transform po izmerjenem presečišču izkaže za strategijo z najnižjim C_s(k).
+3. Presečišče med upcastingom in copy-and-transform v pozni fazi je skladno s točko preloma, izmerjeno v H2.
 
 ---
 
@@ -503,13 +529,15 @@ Tok dogodkov bo generiran sintetično. Predlagana porazdelitev tipov dogodkov je
 
 `AccountOpened` se pojavi samo enkrat v zgodovini posameznega agregata in je zato izjema od naključno generirane porazdelitve. Pri generiranju se najprej ustvari dogodek odprtja, nato pa se preostali dogodki razporedijo glede na navedene deleže, normalizirane na preostalo število dogodkov. Zaporedje dogodkov mora biti za vse strategije enako zato uporabimo seed.
 
-Stanje računa se izračuna iz dogodkov: začetno stanje določi `AccountOpened`, vplačila in dvigi pa ga spreminjajo. Status računa se spreminja z dogodkoma blokade in odblokade.
+Generator med ustvarjanjem dogodkov spremlja stanje in status računa ter upošteva domenska pravila. `MoneyWithdrawn` ustvari le za aktivni račun in za znesek, ki ne preseže trenutnega stanja; `AccountBlocked` ustvari le za aktiven račun, `AccountUnblocked` pa le za blokiranega. Če je predlagani tip dogodka v trenutnem stanju nedovoljen, generator ponovno izbere med dovoljenimi tipi po njihovih utežeh. Zato so deleži v tabeli ciljne uteži, dejanski deleži pa se lahko nekoliko razlikujejo in se zabeležijo.
+
+Stanje računa se izračuna iz dogodkov: `AccountOpened` določi začetno stanje, valuto in povezavo s stranko ter račun odpre v aktivnem statusu; valuta in povezava se v preostalem toku ne spreminjata. Vplačila in veljavni dvigi spreminjajo stanje, status pa se spreminja z dovoljenimi prehodi blokade in odblokade.
 
 ### 7.2 Razporeditev dogodkov za T3 in T4
 
 Za T3 se v zgodovini pojavi dogodek `AccountContactDetailsChanged`, ki vsebuje obe spremembi (e-poštni naslov in telefonsko številko). Pri transformaciji se ta dogodek nadomesti z dvema zaporednima dogodkoma: najprej `AccountEmailChanged`, nato `AccountPhoneChanged`. Oba nova dogodka ohranita povezavo z izvirnim dogodkom prek `sourceEventId` in skupnega `changeId`.
 
-Za T4 se dogodka `AccountHolderFirstNameChanged` in `AccountHolderLastNameChanged` generirata kot par, ki predstavlja eno logično spremembo imena. Oba imata enak `changeId` in sta v toku neposredno drug za drugim. Transformacija ju združi v en dogodek `AccountHolderNameChanged`, ki vsebuje `givenName` in `familyName` ter reference na oba izvorna dogodka. V eksperimentu se spreminja razdalja med dogodkoma oziroma velikost transformacijskega okna (2, 4, 8 in 16 dogodkov), vendar se par vedno identificira z `changeId`. Dogodkov z različnima `changeId` se nikoli ne sme združiti.
+Za T4 se dogodka `AccountHolderFirstNameChanged` in `AccountHolderLastNameChanged` v osnovnem toku generirata kot sosednji par, ki predstavlja eno logično spremembo imena. Oba imata enak `changeId`. V scenarijih H5 generator vstavi med par W − 1 drugih dogodkov, tako da sta njuni poziciji v toku oddaljeni W; uporabljene vrednosti so W = 2, 4, 8 in 16. Vmesni dogodki spreminjajo polja, neodvisna od imena imetnika, pari pa se ne prekrivajo. Transformacija ju združi v en dogodek `AccountHolderNameChanged`, ki vsebuje `givenName` in `familyName` ter reference na oba izvorna dogodka. Združeni dogodek se postavi na mesto prvega dogodka para, zato transformacija do prihoda drugega dogodka medpomni prvi dogodek in vse vmesne dogodke, nato pa izpiše vmesne dogodke v prvotnem vrstnem redu. Par se določi izključno z `changeId`; dogodkov z različnima `changeId` se nikoli ne združi.
 
 ---
 
@@ -530,6 +558,8 @@ Naslednja konfiguracija je predlagana referenčna konfiguracija. Pred začetkom 
 | VM | Azure D4s_v5: 4 vCPU, 16 GiB RAM |
 | Disk | najmanj 64 GB SSD, zabeležiti prepustnost |
 
+Največja konfiguracija je omejena na 10^7 dogodkov. Ob grobi oceni 400–500 B na dogodek skupaj z indeksi to pomeni približno 4–5 GB za podatke in indekse. Med copy-and-transform, ko sočasno obstajata izvorni in ciljni zapis, je pričakovana zasedenost približno 8–10 GB. Po tej oceni 64-GB disk zadošča. Dejansko porabo je treba zabeležiti pri največji konfiguraciji.
+
 Različice v tabeli so ciljna izbira in ne nadomeščajo zapisa dejansko uporabljenih različic. Med vsemi primerjanimi strategijami morajo biti strojna oprema, JVM, konfiguracija podatkovne baze in način dostopa do podatkov enaki.
 
 ## 9. Način merjenja
@@ -538,7 +568,7 @@ Različice v tabeli so ciljna izbira in ne nadomeščajo zapisa dejansko uporabl
 
 Mikrobenčmarki posameznih operacij, kot sta upcasting in deserializacija, bodo izvedeni z JMH. Uporabijo se 3 forki, 5 ogrevalnih iteracij in 10 merjenih iteracij na fork. Rezultati se poročajo ločeno po operaciji. JMH se uporabi za izolacijo stroška kode, ne kot nadomestilo za meritve celotnega sistema.
 
-Meritve od začetka do konca (npr. migracija, rekonstrukcija agregatov in obnova projekcij) bodo imele najmanj 3 ogrevalne zagone in 10 merjenih ponovitev za vsako konfiguracijo. Ogrevalni zagoni se ne vključijo v statistiko. Če meritev vključuje gradnjo podatkovne baze ali začetni uvoz, se ta čas poroča ločeno od merjene operacije.
+Meritve od začetka do konca (npr. migracija, rekonstrukcija agregatov in obnova projekcij) bodo imele najmanj 3 ogrevalne zagone in 10 merjenih ponovitev za vsako konfiguracijo. Ogrevalni zagoni se ne vključijo v statistiko. Pravilnostni test se izvede zunaj merjenega časovnega intervala; njegov čas se ne prišteva času nobene operacije in se po potrebi poroča ločeno. Če meritev vključuje gradnjo podatkovne baze ali začetni uvoz, se tudi ta čas poroča ločeno od merjene operacije.
 
 ### 9.2 Pomnilnik
 
@@ -559,7 +589,7 @@ Za vsako konfiguracijo se poroča mediana desetih merjenih ponovitev in 95-% int
 
 ## 10. Pravilnostni test
 
-Po vsaki merjeni ponovitvi se izvede preverjanje pravilnosti. Vse strategije morajo za enak začetni tok dogodkov ustvariti identično končno stanje agregatov in identične rezultate projekcij.
+Po vsaki merjeni ponovitvi se izvede preverjanje pravilnosti zunaj merjenega časovnega intervala. Test se izvede samo za kombinacije strategije in vrste spremembe, ki jih strategija podpira. Weak schema je pri T2–T4 izločena iz primerjav in testa, ker teh sprememb ne podpira. Za vsako veljavno kombinacijo morajo strategije za enak začetni tok dogodkov ustvariti identično končno stanje agregatov in identične rezultate projekcij.
 
 Pravilnostni test vključuje:
 1. enak končna vrednost in status vsakega računa;
@@ -578,8 +608,8 @@ Za merjenje obnove projekcij bosta implementirani najmanj naslednji projekciji. 
 
 | Projekcija | Ključ | Vsebina | Dogodki, ki vplivajo nanjo |
 |---|---|---|---|
-| `AccountStateProjection` | `accountId` | Trenutno stanje računa: denarno stanje, valuta, status, `customerId`, e-pošta, telefon in ime imetnika | Vsi dogodki, ki spreminjajo stanje računa |
-| `CustomerAccountsProjection` | `customerId` | Seznam računov posamezne stranke in osnovni podatki o vsakem računu | `AccountOpened` ter dogodki, ki spremenijo povezavo računa s stranko |
+| `AccountStateProjection` | `accountId` | Trenutno stanje računa: denarno stanje, valuta, status, `customerId`, e-pošta, telefon in ime imetnika; valuta se določi ob odprtju in se ne spreminja | Vsi dogodki, ki spreminjajo stanje računa; valuta in `customerId` se prebereta iz `AccountOpened` |
+| `CustomerAccountsProjection` | `customerId` | Seznam računov posamezne stranke in osnovni podatki o vsakem računu | Samo `AccountOpened`, ki določi začetno povezavo računa s stranko |
 
 Obnova projekcije pomeni izbris oziroma ponastavitev projekcijske tabele in ponovno predvajanje vseh dogodkov v pravilnem vrstnem redu. Posnetki agregatov se pri obnovi projekcij ne uporabljajo.
 
@@ -589,12 +619,17 @@ Obnova projekcije pomeni izbris oziroma ponastavitev projekcijske tabele in pono
 
 Matrika je omejena na reprezentativne kombinacije faktorjev, ne na celoten kartezični produkt vseh nivojev. Tako se zmanjša število zagonov, hkrati pa vsaka hipoteza dobi konfiguracije, ki neposredno preverjajo njeno napoved. Za meritve od začetka do konca je predvidenih 3 ogrevalnih in 10 merjenih ponovitev na konfiguracijo. Število merjenih ponovitev v tabeli ne vključuje ogrevalnih zagonov.
 
-| Hipoteza | Konfiguracije | Št. konfiguracij | Merjene ponovitve / konfiguracijo | Št. merjenih zagonov |
-|---|---|---:|---:|---:|
-| H1 | 5 dolžin toka (E1–E5) × 3 dolžine verige (V1–V3); JMH za upcasting in deserializacijo | 15 | 10 E2E; JMH: 3 forki × 10 merjenih iteracij | 150 E2E + 450 JMH-forkov |
-| H2 | 3 dolžine verige (V1–V3) × 2 strategiji (upcasting, copy-and-transform) | 6 | 10 | 60 |
-| H3 | 2 porazdelitvi (uniform, Zipf s=1) × 3 razmerja R (0,1; 1; 10) × 3 strategije | 18 | 10 | 180 |
-| H4 | 3 dolžine toka (100, 1.000, 10.000 dogodkov/agregat) × 4 intervali posnetkov × 2 strategiji | 24 | 10 | 240 |
-| H5 | T3: 2 strategiji; T4: 4 velikosti okna × 2 strategiji | 10 | 10 | 100 |
-| H6 | 3 števila verzij (1, 3, 10) × 2 strategiji (weak schema, versioned events) | 6 | 10 | 60 |
-| H7 | 2 števili verzij (3, 10) × 2 dolžini tokov (500, 5.000 dogodkov na agregat) × 3 strategije (weak schema, versioning, copy-and-transform) | 12 | 10 | 120 |
+Ocene trajanja so načrtovalske, ne izmerjene vrednosti. Predpostavljajo efektivno prepustnost 50.000 obdelanih dogodkov/s na ciljni VM in 10 s na JMH iteracijo. Vključujejo ogrevalne zagone, uvoz oziroma obnovo potrebnih podatkov in pravilnostne teste; testni čas ni del merjenih operacij. V ocene je vključen približno 20-% pribitek za pripravo, zapisovanje in variabilnost, ne vključujejo pa časa implementacije. Po pilotnem zagonu jih je treba posodobiti.
+
+| Hipoteza | Konfiguracije | Št. konfiguracij | Merjene ponovitve / konfiguracijo | Št. merjenih zagonov | Ocena trajanja (h) |
+|---|---|---:|---:|---:|---:|
+| RQ1 – osnovna primerjava | Osnovna konfiguracija, T1; vseh 5 strategij | 5 | 10 | 50 | 1 |
+| H1 | E2E: 5 dolžin toka (E1–E5) × 3 verige (0/3/9); JMH upcasting: 5 dolžin toka × 5 verig (0/1/3/6/9); JMH deserializacija: 5 dolžin toka | 15 E2E + 25 JMH upcasting + 5 JMH deserializacija | 10 E2E; JMH: 3 forki × 10 merjenih iteracij (in 5 ogrevalnih) | 150 E2E + 90 JMH-forkov (75 + 15) | 9 |
+| H2 | 2 dolžini verige (3/9) × 2 strategiji (upcasting, copy-and-transform); V1 je samo osnovni primer | 4 | 10 | 40 | 1 |
+| H3 | 11 kombinacij porazdelitve in R (7 enakomernih + 4 Zipfove) × 3 strategije | 33 | 10 | 330 | 34 |
+| H4 | Vzorec N_H4 agregatov s fiksnim semenom (1.000, razen pri E=10.000: 666); dolžine toka se generirajo enakomerno v [0,5·E; 1,5·E]; 8 veljavnih kombinacij E–S × 2 strategiji | 16 | 10 | 160 | 10 |
+| H5 | T3: 2 strategiji; T4: 4 velikosti okna × 2 strategiji | 10 | 10 | 100 | 2 |
+| H6 | 3 števila verzij (1, 3, 10) × 2 strategiji (weak schema, versioned events), pri T1 | 6 | 10 | 60 | 1 |
+| H7 | Vzorec 1.000 agregatov s fiksnim semenom; 2 števili verzij (3, 10) × 2 dolžini tokov (500, 5.000 dogodkov na agregat) × 4 strategije (weak schema, versioning, upcasting, copy-and-transform); samo dodajanje atributov | 16 | 10 | 160 | 7 |
+
+**Skupna ocenjena poraba časa: 65 ur.** To ustreza povprečno približno 9,3 ure na dan v obdobju 14.–20. 12. in je izvedljivo ob predpripravljeni implementaciji ter nočnih oziroma neprekinjenih zagonih. Za 40-urni delovni teden ocena ne zadošča; po pilotu je treba preveriti prepustnost in po potrebi zmanjšati obseg.
