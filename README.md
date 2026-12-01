@@ -46,8 +46,8 @@ pair's `changeId` and maximum event distance; an unmatched pair fails the upcast
 The generator accepts T4 windows 2, 4, 8, and 16.
 
 `UpcastingChain` applies registered upcasters in order and supports the specification's
-chain depths V1=0, V2=3, and V3=10. The specification defines the depths but does not
-define ten distinct schema transformations, so the ten-step chain must be supplied
+chain depths V1=0, V2=3, and V3=9. The specification defines the depths but does not
+define nine distinct schema transformations, so the nine-step chain must be supplied
 explicitly rather than filled with invented no-op migrations.
 
 To generate and store the experiment's default bank-account dataset (10,000 accounts,

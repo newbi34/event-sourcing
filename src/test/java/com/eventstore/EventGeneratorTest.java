@@ -1,7 +1,8 @@
-package com.example.eventstore;
+package com.eventstore;
 
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -14,9 +15,43 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EventGeneratorTest {
     @Test
-    void generatesSeededStreamsWithTheSpecifiedDistributionAndAdjacentNamePairs() {
-        GeneratedAggregate aggregate = EventGenerator.generateEvents(12345L, 1, 100)
-                .iterator().next();
+    void generatedStreamsRespectBankAccountDomainRules() {
+        GeneratedAggregate aggregate = EventGenerator.generateEvents(12345L, 1, 100).iterator().next();
+
+        NewEvent opened = aggregate.events().get(0);
+        BigDecimal balance = opened.data().get("initialBalance").decimalValue();
+        boolean blocked = false;
+
+        for (int i = 1; i < aggregate.events().size(); i++) {
+            NewEvent event = aggregate.events().get(i);
+            switch (event.eventType()) {
+                case "MoneyDeposited" ->
+                    balance = balance.add(event.data().get("amount").decimalValue());
+                case "MoneyWithdrawn" -> {
+                    BigDecimal amount = event.data().get("amount").decimalValue();
+                    assertFalse(blocked);
+                    assertTrue(amount.compareTo(balance) <= 0);
+                    balance = balance.subtract(amount);
+                }
+                case "AccountBlocked" -> {
+                    assertFalse(blocked);
+                    blocked = true;
+                }
+                case "AccountUnblocked" -> {
+                    assertTrue(blocked);
+                    blocked = false;
+                }
+                default -> {
+                }
+            }
+        }
+
+        assertTrue(balance.signum() >= 0);
+    }
+
+    @Test
+    void generatesSeededStreamsWithAValidDistributionAndAdjacentNamePairs() {
+        GeneratedAggregate aggregate = EventGenerator.generateEvents(12345L, 1, 100).iterator().next();
 
         assertEquals(100, aggregate.events().size());
         assertEquals("AccountOpened", aggregate.events().get(0).eventType());
@@ -26,17 +61,14 @@ class EventGeneratorTest {
             counts.merge(event.eventType(), 1L, Long::sum);
             assertEquals(1, event.version());
         }
-        assertEquals(Map.of(
-                "AccountOpened", 1L,
-                "MoneyDeposited", 35L,
-                "MoneyWithdrawn", 30L,
-                "AccountBlocked", 5L,
-                "AccountUnblocked", 5L,
-                "AccountContactDetailsChanged", 10L,
-                "AccountHolderFirstNameChanged", 7L,
-                "AccountHolderLastNameChanged", 7L), counts);
+        assertEquals(100L, counts.values().stream().mapToLong(Long::longValue).sum());
+        assertEquals(1L, counts.get("AccountOpened"));
+        // skip deposits, withdrawals, blocks and unblocks since their numbers might be altered to conform to domain rules 
+        assertEquals(10L, counts.get("AccountContactDetailsChanged"));
+        assertEquals(7L, counts.get("AccountHolderFirstNameChanged"));
+        assertEquals(7L, counts.get("AccountHolderLastNameChanged"));
 
-        Map<String, Integer> firstNamePositions = new HashMap<>();
+        Map<String, Integer> firstNamePositions = new HashMap<>(); 
         Map<String, Integer> lastNamePositions = new HashMap<>();
         for (int i = 1; i < aggregate.events().size(); i++) {
             NewEvent event = aggregate.events().get(i);

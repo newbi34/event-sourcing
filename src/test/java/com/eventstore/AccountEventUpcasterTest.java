@@ -1,4 +1,4 @@
-package com.example.eventstore;
+package com.eventstore;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -156,7 +156,7 @@ class AccountEventUpcasterTest {
         assertEquals(0, noUpcasting.depth());
         assertEquals(source, noUpcasting.upcast(source));
         assertEquals(3, UpcastingDepth.V2.transformationCount());
-        assertEquals(10, UpcastingDepth.V3.transformationCount());
+        assertEquals(9, UpcastingDepth.V3.transformationCount());
         assertThrows(IllegalArgumentException.class,
                 () -> UpcastingChain.forDepth(UpcastingDepth.V3, List.of()));
     }

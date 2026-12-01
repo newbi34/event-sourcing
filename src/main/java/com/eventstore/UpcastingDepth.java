@@ -1,9 +1,9 @@
-package com.example.eventstore;
+package com.eventstore;
 
 public enum UpcastingDepth {
     V1(0),
     V2(3),
-    V3(10);
+    V3(9);
 
     private final int transformationCount;
 

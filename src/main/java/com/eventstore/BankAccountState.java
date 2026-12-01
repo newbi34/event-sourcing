@@ -1,4 +1,4 @@
-package com.example.eventstore;
+package com.eventstore;
 
 import java.math.BigDecimal;
 import java.util.UUID;

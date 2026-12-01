@@ -1,4 +1,4 @@
-package com.example.eventstore;
+package com.eventstore;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 

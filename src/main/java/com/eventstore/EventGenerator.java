@@ -1,4 +1,4 @@
-package com.example.eventstore;
+package com.eventstore;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -124,7 +124,59 @@ public final class EventGenerator {
         while (nextSingleEvent < singleEvents.size()) {
             events.addAll(singleEvents.get(nextSingleEvent++));
         }
+        normalizeDomainEvents(events, openedData, random);
         return new GeneratedAggregate(aggregateId, events);
+    }
+
+    private static void normalizeDomainEvents(
+            List<NewEvent> events, ObjectNode openedData, SplittableRandom random) {
+        BigDecimal balance = openedData.get("initialBalance").decimalValue();
+        boolean blocked = false;
+
+        for (int i = 1; i < events.size(); i++) {
+            NewEvent event = events.get(i);
+            String eventType = event.eventType();
+
+            switch (eventType) {
+                case "MoneyDeposited" -> {
+                    balance = balance.add(event.data().get("amount").decimalValue());
+                }
+                case "MoneyWithdrawn" -> {
+                    BigDecimal amount = event.data().get("amount").decimalValue();
+                    if (!blocked && amount.compareTo(balance) <= 0) {
+                        balance = balance.subtract(amount);
+                    } else {
+                        events.set(i, depositEvent(random));
+                        balance = balance.add(events.get(i).data().get("amount").decimalValue());
+                    }
+                }
+                case "AccountBlocked" -> {
+                    if (!blocked) {
+                        blocked = true;
+                    } else {
+                        events.set(i, depositEvent(random));
+                        balance = balance.add(events.get(i).data().get("amount").decimalValue());
+                    }
+                }
+                case "AccountUnblocked" -> {
+                    if (blocked) {
+                        blocked = false;
+                    } else {
+                        events.set(i, depositEvent(random));
+                        balance = balance.add(events.get(i).data().get("amount").decimalValue());
+                    }
+                }
+                default -> {
+                }
+            }
+        }
+    }
+
+    private static NewEvent depositEvent(SplittableRandom random) {
+        ObjectNode data = OBJECT_MAPPER.createObjectNode()
+                .put("amount", randomAmount(random))
+                .put("currency", "EUR");
+        return new NewEvent("MoneyDeposited", 1, data);
     }
 
     private static int[] allocateSingleEvents(int eventCount) {

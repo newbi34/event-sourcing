@@ -1,4 +1,4 @@
-package com.example.eventstore;
+package com.eventstore;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
