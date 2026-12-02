@@ -1,4 +1,4 @@
-package com.eventstore;
+package com.eventstore.config;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;

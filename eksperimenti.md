@@ -548,7 +548,7 @@ Naslednja konfiguracija je predlagana referenčna konfiguracija. Pred začetkom 
 | Komponenta | Predlagana konfiguracija |
 |---|---|
 | Operacijski sistem | Ubuntu Server 24.04 LTS, 64-bit |
-| Java | OpenJDK 21 (zabeležiti natančno izdajo in build) |
+| Java | OpenJDK 26 (zabeležiti natančno izdajo in build) |
 | Gradilno orodje | Maven 3.9.x |
 | JSON knjižnica | Jackson Databind 2.18.x (zabeležiti natančno različico vseh Jackson modulov) |
 | Mikrobenčmarki | JMH 1.37 |

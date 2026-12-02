@@ -1,5 +1,7 @@
 target/
 .env
+results/h1-pilot/
+results/h1-components/
 
 # mvn wrapper
 mvnw*

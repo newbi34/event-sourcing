@@ -1,6 +1,7 @@
-package com.eventstore;
+package com.eventstore.account;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.eventstore.event.StoredEvent;
 
 import java.math.BigDecimal;
 import java.util.List;

@@ -1,6 +1,13 @@
-package com.eventstore;
+package com.eventstore.demo;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.eventstore.account.BankAccount;
+import com.eventstore.config.DatabaseConfig;
+import com.eventstore.event.NewEvent;
+import com.eventstore.event.StoredEvent;
+import com.eventstore.generator.EventGenerator;
+import com.eventstore.store.EventStore;
+import com.eventstore.upcasting.AccountEventUpcaster;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;

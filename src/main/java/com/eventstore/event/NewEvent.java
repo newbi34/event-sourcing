@@ -1,4 +1,4 @@
-package com.eventstore;
+package com.eventstore.event;
 
 import com.fasterxml.jackson.databind.JsonNode;
 

@@ -2,6 +2,16 @@ package com.eventstore;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.eventstore.account.BankAccount;
+import com.eventstore.account.BankAccountState;
+import com.eventstore.event.NewEvent;
+import com.eventstore.event.StoredEvent;
+import com.eventstore.generator.EventGenerator;
+import com.eventstore.generator.GeneratedAggregate;
+import com.eventstore.upcasting.AccountEventUpcaster;
+import com.eventstore.upcasting.UpcastingChain;
+import com.eventstore.upcasting.UpcastingDepth;
+import com.eventstore.upcasting.UpcastingException;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;

@@ -1,0 +1,81 @@
+Cost model (nanoseconds unless stated); source JMH runs:
+  H1 pilot:    results\h1-pilot\20261201T195801024Z\jmh-results.json
+  Components:  results\h1-components\20261202T142652933Z\jmh-results.json
+  Accepted JMH mode/unit: avgt / ns/op (validated for every selected result).
+  Fits use ordinary least squares on JMH point estimates; no interval propagation.
+
+Fitted rates:
+  In-memory base replay: 1,455.6 ns/aggregate + 766.47 ns/event (R2=1.0000)
+  Synthetic all-event upcast: 97.81 ns/event/step; fitted intercept -21,527.1 ns (intercept excluded from forecasts)
+  PostgreSQL read: 8,888,912 ns/stream + 3,391.29 ns/event (R2=0.9998)
+  PostgreSQL read+replay: 9,399,368 ns/stream + 3,299.56 ns/event (R2=0.9993)
+  PostgreSQL batch write: 22,286,638 ns/stream + 182,734.45 ns/event (R2=0.9995)
+
+H2 forecast: migration = PostgreSQL read + synthetic transform + batch write.
+    Break-even k = one-time copy migration / extra upcast cost per later replay.
+  depth=3, events=100: migration=0.050 s/aggregate, upcast premium=29,342 ns/replay, k*=1,697.8 replays
+  depth=9, events=100: migration=0.050 s/aggregate, upcast premium=88,027 ns/replay, k*=566.6 replays
+  Full H2 measurements: NOT AVAILABLE (no H2 end-to-end benchmark/result files).
+
+H3 forecast: 10,000 aggregates, 100 events each, 3 upcast steps.
+    Uniform unique-access fractions use the occupancy formula.
+    Zipf fractions are fixed inputs from eksperimenti.md, not recalculated here.
+    Copy migration reads, transforms and batch-writes all streams.
+    Lazy costs use first-read and subsequent evidence-hit component benchmarks.
+  distribution R   upcast(s)  copy-and-transform(s)  lazy(s)   predicted winner
+  uniform       0.1      9.759               507.904   75.935   upcasting
+  uniform      0.25     24.397               522.498  179.536   upcasting
+  uniform       0.5     48.793               546.821  329.091   upcasting
+  uniform         1     97.587               595.468  563.211   upcasting
+  uniform         2    195.173               692.761  881.481   upcasting
+  uniform         5    487.933               984.641 1,487.304   upcasting
+  uniform        10    975.867             1,471.107 2,369.706   upcasting
+  zipf          0.1      9.759               507.904   48.835   upcasting
+  zipf            1     97.587               595.468  347.332   upcasting
+  zipf           10    975.867             1,471.107 2,283.870   upcasting
+  zipf          100  9,758.667            10,227.499 18,178.996   upcasting
+  Full H3 measurements: NOT AVAILABLE (no access-distribution end-to-end benchmarks).
+
+H4 forecast: snapshot benefit depends on where reconstruction resumes.
+    Uniform position within a snapshot interval: expected tail is approximately S/2.
+    Final-state reconstruction: tail is E modulo S (assuming a snapshot at each S boundary).
+  E=100:
+    S=    0: baseline delta=88,027 ns (no snapshots)
+  E=1000:
+    S=  100: uniform-position factor=  20.0, expected-tail premium=44,014 ns; final-state tail=0 events (0 ns premium)
+    S=  500: uniform-position factor=   4.0, expected-tail premium=220,068 ns; final-state tail=0 events (0 ns premium)
+    S=    0: baseline delta=880,272 ns (no snapshots)
+  E=10000:
+    S=  100: uniform-position factor= 200.0, expected-tail premium=44,014 ns; final-state tail=0 events (0 ns premium)
+    S=  500: uniform-position factor=  40.0, expected-tail premium=220,068 ns; final-state tail=0 events (0 ns premium)
+    S= 1000: uniform-position factor=  20.0, expected-tail premium=440,136 ns; final-state tail=0 events (0 ns premium)
+    S=    0: baseline delta=8,802,725 ns (no snapshots)
+  Snapshot creation/rebuild cost is not included in these recurring-read estimates.
+  Full H4 measurements: NOT AVAILABLE (no snapshot benchmark/result files).
+
+H7 forecast: 1,000 aggregates; 3/10 versions => 2/9 upcast steps; P_s=0.
+    IMPORTANT: weak-schema/versioned-event costs use the baseline as an optimistic proxy; those strategy-specific costs are not measured.
+    Costs below omit projection rebuilds and implementation/space costs.
+  E=500, versions=3: base=11,049,150 ns/aggregate, upcast premium=97,808 ns/replay, copy migration=124,336,226 ns/aggregate, upcast/copy k*=1,271.2
+    k=   1: weak/versioned baseline proxy=11.049 s, upcasting=11.147 s, copy=135.385 s
+    k=  10: weak/versioned baseline proxy=110.492 s, upcasting=111.470 s, copy=234.828 s
+    k= 100: weak/versioned baseline proxy=1,104.915 s, upcasting=1,114.696 s, copy=1,229.251 s
+    k=1000: weak/versioned baseline proxy=11,049.150 s, upcasting=11,146.958 s, copy=11,173.486 s
+  E=500, versions=10: base=11,049,150 ns/aggregate, upcast premium=440,136 ns/replay, copy migration=124,678,555 ns/aggregate, upcast/copy k*=283.3
+    k=   1: weak/versioned baseline proxy=11.049 s, upcasting=11.489 s, copy=135.728 s
+    k=  10: weak/versioned baseline proxy=110.492 s, upcasting=114.893 s, copy=235.170 s
+    k= 100: weak/versioned baseline proxy=1,104.915 s, upcasting=1,148.929 s, copy=1,229.594 s
+    k=1000: weak/versioned baseline proxy=11,049.150 s, upcasting=11,489.286 s, copy=11,173.829 s
+  E=5000, versions=3: base=25,897,191 ns/aggregate, upcast premium=978,081 ns/replay, copy migration=962,782,315 ns/aggregate, upcast/copy k*=984.4
+    k=   1: weak/versioned baseline proxy=25.897 s, upcasting=26.875 s, copy=988.680 s
+    k=  10: weak/versioned baseline proxy=258.972 s, upcasting=268.753 s, copy=1,221.754 s
+    k= 100: weak/versioned baseline proxy=2,589.719 s, upcasting=2,687.527 s, copy=3,552.501 s
+    k=1000: weak/versioned baseline proxy=25,897.191 s, upcasting=26,875.272 s, copy=26,859.974 s
+  E=5000, versions=10: base=25,897,191 ns/aggregate, upcast premium=4,401,362 ns/replay, copy migration=966,205,596 ns/aggregate, upcast/copy k*=219.5
+    k=   1: weak/versioned baseline proxy=25.897 s, upcasting=30.299 s, copy=992.103 s
+    k=  10: weak/versioned baseline proxy=258.972 s, upcasting=302.986 s, copy=1,225.178 s
+    k= 100: weak/versioned baseline proxy=2,589.719 s, upcasting=3,029.855 s, copy=3,555.925 s
+    k=1000: weak/versioned baseline proxy=25,897.191 s, upcasting=30,298.554 s, copy=26,863.397 s
+  Full H7 measurements: NOT AVAILABLE (no four-strategy end-to-end benchmarks).
+
+Limitations: forecasts combine existing component JMH scores, extrapolate linear fits beyond some measured sizes, and omit variance propagation. The H3 Zipf fractions are fixed inputs. The H4 S/2 estimate assumes a uniform reconstruction position within a snapshot interval; final-state reconstruction has a different tail. H7 weak-schema/versioned-event costs are baseline proxies, not measured results. These forecasts are estimates, not experimental validation. Run end-to-end H2/H3/H4/H7 suites before drawing conclusions.

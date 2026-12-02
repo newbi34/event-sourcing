@@ -1,5 +1,6 @@
-package com.eventstore;
+package com.eventstore.upcasting;
 
+import com.eventstore.event.StoredEvent;
 import java.util.List;
 
 @FunctionalInterface

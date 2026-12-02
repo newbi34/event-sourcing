@@ -1,4 +1,4 @@
-package com.eventstore;
+package com.eventstore.upcasting;
 
 public final class UpcastingException extends RuntimeException {
     public UpcastingException(String message) {

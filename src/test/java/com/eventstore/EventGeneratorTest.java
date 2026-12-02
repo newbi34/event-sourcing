@@ -1,11 +1,18 @@
 package com.eventstore;
 
+import com.eventstore.event.NewEvent;
+import com.eventstore.generator.EventGenerator;
+import com.eventstore.generator.GeneratedAggregate;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -100,6 +107,25 @@ class EventGeneratorTest {
     }
 
     @Test
+    void samplesDistinctAggregatesRepeatablyFromTheConfiguredPopulation() {
+        List<GeneratedAggregate> firstSample = toList(
+                EventGenerator.generateSampleEvents(12345L, 100, 10, 5));
+        List<GeneratedAggregate> secondSample = toList(
+                EventGenerator.generateSampleEvents(12345L, 100, 10, 5));
+        Set<UUID> sampledIds = new HashSet<>();
+
+        assertEquals(firstSample, secondSample);
+        assertEquals(10, firstSample.size());
+        for (GeneratedAggregate aggregate : firstSample) {
+            assertEquals(5, aggregate.events().size());
+            assertTrue(sampledIds.add(aggregate.aggregateId()));
+        }
+
+        assertThrows(IllegalArgumentException.class,
+                () -> EventGenerator.generateSampleEvents(12345L, 5, 6, 5));
+    }
+
+    @Test
     void defaultConfigurationGeneratesOneMillionEvents() {
         long aggregateCount = 0;
         long eventCount = 0;
@@ -148,5 +174,14 @@ class EventGeneratorTest {
             maxDistance = Math.max(maxDistance, distance);
         }
         assertTrue(maxDistance > EventGenerator.DEFAULT_T4_WINDOW);
+    }
+
+    private static List<GeneratedAggregate> toList(
+            Iterable<GeneratedAggregate> aggregates) {
+        List<GeneratedAggregate> result = new java.util.ArrayList<>();
+        for (GeneratedAggregate aggregate : aggregates) {
+            result.add(aggregate);
+        }
+        return List.copyOf(result);
     }
 }

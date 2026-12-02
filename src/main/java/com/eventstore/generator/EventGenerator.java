@@ -1,11 +1,13 @@
-package com.eventstore;
+package com.eventstore.generator;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.eventstore.event.NewEvent;
 
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
@@ -70,6 +72,54 @@ public final class EventGenerator {
                 }
                 int aggregateIndex = nextAggregateIndex++;
                 return generateAggregate(seed, aggregateIndex, eventsPerAggregate, t4Window);
+            }
+        };
+    }
+
+    public static Iterable<GeneratedAggregate> generateSampleEvents(
+            long seed, int populationSize, int sampleSize, int eventsPerAggregate) {
+        if (populationSize < 0) {
+            throw new IllegalArgumentException("populationSize cannot be negative");
+        }
+        if (sampleSize < 0 || sampleSize > populationSize) {
+            throw new IllegalArgumentException(
+                    "sampleSize must be between zero and populationSize");
+        }
+        if (eventsPerAggregate < 1) {
+            throw new IllegalArgumentException("eventsPerAggregate must be at least 1");
+        }
+
+        int[] aggregateIndexes = new int[populationSize];
+        for (int i = 0; i < populationSize; i++) {
+            aggregateIndexes[i] = i;
+        }
+        SplittableRandom sampleRandom = new SplittableRandom(seed ^ 0xD1B54A32D192ED03L);
+        for (int i = 0; i < sampleSize; i++) {
+            int selectedIndex = sampleRandom.nextInt(i, populationSize);
+            int selectedAggregate = aggregateIndexes[selectedIndex];
+            aggregateIndexes[selectedIndex] = aggregateIndexes[i];
+            aggregateIndexes[i] = selectedAggregate;
+        }
+        Arrays.sort(aggregateIndexes, 0, sampleSize);
+
+        return () -> new Iterator<>() {
+            private int nextSampleIndex;
+
+            @Override
+            public boolean hasNext() {
+                return nextSampleIndex < sampleSize;
+            }
+
+            @Override
+            public GeneratedAggregate next() {
+                if (!hasNext()) {
+                    throw new NoSuchElementException();
+                }
+                return generateAggregate(
+                        seed,
+                        aggregateIndexes[nextSampleIndex++],
+                        eventsPerAggregate,
+                        DEFAULT_T4_WINDOW);
             }
         };
     }

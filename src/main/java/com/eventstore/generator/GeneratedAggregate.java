@@ -1,5 +1,6 @@
-package com.eventstore;
+package com.eventstore.generator;
 
+import com.eventstore.event.NewEvent;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;

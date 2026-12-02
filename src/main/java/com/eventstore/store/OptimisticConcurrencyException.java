@@ -1,4 +1,4 @@
-package com.eventstore;
+package com.eventstore.store;
 
 public final class OptimisticConcurrencyException extends RuntimeException {
     public OptimisticConcurrencyException(long expectedSequenceNumber, long actualSequenceNumber) {

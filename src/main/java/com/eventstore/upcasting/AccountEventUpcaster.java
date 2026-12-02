@@ -1,9 +1,11 @@
-package com.eventstore;
+package com.eventstore.upcasting;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.eventstore.event.StoredEvent;
+import com.eventstore.generator.EventGenerator;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;

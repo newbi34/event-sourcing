@@ -36,6 +36,14 @@ The basic example appends version 1 bank-account events, reads the stream, and r
 it into the account's current state (balance, status, owner, contact details, and name).
 This baseline does not perform upcasting.
 
+Run the test suite with:
+
+```powershell
+.\mvnw.cmd test
+```
+
+Surefire reports are written to `target\surefire-reports\`.
+
 ## Schema evolution and upcasting
 
 `AccountEventUpcaster` applies one of the specified T1–T4 transformations to an
@@ -95,3 +103,86 @@ System.out.println(account.state());
 
 `version` is the event payload schema version. `readStream(aggregateId, afterSequenceNumber)`
 returns events strictly after the supplied sequence number.
+
+## H1 pilot benchmarks
+
+The optional `benchmarks` Maven profile adds JMH 1.37 without adding benchmark
+dependencies to the regular application build. It measures:
+
+- JSON payload deserialization and upcasting of every event at stream lengths
+  E1–E5 (100/500/1,000/5,000/10,000) and chain depths 0/1/3/6/9.
+- In-memory deserialization, upcasting, and replay of a fixed-seed, uniform
+  1,000-aggregate sample at those stream lengths and depths 0/3/9.
+
+The reconstruction benchmark excludes PostgreSQL reads. Each chain step
+deep-copies and changes the JSON data of every event, so it models the H1
+assumption that 100% of events are transformed; it is not one of the domain
+T1–T4 transformations. Each reconstruction invocation processes 1,000
+aggregates; JMH reports its time normalized per aggregate.
+
+Run the full pilot in PowerShell:
+
+```powershell
+.\scripts\run-h1-pilot.ps1
+```
+
+Each run gets its own UTC-named directory under `results\h1-pilot\`. Keep the
+raw `jmh-results.json`, `environment.json`, build log, and console log together.
+The raw JMH JSON includes each parameter combination, score, and confidence
+interval; the environment file records the commit, JVM, OS, CPU count, benchmark
+parameters, and JMH settings. Do not combine raw measurements from different
+machines or JVM configurations into one result file. Derived tables/plots
+should be generated separately so the raw measurements remain unchanged.
+
+## H1 component benchmarks
+
+The component JMH suite adds PostgreSQL stream reads, read-and-replay,
+individual `INSERT` statements, JDBC batch inserts, and hit/miss/stale-version
+checks against a benchmark-only lazy-transformation evidence table. It also
+measures the first T1 transform-and-persist path, a later evidence-hit read, and
+the actual T1 upcaster in memory. Database benchmarks require the configured
+PostgreSQL instance to be running.
+
+Each JMH trial creates a uniquely named schema and drops only that schema at
+trial teardown. Write benchmarks truncate their isolated events table between
+iterations. Lazy benchmarks use the specified parallel event-table and
+aggregate-id/version evidence shape, but are benchmark-only prototypes, not an
+implemented production lazy strategy. Snapshot and projection-rebuild costs
+are not measured because those mechanisms are not implemented yet.
+
+Run the component suite in PowerShell:
+
+```powershell
+.\scripts\run-h1-components.ps1
+```
+
+Results and environment metadata are stored under
+`results\h1-components\` separately from the in-memory H1 pilot.
+
+## Cost-model forecasts
+
+Use the standard-library Python script to fit simple per-event costs to the latest
+non-empty H1 pilot and component JMH result files and print forecasts for H2, H3,
+H4, and H7. The report is also saved to `results\cost-model.txt` by default:
+
+```powershell
+py .\scripts\cost-model.py
+```
+
+Choose another output file with `--output`:
+
+```powershell
+py .\scripts\cost-model.py --output results\forecasts\cost-model.txt
+```
+
+These are component-based estimates, not validation of the hypotheses. H2/H3/H4/H7
+end-to-end benchmark suites are not implemented; snapshot, projection-rebuild,
+and strategy-specific weak-schema/versioned-event costs are not measured. The
+script reports those limitations alongside its forecasts.
+
+For an abbreviated launch check, use JMH directly:
+
+```powershell
+.\mvnw.cmd clean -Pbenchmarks -DskipTests package
+java -jar target\benchmarks.jar "com.eventstore.benchmark.H1JmhBenchmarks.*" -f 1 -wi 0 -i 1 -r 100ms -p eventsPerStream=100 -p chainDepth=0,3
+```

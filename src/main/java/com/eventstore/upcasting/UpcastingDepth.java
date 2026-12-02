@@ -1,4 +1,4 @@
-package com.eventstore;
+package com.eventstore.upcasting;
 
 public enum UpcastingDepth {
     V1(0),

@@ -2,6 +2,9 @@ package com.eventstore;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.eventstore.account.BankAccount;
+import com.eventstore.account.BankAccountState;
+import com.eventstore.event.StoredEvent;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
