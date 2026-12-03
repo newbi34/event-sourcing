@@ -600,6 +600,8 @@ Pravilnostni test vključuje:
 
 Če pravilnostni test pade, se meritev označi kot neveljavna in se ne vključi v rezultate. Hash se uporablja za učinkovito primerjavo, ob neusklajenosti pa se izpiše tudi podrobna razlika, da je mogoče ugotoviti vzrok.
 
+Trenutno avtomatizirani testi preverjajo enakost projekcij `AccountStateProjection` in `CustomerAccountsProjection` med izvirnimi tokovi in vsemi implementiranimi upcasting transformacijami. Ker weak schema, versioned events in copy-and-transform še nimajo implementiranih izvajalnih poti, njihovih primerjav ta test ne pokriva. Preverjanje po vsaki merjeni ponovitvi je treba vključiti v izvajalnik meritev, ko bodo te poti implementirane; za zdaj se preverjanja izvajajo v testni zbirki (`mvn test`).
+
 ---
 
 ## 11. Projekcije
@@ -623,7 +625,7 @@ Ocene trajanja so načrtovalske, ne izmerjene vrednosti. Predpostavljajo efektiv
 
 | Hipoteza | Konfiguracije | Št. konfiguracij | Merjene ponovitve / konfiguracijo | Št. merjenih zagonov | Ocena trajanja (h) |
 |---|---|---:|---:|---:|---:|
-| RQ1 – osnovna primerjava | Osnovna konfiguracija, T1; vseh 5 strategij | 5 | 10 | 50 | 1 |
+| RQ1 – osnovna primerjava | Osnovna konfiguracija; vseh 5 strategij | 5 | 10 | 50 | 1 |
 | H1 | E2E: 5 dolžin toka (E1–E5) × 3 verige (0/3/9); JMH upcasting: 5 dolžin toka × 5 verig (0/1/3/6/9); JMH deserializacija: 5 dolžin toka | 15 E2E + 25 JMH upcasting + 5 JMH deserializacija | 10 E2E; JMH: 3 forki × 10 merjenih iteracij (in 5 ogrevalnih) | 150 E2E + 90 JMH-forkov (75 + 15) | 9 |
 | H2 | 2 dolžini verige (3/9) × 2 strategiji (upcasting, copy-and-transform); V1 je samo osnovni primer | 4 | 10 | 40 | 1 |
 | H3 | 11 kombinacij porazdelitve in R (7 enakomernih + 4 Zipfove) × 3 strategije | 33 | 10 | 330 | 34 |
@@ -632,4 +634,4 @@ Ocene trajanja so načrtovalske, ne izmerjene vrednosti. Predpostavljajo efektiv
 | H6 | 3 števila verzij (1, 3, 10) × 2 strategiji (weak schema, versioned events), pri T1 | 6 | 10 | 60 | 1 |
 | H7 | Vzorec 1.000 agregatov s fiksnim semenom; 2 števili verzij (3, 10) × 2 dolžini tokov (500, 5.000 dogodkov na agregat) × 4 strategije (weak schema, versioning, upcasting, copy-and-transform); samo dodajanje atributov | 16 | 10 | 160 | 7 |
 
-**Skupna ocenjena poraba časa: 65 ur.** To ustreza povprečno približno 9,3 ure na dan v obdobju 14.–20. 12. in je izvedljivo ob predpripravljeni implementaciji ter nočnih oziroma neprekinjenih zagonih. Za 40-urni delovni teden ocena ne zadošča; po pilotu je treba preveriti prepustnost in po potrebi zmanjšati obseg.
+**Skupna ocenjena poraba časa: 65 ur.** To ustreza povprečno približno 9,3 ure na dan v obdobju 14.–20. 12. in je izvedljivo ob predpripravljeni implementaciji ter nočnih oziroma neprekinjenih zagonih.

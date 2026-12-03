@@ -236,6 +236,12 @@ def generate_report() -> None:
         # it was negative in the supplied pilot and is not a per-event cost.
         return max(0.0, transform_per_event_step * events * depth)
 
+    def expected_snapshot_tail(events: int, interval: int) -> float:
+        min_length = (events + 1) // 2
+        max_length = (3 * events) // 2
+        lengths = range(min_length, max_length + 1)
+        return sum(length % interval for length in lengths) / len(lengths)
+
     def db_read(events: int) -> float:
         return max(0.0, db_read_fit[0] + db_read_fit[1] * events)
 
@@ -250,6 +256,13 @@ def generate_report() -> None:
     print(f"  Components:  {component_path.relative_to(ROOT)}")
     print("  Accepted JMH mode/unit: avgt / ns/op (validated for every selected result).")
     print("  Fits use ordinary least squares on JMH point estimates; no interval propagation.")
+    print("  Abbreviations: JMH=Java Microbenchmark Harness; avgt=average time; ns=nanoseconds; us=microseconds.")
+    print("    E=events per aggregate (H4 target mean); S=snapshot interval in events.")
+    print("    R=accesses per aggregate (H3); R2=coefficient of determination; F=snapshot overhead-reduction factor.")
+    print("    k=full replays per aggregate; k*=break-even replay count; versions=schema versions.")
+    print("    P_s=projection-rebuild cost for strategy s (omitted/set to zero in H7 estimates).")
+    print("    H7 base=read+replay cost; upcast premium=extra transform cost; copy migration=one-time copy cost.")
+    print("    In H3 tables, copy=copy-and-transform and lazy=lazy transformation.")
     print()
 
     print("Fitted rates:")
@@ -275,9 +288,17 @@ def generate_report() -> None:
         f"{batch_fit[1]:,.2f} ns/event (R2={batch_fit[2]:.4f})"
     )
     print()
+    print(
+        f"H1 indication: the fitted marginal rate is "
+        f"{transform_per_event_step / 1_000:.3f} us/event/step, just below "
+        "the proposed 0.1-1 us range; this model does not assess H1's R2 or "
+        "end-to-end criteria."
+    )
+    print()
 
     print("H2 forecast: migration = PostgreSQL read + synthetic transform + batch write.")
     print("    Break-even k = one-time copy migration / extra upcast cost per later replay.")
+    h2_break_even_replays: dict[int, float] = {}
     for depth in (3, 9):
         events = 100
         extra_read_cost = transform(events, depth)
@@ -285,12 +306,19 @@ def generate_report() -> None:
         if extra_read_cost <= 0:
             break_even_text = "undefined (no positive upcast premium)"
         else:
-            break_even_text = f"{migration / extra_read_cost:,.1f} replays"
+            h2_break_even_replays[depth] = migration / extra_read_cost
+            break_even_text = f"{h2_break_even_replays[depth]:,.1f} replays"
         print(
             f"  depth={depth}, events={events}: migration={seconds(migration)} "
             f"s/aggregate, upcast premium={extra_read_cost:,.0f} ns/replay, "
             f"k*={break_even_text}"
         )
+    print(
+        "  Forecast: the estimated copy/upcast break-even falls from "
+        f"{h2_break_even_replays[3]:,.1f} to {h2_break_even_replays[9]:,.1f} "
+        "replays as depth rises, consistent with H2's predicted direction; "
+        "end-to-end measurements must test the actual break-even."
+    )
     print("  Full H2 measurements: NOT AVAILABLE (no H2 end-to-end benchmark/result files).")
     print()
 
@@ -330,6 +358,7 @@ def generate_report() -> None:
     copy_migration = H3_AGGREGATE_COUNT * copy_migration_per_aggregate
 
     print("  distribution R   upcast(s)  copy-and-transform(s)  lazy(s)   predicted winner")
+    h3_winners: list[str] = []
     for distribution, ratio, access_count in h3_accesses:
         if distribution == "uniform":
             fraction = 1 - (
@@ -353,34 +382,52 @@ def generate_report() -> None:
             "lazy": lazy_total,
         }
         winner = min(totals, key=totals.get)
+        h3_winners.append(winner)
         print(
             f"  {distribution:11s} {ratio:>5g} {seconds(upcast_total):>10s} "
             f"{seconds(copy_total):>21s} {seconds(lazy_total):>8s}   {winner}"
         )
+    print(
+        f"  Forecast: upcasting wins {h3_winners.count('upcasting')}/{len(h3_winners)} "
+        "component-estimated cases, so these estimates do not support H3's "
+        "predicted lazy-transformation advantage at low Zipf R."
+    )
     print("  Full H3 measurements: NOT AVAILABLE (no access-distribution end-to-end benchmarks).")
     print()
 
-    print("H4 forecast: snapshot benefit depends on where reconstruction resumes.")
-    print("    Uniform position within a snapshot interval: expected tail is approximately S/2.")
-    print("    Final-state reconstruction: tail is E modulo S (assuming a snapshot at each S boundary).")
+    print("H4 forecast: expected final-state snapshot tail over variable stream lengths.")
+    print("    E is the target mean; actual integer lengths are uniform from E/2 to 3E/2.")
+    print("    Tail for each stream is its actual length modulo S (or its full length if shorter than S).")
+    h4_reduction_factors: list[float] = []
     for events in (100, 1_000, 10_000):
         print(f"  E={events}:")
+        no_snapshot_premium = transform(events, 9)
         for interval in (100, 500, 1_000):
             if interval >= events:
                 continue
-            full_delta = transform(events, 9)
-            uniform_tail = interval / 2
-            final_state_tail = events % interval
-            uniform_delta = transform(uniform_tail, 9)
-            final_delta = transform(final_state_tail, 9)
-            factor = (events / uniform_tail) if uniform_tail else float("inf")
-            print(
-                f"    S={interval:>5}: uniform-position factor={factor:>6.1f}, "
-                f"expected-tail premium={uniform_delta:,.0f} ns; "
-                f"final-state tail={final_state_tail} events "
-                f"({final_delta:,.0f} ns premium)"
+            mean_tail = expected_snapshot_tail(events, interval)
+            snapshot_premium = transform(mean_tail, 9)
+            factor = (
+                no_snapshot_premium / snapshot_premium
+                if snapshot_premium
+                else float("inf")
             )
-        print(f"    S=    0: baseline delta={transform(events, 9):,.0f} ns (no snapshots)")
+            h4_reduction_factors.append(factor)
+            print(
+                f"    S={interval:>5}: mean final tail={mean_tail:,.2f} events, "
+                f"expected post-snapshot upcast overhead={snapshot_premium:,.0f} ns, "
+                f"overhead reduction factor={factor:,.2f}"
+            )
+        print(
+            f"    S=    0: expected no-snapshot upcast overhead="
+            f"{no_snapshot_premium:,.0f} ns"
+        )
+    print(
+        f"  Forecast: snapshots reduce modeled upcast overhead by "
+        f"{min(h4_reduction_factors):.2f}x-{max(h4_reduction_factors):.2f}x "
+        "in eligible cases, consistent with H4's direction; its 50% accuracy "
+        "criterion requires end-to-end measurements."
+    )
     print("  Snapshot creation/rebuild cost is not included in these recurring-read estimates.")
     print("  Full H4 measurements: NOT AVAILABLE (no snapshot benchmark/result files).")
     print()
@@ -394,6 +441,7 @@ def generate_report() -> None:
         "optimistic proxy; those strategy-specific costs are not measured."
     )
     print("    Costs below omit projection rebuilds and implementation/space costs.")
+    h7_break_even_replays: dict[tuple[int, int], float] = {}
     for events in (500, 5_000):
         base = db_replay(events)
         for versions in (3, 10):
@@ -406,6 +454,8 @@ def generate_report() -> None:
             break_even_text = (
                 f"{break_even:,.1f}" if break_even is not None else "undefined"
             )
+            if break_even is not None:
+                h7_break_even_replays[(events, versions)] = break_even
             print(
                 f"  E={events}, versions={versions}: base={base:,.0f} ns/aggregate, "
                 f"upcast premium={transform_cost:,.0f} ns/replay, "
@@ -424,14 +474,23 @@ def generate_report() -> None:
                     f"upcasting={seconds(upcasting)} s, "
                     f"copy={seconds(copy)} s"
                 )
+    print(
+        "  Forecast: in the early E=500, 3-version case, the weak/versioned "
+        "baseline proxy is cheapest at the shown k values, but those costs are "
+        "not measured; copy catches up with upcasting only after "
+        f"k*={h7_break_even_replays[(500, 3)]:,.1f}. In the late E=5,000, "
+        "10-version case, copy catches up with upcasting after "
+        f"k*={h7_break_even_replays[(5_000, 10)]:,.1f}, but the baseline proxy "
+        "still costs less than copy. Thus the model does not establish H7's full "
+        "prediction that copy-and-transform is best overall."
+    )
     print("  Full H7 measurements: NOT AVAILABLE (no four-strategy end-to-end benchmarks).")
     print()
     print(
         "Limitations: forecasts combine existing component JMH scores, extrapolate "
         "linear fits beyond some measured sizes, and omit variance propagation. "
-        "The H3 Zipf fractions are fixed inputs. The H4 S/2 estimate assumes a "
-        "uniform reconstruction position within a snapshot interval; final-state "
-        "reconstruction has a different tail. H7 weak-schema/versioned-event costs "
+        "The H3 Zipf fractions are fixed inputs. H4 expected tails are averaged "
+        "over the generated integer length range. H7 weak-schema/versioned-event costs "
         "are baseline proxies, not measured results. These forecasts are estimates, "
         "not experimental validation. Run end-to-end H2/H3/H4/H7 suites before "
         "drawing conclusions."

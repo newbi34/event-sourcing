@@ -3,6 +3,13 @@ Cost model (nanoseconds unless stated); source JMH runs:
   Components:  results\h1-components\20261202T142652933Z\jmh-results.json
   Accepted JMH mode/unit: avgt / ns/op (validated for every selected result).
   Fits use ordinary least squares on JMH point estimates; no interval propagation.
+  Abbreviations: JMH=Java Microbenchmark Harness; avgt=average time; ns=nanoseconds; us=microseconds.
+    E=events per aggregate (H4 target mean); S=snapshot interval in events.
+    R=accesses per aggregate (H3); R2=coefficient of determination; F=snapshot overhead-reduction factor.
+    k=full replays per aggregate; k*=break-even replay count; versions=schema versions.
+    P_s=projection-rebuild cost for strategy s (omitted/set to zero in H7 estimates).
+    H7 base=read+replay cost; upcast premium=extra transform cost; copy migration=one-time copy cost.
+    In H3 tables, copy=copy-and-transform and lazy=lazy transformation.
 
 Fitted rates:
   In-memory base replay: 1,455.6 ns/aggregate + 766.47 ns/event (R2=1.0000)
@@ -11,10 +18,13 @@ Fitted rates:
   PostgreSQL read+replay: 9,399,368 ns/stream + 3,299.56 ns/event (R2=0.9993)
   PostgreSQL batch write: 22,286,638 ns/stream + 182,734.45 ns/event (R2=0.9995)
 
+H1 indication: the fitted marginal rate is 0.098 us/event/step, just below the proposed 0.1-1 us range; this model does not assess H1's R2 or end-to-end criteria.
+
 H2 forecast: migration = PostgreSQL read + synthetic transform + batch write.
     Break-even k = one-time copy migration / extra upcast cost per later replay.
   depth=3, events=100: migration=0.050 s/aggregate, upcast premium=29,342 ns/replay, k*=1,697.8 replays
   depth=9, events=100: migration=0.050 s/aggregate, upcast premium=88,027 ns/replay, k*=566.6 replays
+  Forecast: the estimated copy/upcast break-even falls from 1,697.8 to 566.6 replays as depth rises, consistent with H2's predicted direction; end-to-end measurements must test the actual break-even.
   Full H2 measurements: NOT AVAILABLE (no H2 end-to-end benchmark/result files).
 
 H3 forecast: 10,000 aggregates, 100 events each, 3 upcast steps.
@@ -34,22 +44,24 @@ H3 forecast: 10,000 aggregates, 100 events each, 3 upcast steps.
   zipf            1     97.587               595.468  347.332   upcasting
   zipf           10    975.867             1,471.107 2,283.870   upcasting
   zipf          100  9,758.667            10,227.499 18,178.996   upcasting
+  Forecast: upcasting wins 11/11 component-estimated cases, so these estimates do not support H3's predicted lazy-transformation advantage at low Zipf R.
   Full H3 measurements: NOT AVAILABLE (no access-distribution end-to-end benchmarks).
 
-H4 forecast: snapshot benefit depends on where reconstruction resumes.
-    Uniform position within a snapshot interval: expected tail is approximately S/2.
-    Final-state reconstruction: tail is E modulo S (assuming a snapshot at each S boundary).
+H4 forecast: expected final-state snapshot tail over variable stream lengths.
+    E is the target mean; actual integer lengths are uniform from E/2 to 3E/2.
+    Tail for each stream is its actual length modulo S (or its full length if shorter than S).
   E=100:
-    S=    0: baseline delta=88,027 ns (no snapshots)
+    S=    0: expected no-snapshot upcast overhead=88,027 ns
   E=1000:
-    S=  100: uniform-position factor=  20.0, expected-tail premium=44,014 ns; final-state tail=0 events (0 ns premium)
-    S=  500: uniform-position factor=   4.0, expected-tail premium=220,068 ns; final-state tail=0 events (0 ns premium)
-    S=    0: baseline delta=880,272 ns (no snapshots)
+    S=  100: mean final tail=49.45 events, expected post-snapshot upcast overhead=43,530 ns, overhead reduction factor=20.22
+    S=  500: mean final tail=249.25 events, expected post-snapshot upcast overhead=219,409 ns, overhead reduction factor=4.01
+    S=    0: expected no-snapshot upcast overhead=880,272 ns
   E=10000:
-    S=  100: uniform-position factor= 200.0, expected-tail premium=44,014 ns; final-state tail=0 events (0 ns premium)
-    S=  500: uniform-position factor=  40.0, expected-tail premium=220,068 ns; final-state tail=0 events (0 ns premium)
-    S= 1000: uniform-position factor=  20.0, expected-tail premium=440,136 ns; final-state tail=0 events (0 ns premium)
-    S=    0: baseline delta=8,802,725 ns (no snapshots)
+    S=  100: mean final tail=49.50 events, expected post-snapshot upcast overhead=43,569 ns, overhead reduction factor=202.04
+    S=  500: mean final tail=249.48 events, expected post-snapshot upcast overhead=219,606 ns, overhead reduction factor=40.08
+    S= 1000: mean final tail=499.45 events, expected post-snapshot upcast overhead=439,652 ns, overhead reduction factor=20.02
+    S=    0: expected no-snapshot upcast overhead=8,802,725 ns
+  Forecast: snapshots reduce modeled upcast overhead by 4.01x-202.04x in eligible cases, consistent with H4's direction; its 50% accuracy criterion requires end-to-end measurements.
   Snapshot creation/rebuild cost is not included in these recurring-read estimates.
   Full H4 measurements: NOT AVAILABLE (no snapshot benchmark/result files).
 
@@ -76,6 +88,5 @@ H7 forecast: 1,000 aggregates; 3/10 versions => 2/9 upcast steps; P_s=0.
     k=  10: weak/versioned baseline proxy=258.972 s, upcasting=302.986 s, copy=1,225.178 s
     k= 100: weak/versioned baseline proxy=2,589.719 s, upcasting=3,029.855 s, copy=3,555.925 s
     k=1000: weak/versioned baseline proxy=25,897.191 s, upcasting=30,298.554 s, copy=26,863.397 s
+  Forecast: in the early E=500, 3-version case, the weak/versioned baseline proxy is cheapest at the shown k values, but those costs are not measured; copy catches up with upcasting only after k*=1,271.2. In the late E=5,000, 10-version case, copy catches up with upcasting after k*=219.5, but the baseline proxy still costs less than copy. Thus the model does not establish H7's full prediction that copy-and-transform is best overall.
   Full H7 measurements: NOT AVAILABLE (no four-strategy end-to-end benchmarks).
-
-Limitations: forecasts combine existing component JMH scores, extrapolate linear fits beyond some measured sizes, and omit variance propagation. The H3 Zipf fractions are fixed inputs. The H4 S/2 estimate assumes a uniform reconstruction position within a snapshot interval; final-state reconstruction has a different tail. H7 weak-schema/versioned-event costs are baseline proxies, not measured results. These forecasts are estimates, not experimental validation. Run end-to-end H2/H3/H4/H7 suites before drawing conclusions.
