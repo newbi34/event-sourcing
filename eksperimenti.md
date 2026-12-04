@@ -598,7 +598,7 @@ Pravilnostni test vključuje:
 4. preverjanje, da T3 ohrani obe kontaktni spremembi in njuno povezavo;
 5. preverjanje, da T4 združi samo dogodka z enakim `changeId`.
 
-Če pravilnostni test pade, se meritev označi kot neveljavna in se ne vključi v rezultate. Hash se uporablja za učinkovito primerjavo, ob neusklajenosti pa se izpiše tudi podrobna razlika, da je mogoče ugotoviti vzrok.
+Če pravilnostni test pade, se meritev označi kot neveljavna in se ne vključi v rezultate.
 
 Trenutno avtomatizirani testi preverjajo enakost projekcij `AccountStateProjection` in `CustomerAccountsProjection` med izvirnimi tokovi in vsemi implementiranimi upcasting transformacijami. Ker weak schema, versioned events in copy-and-transform še nimajo implementiranih izvajalnih poti, njihovih primerjav ta test ne pokriva. Preverjanje po vsaki merjeni ponovitvi je treba vključiti v izvajalnik meritev, ko bodo te poti implementirane; za zdaj se preverjanja izvajajo v testni zbirki (`mvn test`).
 
