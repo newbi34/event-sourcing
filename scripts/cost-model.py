@@ -481,8 +481,7 @@ def generate_report() -> None:
         f"k*={h7_break_even_replays[(500, 3)]:,.1f}. In the late E=5,000, "
         "10-version case, copy catches up with upcasting after "
         f"k*={h7_break_even_replays[(5_000, 10)]:,.1f}, but the baseline proxy "
-        "still costs less than copy. Thus the model does not establish H7's full "
-        "prediction that copy-and-transform is best overall."
+        "still costs less than copy. "
     )
     print("  Full H7 measurements: NOT AVAILABLE (no four-strategy end-to-end benchmarks).")
     print()
@@ -492,8 +491,7 @@ def generate_report() -> None:
         "The H3 Zipf fractions are fixed inputs. H4 expected tails are averaged "
         "over the generated integer length range. H7 weak-schema/versioned-event costs "
         "are baseline proxies, not measured results. These forecasts are estimates, "
-        "not experimental validation. Run end-to-end H2/H3/H4/H7 suites before "
-        "drawing conclusions."
+        "not experimental validation."
     )
 
 

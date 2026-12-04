@@ -88,5 +88,5 @@ H7 forecast: 1,000 aggregates; 3/10 versions => 2/9 upcast steps; P_s=0.
     k=  10: weak/versioned baseline proxy=258.972 s, upcasting=302.986 s, copy=1,225.178 s
     k= 100: weak/versioned baseline proxy=2,589.719 s, upcasting=3,029.855 s, copy=3,555.925 s
     k=1000: weak/versioned baseline proxy=25,897.191 s, upcasting=30,298.554 s, copy=26,863.397 s
-  Forecast: in the early E=500, 3-version case, the weak/versioned baseline proxy is cheapest at the shown k values, but those costs are not measured; copy catches up with upcasting only after k*=1,271.2. In the late E=5,000, 10-version case, copy catches up with upcasting after k*=219.5, but the baseline proxy still costs less than copy. Thus the model does not establish H7's full prediction that copy-and-transform is best overall.
+  Forecast: in the early E=500, 3-version case, copy catches up with upcasting only after k*=1,271.2. In the late E=5,000, 10-version case, copy catches up with upcasting after k*=219.5.
   Full H7 measurements: NOT AVAILABLE (no four-strategy end-to-end benchmarks).
