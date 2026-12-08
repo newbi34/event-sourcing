@@ -9,4 +9,4 @@ CREATE TABLE IF NOT EXISTS events (
     UNIQUE (aggregate_id, sequence_number)
 );
 
-CREATE INDEX IF NOT EXISTS idx_events_aggregate_id ON events (aggregate_id);
+DROP INDEX IF EXISTS idx_events_aggregate_id;

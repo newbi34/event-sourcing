@@ -24,6 +24,9 @@ Docker creates the `events` table from `src/main/resources/db/schema.sql` when t
 database volume is first initialized. PostgreSQL applies the configured database name
 and credentials only when creating a new volume; changing them later does not update
 an existing database user.
+To remove the former redundant aggregate index from an existing volume, apply
+`DROP INDEX IF EXISTS idx_events_aggregate_id;` once; the initialization script is not
+re-run automatically for an existing volume.
 
 To run the example (requires Java 17 or newer; the Maven Wrapper downloads Maven
 automatically the first time):
@@ -78,14 +81,24 @@ if needed.
 uses `0`; the store assigns consecutive sequence numbers starting at `1`. Appends
 are transactional and use a PostgreSQL transaction-level advisory lock per aggregate.
 If another writer has advanced the stream, `OptimisticConcurrencyException` is thrown.
+The store reuses database connections through HikariCP; close it when its lifecycle
+ends. Both append methods use JDBC batches of up to 1,000 rows, with PostgreSQL batch
+rewriting enabled in the JDBC URL.
+
+The event ID primary key is a random UUID, which scatters inserts across its B-tree.
+That is acceptable for these experiments but can reduce write locality; it should be
+considered when interpreting write measurements. The aggregate/sequence unique
+constraint already provides the index needed for stream reads, so there is no separate
+aggregate ID index.
 
 ```java
 DatabaseConfig config = DatabaseConfig.load();
-EventStore store = new EventStore(config.jdbcUrl(), config.username(), config.password());
+try (EventStore store = new EventStore(
+        config.jdbcUrl(), config.username(), config.password())) {
 
-ObjectMapper mapper = new ObjectMapper();
-UUID accountId = UUID.randomUUID();
-List<NewEvent> events = List.of(
+    ObjectMapper mapper = new ObjectMapper();
+    UUID accountId = UUID.randomUUID();
+    List<NewEvent> events = List.of(
         new NewEvent("AccountOpened", 1, mapper.createObjectNode()
                 .put("ownerId", "customer-123")
                 .put("initialBalance", new BigDecimal("100.00"))
@@ -96,13 +109,16 @@ List<NewEvent> events = List.of(
                 .put("amount", new BigDecimal("50.00"))
                 .put("currency", "EUR")));
 
-store.append(accountId, 0, events);
-BankAccount account = BankAccount.replay(accountId, store.readStream(accountId, 0));
-System.out.println(account.state());
+    store.append(accountId, 0, events);
+    BankAccount account = BankAccount.replay(accountId, store.readStream(accountId, 0));
+    System.out.println(account.state());
+}
 ```
 
 `version` is the event payload schema version. `readStream(aggregateId, afterSequenceNumber)`
 returns events strictly after the supplied sequence number.
+For a table migration, `copyAndTransform` expects a separate, empty destination table
+with the event columns and constraints; the whole migration is committed atomically.
 
 ## H1 pilot benchmarks
 
@@ -137,7 +153,7 @@ should be generated separately so the raw measurements remain unchanged.
 ## H1 component benchmarks
 
 The component JMH suite adds PostgreSQL stream reads, read-and-replay,
-individual `INSERT` statements, JDBC batch inserts, and hit/miss/stale-version
+transactional batched `append`, bulk JDBC batch inserts, and hit/miss/stale-version
 checks against a benchmark-only lazy-transformation evidence table. It also
 measures the first T1 transform-and-persist path, a later evidence-hit read, and
 the actual T1 upcaster in memory. Database benchmarks require the configured
@@ -179,6 +195,13 @@ These are component-based estimates, not validation of the hypotheses. H2/H3/H4/
 end-to-end benchmark suites are not implemented; snapshot, projection-rebuild,
 and strategy-specific weak-schema/versioned-event costs are not measured. The
 script reports those limitations alongside its forecasts.
+`EventStore.copyAndTransform(targetTable, upcaster)` provides the table migration
+path. It reads the source table through one ordered cursor, transforms one aggregate
+at a time, and batches destination inserts across stream boundaries in chunks of
+1,000; the destination table must already exist and be empty. The H2/H3/H7 migration
+estimates model one whole-table scan and bulk write rather than one transaction per
+stream, but extrapolate component measurements and are not measurements of this
+streaming migration.
 
 For an abbreviated launch check, use JMH directly:
 

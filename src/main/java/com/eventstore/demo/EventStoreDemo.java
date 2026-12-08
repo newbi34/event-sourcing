@@ -28,25 +28,25 @@ public final class EventStoreDemo {
         }
 
         DatabaseConfig databaseConfig = DatabaseConfig.load();
-        EventStore eventStore = new EventStore(
+        try (EventStore eventStore = new EventStore(
                 databaseConfig.jdbcUrl(),
                 databaseConfig.username(),
-                databaseConfig.password());
-        if (args.length == 1) {
-            long insertedEvents = eventStore.appendNewStreams(EventGenerator.generateEvents(
-                    GENERATOR_SEED, GENERATOR_AGGREGATE_COUNT, GENERATOR_EVENTS_PER_AGGREGATE));
-            System.out.printf(
-                    "Inserted %,d events across %,d aggregates (seed %d).%n",
-                    insertedEvents, GENERATOR_AGGREGATE_COUNT, GENERATOR_SEED);
-            return;
-        }
+                databaseConfig.password())) {
+            if (args.length == 1) {
+                long insertedEvents = eventStore.appendNewStreams(EventGenerator.generateEvents(
+                        GENERATOR_SEED, GENERATOR_AGGREGATE_COUNT, GENERATOR_EVENTS_PER_AGGREGATE));
+                System.out.printf(
+                        "Inserted %,d events across %,d aggregates (seed %d).%n",
+                        insertedEvents, GENERATOR_AGGREGATE_COUNT, GENERATOR_SEED);
+                return;
+            }
 
-        UUID accountId = UUID.randomUUID();
-        String contactChangeId = UUID.randomUUID().toString();
-        String nameChangeId = UUID.randomUUID().toString();
-        ObjectMapper mapper = new ObjectMapper();
+            UUID accountId = UUID.randomUUID();
+            String contactChangeId = UUID.randomUUID().toString();
+            String nameChangeId = UUID.randomUUID().toString();
+            ObjectMapper mapper = new ObjectMapper();
 
-        List<NewEvent> events = List.of(
+            List<NewEvent> events = List.of(
                 new NewEvent("AccountOpened", 1, mapper.createObjectNode()
                         .put("ownerId", "customer-123")
                         .put("initialBalance", new BigDecimal("100.00"))
@@ -74,18 +74,19 @@ public final class EventStoreDemo {
                         .put("changeId", nameChangeId)
                         .put("lastName", "Kovac")));
 
-        eventStore.append(accountId, 0, events);
-        List<StoredEvent> storedStream = eventStore.readStream(accountId, 0);
-        BankAccount account = BankAccount.replay(accountId, storedStream);
-        System.out.println("Replayed bank account from version 1 events:");
-        System.out.println(account.state());
-        for (AccountEventUpcaster.Transformation transformation
-                : AccountEventUpcaster.Transformation.values()) {
-            List<StoredEvent> upcasted = new AccountEventUpcaster(
-                    transformation, EventGenerator.DEFAULT_T4_WINDOW).upcast(storedStream);
-            BankAccount evolvedAccount = BankAccount.replay(accountId, upcasted);
-            System.out.printf("%s (in-memory only): %s%n",
-                    transformation, evolvedAccount.state());
+            eventStore.append(accountId, 0, events);
+            List<StoredEvent> storedStream = eventStore.readStream(accountId, 0);
+            BankAccount account = BankAccount.replay(accountId, storedStream);
+            System.out.println("Replayed bank account from version 1 events:");
+            System.out.println(account.state());
+            for (AccountEventUpcaster.Transformation transformation
+                    : AccountEventUpcaster.Transformation.values()) {
+                List<StoredEvent> upcasted = new AccountEventUpcaster(
+                        transformation, EventGenerator.DEFAULT_T4_WINDOW).upcast(storedStream);
+                BankAccount evolvedAccount = BankAccount.replay(accountId, upcasted);
+                System.out.printf("%s (in-memory only): %s%n",
+                        transformation, evolvedAccount.state());
+            }
         }
     }
 

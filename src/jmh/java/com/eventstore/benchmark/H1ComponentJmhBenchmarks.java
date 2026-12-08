@@ -11,6 +11,8 @@ import com.eventstore.upcasting.AccountEventUpcaster;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -61,7 +63,7 @@ public class H1ComponentJmhBenchmarks {
     }
 
     @Benchmark
-    public void appendStreamWithIndividualInserts(WriteState state, Blackhole blackhole)
+    public void appendStreamWithBatchedAppend(WriteState state, Blackhole blackhole)
             throws SQLException {
         blackhole.consume(state.eventStore.append(
                 UUID.randomUUID(), 0, state.events));
@@ -313,16 +315,22 @@ public class H1ComponentJmhBenchmarks {
         private final String jdbcUrl;
         private final String username;
         private final String password;
+        private final HikariDataSource dataSource;
         private final EventStore eventStore;
         private final ObjectMapper objectMapper = new ObjectMapper();
 
         private DatabaseFixture(
-                String schemaName, String jdbcUrl, String username, String password) {
+                String schemaName,
+                String jdbcUrl,
+                String username,
+                String password,
+                HikariDataSource dataSource) {
             this.schemaName = schemaName;
             this.jdbcUrl = jdbcUrl;
             this.username = username;
             this.password = password;
-            this.eventStore = new EventStore(jdbcUrl, username, password);
+            this.dataSource = dataSource;
+            this.eventStore = new EventStore(dataSource);
         }
 
         private static DatabaseFixture create() throws SQLException {
@@ -344,8 +352,6 @@ public class H1ComponentJmhBenchmarks {
                         + "timestamp TIMESTAMPTZ NOT NULL, "
                         + "data JSONB NOT NULL, "
                         + "UNIQUE (aggregate_id, sequence_number))");
-                statement.execute("CREATE INDEX idx_events_aggregate_id"
-                        + " ON " + qualifiedEventsTable + " (aggregate_id)");
             } catch (SQLException exception) {
                 if (schemaCreated) {
                     dropSchema(config.jdbcUrl(), config.username(), config.password(), schemaName,
@@ -353,15 +359,26 @@ public class H1ComponentJmhBenchmarks {
                 }
                 throw exception;
             }
+            String jdbcUrl = config.jdbcUrl() + "&currentSchema=" + schemaName;
+            HikariConfig poolConfig = new HikariConfig();
+            poolConfig.setJdbcUrl(jdbcUrl);
+            poolConfig.setUsername(config.username());
+            poolConfig.setPassword(config.password());
+            poolConfig.setMaximumPoolSize(1);
+            HikariDataSource dataSource;
+            try {
+                dataSource = new HikariDataSource(poolConfig);
+            } catch (RuntimeException exception) {
+                dropSchema(config.jdbcUrl(), config.username(), config.password(), schemaName,
+                        exception);
+                throw exception;
+            }
             return new DatabaseFixture(
-                    schemaName,
-                    config.jdbcUrl() + "?currentSchema=" + schemaName,
-                    config.username(),
-                    config.password());
+                    schemaName, jdbcUrl, config.username(), config.password(), dataSource);
         }
 
         private Connection openConnection() throws SQLException {
-            return DriverManager.getConnection(jdbcUrl, username, password);
+            return dataSource.getConnection();
         }
 
         private void truncateEvents() throws SQLException {
@@ -410,8 +427,6 @@ public class H1ComponentJmhBenchmarks {
                         + "timestamp TIMESTAMPTZ NOT NULL, "
                         + "data JSONB NOT NULL, "
                         + "UNIQUE (aggregate_id, sequence_number))");
-                statement.execute("CREATE INDEX idx_lazy_transformed_aggregate_id "
-                        + "ON lazy_transformed_events (aggregate_id)");
                 statement.execute("CREATE TABLE lazy_transform_evidence ("
                         + "aggregate_id UUID PRIMARY KEY, "
                         + "version INTEGER NOT NULL)");
@@ -513,6 +528,7 @@ public class H1ComponentJmhBenchmarks {
         }
 
         private void close() throws SQLException {
+            dataSource.close();
             try (Connection connection = DriverManager.getConnection(
                     jdbcUrl, username, password);
                  Statement statement = connection.createStatement()) {
@@ -525,7 +541,7 @@ public class H1ComponentJmhBenchmarks {
                 String username,
                 String password,
                 String schemaName,
-                SQLException originalException) {
+                Exception originalException) {
             try (Connection connection = DriverManager.getConnection(jdbcUrl, username, password);
                  Statement statement = connection.createStatement()) {
                 statement.execute("DROP SCHEMA IF EXISTS " + schemaName + " CASCADE");

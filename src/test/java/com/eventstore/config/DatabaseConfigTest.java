@@ -20,7 +20,9 @@ class DatabaseConfigTest {
 
         DatabaseConfig config = DatabaseConfig.load(configFile, Map.of());
 
-        assertEquals("jdbc:postgresql://localhost:5432/eventstore", config.jdbcUrl());
+        assertEquals(
+                "jdbc:postgresql://localhost:5432/eventstore?reWriteBatchedInserts=true",
+                config.jdbcUrl());
         assertEquals("benchmark", config.username());
         assertEquals("benchmark", config.password());
     }
@@ -37,7 +39,9 @@ class DatabaseConfigTest {
 
         DatabaseConfig config = DatabaseConfig.load(configFile, environment);
 
-        assertEquals("jdbc:postgresql://db.example.test:6543/events", config.jdbcUrl());
+        assertEquals(
+                "jdbc:postgresql://db.example.test:6543/events?reWriteBatchedInserts=true",
+                config.jdbcUrl());
         assertEquals("override-user", config.username());
         assertEquals("override-password", config.password());
     }

@@ -1,3 +1,5 @@
+STALE HISTORICAL REPORT
+
 Cost model (nanoseconds unless stated); source JMH runs:
   H1 pilot:    results\h1-pilot\20261201T195801024Z\jmh-results.json
   Components:  results\h1-components\20261202T142652933Z\jmh-results.json

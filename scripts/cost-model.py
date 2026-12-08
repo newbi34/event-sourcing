@@ -262,6 +262,7 @@ def generate_report() -> None:
     print("    k=full replays per aggregate; k*=break-even replay count; versions=schema versions.")
     print("    P_s=projection-rebuild cost for strategy s (omitted/set to zero in H7 estimates).")
     print("    H7 base=read+replay cost; upcast premium=extra transform cost; copy migration=one-time copy cost.")
+    print("    Copy migration assumes one whole-table scan and bulk write, not per-stream transactions.")
     print("    In H3 tables, copy=copy-and-transform and lazy=lazy transformation.")
     print()
 
@@ -328,7 +329,7 @@ def generate_report() -> None:
     )
     print("    Uniform unique-access fractions use the occupancy formula.")
     print("    Zipf fractions are fixed inputs from eksperimenti.md, not recalculated here.")
-    print("    Copy migration reads, transforms and batch-writes all streams.")
+    print("    Copy migration reads, transforms and batch-writes the full table in one pass.")
     print("    Lazy costs use first-read and subsequent evidence-hit component benchmarks.")
     h3_accesses = (
         ("uniform", 0.1, 1_000),
@@ -352,10 +353,12 @@ def generate_report() -> None:
     lazy_repeat = by_events(
         lazy_repeat_rows, events, "lazyReadAfterEvidenceHit"
     )
-    copy_migration_per_aggregate = (
-        db_read(events) + transform(events, 3) + batch_write(events)
+    total_events = H3_AGGREGATE_COUNT * events
+    copy_migration = (
+        db_read(total_events)
+        + transform(total_events, 3)
+        + batch_write(total_events)
     )
-    copy_migration = H3_AGGREGATE_COUNT * copy_migration_per_aggregate
 
     print("  distribution R   upcast(s)  copy-and-transform(s)  lazy(s)   predicted winner")
     h3_winners: list[str] = []
@@ -389,8 +392,8 @@ def generate_report() -> None:
         )
     print(
         f"  Forecast: upcasting wins {h3_winners.count('upcasting')}/{len(h3_winners)} "
-        "component-estimated cases, so these estimates do not support H3's "
-        "predicted lazy-transformation advantage at low Zipf R."
+        "component-estimated cases. These are forecasts, not evidence for or "
+        "against H3's strategy prediction."
     )
     print("  Full H3 measurements: NOT AVAILABLE (no access-distribution end-to-end benchmarks).")
     print()
@@ -447,7 +450,12 @@ def generate_report() -> None:
         for versions in (3, 10):
             depth = versions - 1
             transform_cost = transform(events, depth)
-            migration = db_read(events) + transform_cost + batch_write(events)
+            total_events = H7_AGGREGATE_COUNT * events
+            migration = (
+                db_read(total_events)
+                + transform(total_events, depth)
+                + batch_write(total_events)
+            ) / H7_AGGREGATE_COUNT
             break_even = (
                 migration / transform_cost if transform_cost > 0 else None
             )
@@ -475,13 +483,11 @@ def generate_report() -> None:
                     f"copy={seconds(copy)} s"
                 )
     print(
-        "  Forecast: in the early E=500, 3-version case, the weak/versioned "
-        "baseline proxy is cheapest at the shown k values, but those costs are "
-        "not measured; copy catches up with upcasting only after "
-        f"k*={h7_break_even_replays[(500, 3)]:,.1f}. In the late E=5,000, "
-        "10-version case, copy catches up with upcasting after "
-        f"k*={h7_break_even_replays[(5_000, 10)]:,.1f}, but the baseline proxy "
-        "still costs less than copy. "
+        "  Forecast: modeled break-even counts are "
+        f"k*={h7_break_even_replays[(500, 3)]:,.1f} (early) and "
+        f"k*={h7_break_even_replays[(5_000, 10)]:,.1f} (late). "
+        "These depend on extrapolated bulk-operation costs and unmeasured "
+        "baseline proxies; they do not establish H7's predicted winner."
     )
     print("  Full H7 measurements: NOT AVAILABLE (no four-strategy end-to-end benchmarks).")
     print()

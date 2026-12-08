@@ -57,7 +57,8 @@ public record DatabaseConfig(
     }
 
     public String jdbcUrl() {
-        return "jdbc:postgresql://" + host + ":" + port + "/" + database;
+        return "jdbc:postgresql://" + host + ":" + port + "/" + database
+                + "?reWriteBatchedInserts=true";
     }
 
     private static String setting(
