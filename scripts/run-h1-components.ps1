@@ -4,6 +4,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
+$wrapper = Join-Path $repositoryRoot "mvnw.cmd"
+$maven = if (Test-Path $wrapper) { $wrapper } else { (Get-Command mvn -ErrorAction Stop).Source }
 $runId = [DateTime]::UtcNow.ToString("yyyyMMdd'T'HHmmssfff'Z'")
 $outputDirectory = Join-Path $repositoryRoot (Join-Path $OutputRoot $runId)
 
@@ -38,12 +40,18 @@ try {
         throw "Could not read the Java version."
     }
     $javaVersion = ($javaVersionOutput | Out-String).Trim()
+    if ($javaVersion -notmatch '(?m)^(?:openjdk|java) version "21(?:\.|")') {
+        throw "Set PATH and JAVA_HOME to JDK 21."
+    }
 
-    $mavenVersionOutput = & $env:ComSpec /d /c '.\mvnw.cmd -version 2>&1'
-    if ($LASTEXITCODE -ne 0) {
+    $mavenVersionResult = Invoke-NativeCommandWithOutput { & $maven -version }
+    if ($mavenVersionResult.ExitCode -ne 0) {
         throw "Could not read the Maven version."
     }
-    $mavenVersion = ($mavenVersionOutput | Out-String).Trim()
+    $mavenVersion = $mavenVersionResult.Output
+    if ($mavenVersion -notmatch 'Java version: 21(?:\.|,)') {
+        throw "Set JAVA_HOME to JDK 21 for Maven."
+    }
 
     $commitResult = Invoke-NativeCommandWithOutput { & git rev-parse HEAD }
     if ($commitResult.ExitCode -ne 0) {
@@ -51,7 +59,7 @@ try {
     }
 
     $buildResult = Invoke-NativeCommandWithOutput {
-        & .\mvnw.cmd clean -Pbenchmarks -DskipTests package
+        & $maven clean -Pbenchmarks -DskipTests package
     }
     $buildResult.Output |
         Out-File -FilePath (Join-Path $outputDirectory "build.log") -Encoding utf8
@@ -70,6 +78,7 @@ try {
     }
 
     $environment = [ordered]@{
+        environment = "development-windows"
         runIdUtc = $runId
         gitCommit = $commitResult.Output
         javaVersion = $javaVersion

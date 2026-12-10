@@ -4,6 +4,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
+$wrapper = Join-Path $repositoryRoot "mvnw.cmd"
+$maven = if (Test-Path $wrapper) { $wrapper } else { (Get-Command mvn -ErrorAction Stop).Source }
 $runId = [DateTime]::UtcNow.ToString("yyyyMMdd'T'HHmmssfff'Z'")
 $outputDirectory = Join-Path $repositoryRoot (Join-Path $OutputRoot $runId)
 
@@ -35,13 +37,18 @@ try {
         throw "Could not read the Java version."
     }
     $javaVersion = ($javaVersionOutput | Out-String).Trim()
+    if ($javaVersion -notmatch '(?m)^(?:openjdk|java) version "21(?:\.|")') {
+        throw "Set PATH and JAVA_HOME to JDK 21."
+    }
 
-    $mavenVersionOutput = & $env:ComSpec /d /c '.\mvnw.cmd -version 2>&1'
-    $mavenVersionExitCode = $LASTEXITCODE
-    if ($mavenVersionExitCode -ne 0) {
+    $mavenVersionResult = Invoke-NativeCommandWithOutput { & $maven -version }
+    if ($mavenVersionResult.ExitCode -ne 0) {
         throw "Could not read the Maven version."
     }
-    $mavenVersion = ($mavenVersionOutput | Out-String).Trim()
+    $mavenVersion = $mavenVersionResult.Output
+    if ($mavenVersion -notmatch 'Java version: 21(?:\.|,)') {
+        throw "Set JAVA_HOME to JDK 21 for Maven."
+    }
 
     $commitResult = Invoke-NativeCommandWithOutput { & git rev-parse HEAD }
     if ($commitResult.ExitCode -ne 0) {
@@ -50,7 +57,7 @@ try {
     $commit = $commitResult.Output
 
     $buildResult = Invoke-NativeCommandWithOutput {
-        & .\mvnw.cmd clean -Pbenchmarks -DskipTests package
+        & $maven clean -Pbenchmarks -DskipTests package
     }
     $buildResult.Output | Out-File -FilePath (Join-Path $outputDirectory "build.log") -Encoding utf8
     if ($buildResult.ExitCode -ne 0) {
@@ -73,6 +80,7 @@ try {
     $processorModel = $processor.Name.Trim()
 
     $environment = [ordered]@{
+        environment = "development-windows"
         runIdUtc = $runId
         gitCommit = $commit
         javaVersion = $javaVersion
@@ -84,7 +92,7 @@ try {
         jmhVersion = "1.37"
         dataSeed = 12345
         reconstructionSample = [ordered]@{
-            population = 10000
+            population = "min(10000, floor(10000000 / eventsPerStream))"
             sampleSize = 1000
             sampleSelection = "uniform without replacement, fixed seed"
         }
@@ -102,6 +110,7 @@ try {
             mode = "AverageTime"
             unit = "ns/op"
         }
+        upcasting = "OptionalAttributeUpcasting production chain, version-1 inputs"
         scope = "In-memory JSON payload deserialization, all-event upcasting, and reconstruction of a fixed 1,000-aggregate sample; PostgreSQL I/O excluded."
     }
     $environment | ConvertTo-Json -Depth 8 |

@@ -5,9 +5,10 @@ import com.eventstore.event.NewEvent;
 import com.eventstore.event.StoredEvent;
 import com.eventstore.generator.EventGenerator;
 import com.eventstore.generator.GeneratedAggregate;
+import com.eventstore.upcasting.OptionalAttributeUpcasting;
+import com.eventstore.upcasting.UpcastingChain;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -49,43 +50,17 @@ public class H1JmhBenchmarks {
 
     @Benchmark
     public void upcastEvents(MicrobenchmarkState state, Blackhole blackhole) {
-        blackhole.consume(applyUpcastingSteps(state.sourceEvents, state.chainDepth));
+        blackhole.consume(state.chain.upcast(state.sourceEvents));
     }
 
     @Benchmark
     @OperationsPerInvocation(1_000)
     public void reconstructSample(ReconstructionState state, Blackhole blackhole)
             throws IOException {
-        for (SerializedStream source : state.streams) {
-            List<StoredEvent> deserialized = state.deserializeSource(source);
-            List<StoredEvent> upcasted = applyUpcastingSteps(deserialized, state.chainDepth);
-            blackhole.consume(BankAccount.replay(source.aggregateId(), upcasted).state());
-        }
+        state.sample.reconstruct(blackhole);
     }
 
-    private static List<StoredEvent> applyUpcastingSteps(
-            List<StoredEvent> source, int chainDepth) {
-        List<StoredEvent> current = source;
-        for (int step = 1; step <= chainDepth; step++) {
-            List<StoredEvent> transformed = new ArrayList<>(current.size());
-            for (StoredEvent event : current) {
-                ObjectNode data = (ObjectNode) event.data().deepCopy();
-                data.put("_benchmarkStep", step);
-                transformed.add(new StoredEvent(
-                        event.eventId(),
-                        event.aggregateId(),
-                        event.sequenceNumber(),
-                        event.eventType(),
-                        event.version() + 1,
-                        event.timestamp(),
-                        data));
-            }
-            current = transformed;
-        }
-        return current;
-    }
-
-    private static List<StoredEvent> toStoredEvents(GeneratedAggregate aggregate) {
+    static List<StoredEvent> toStoredEvents(GeneratedAggregate aggregate) {
         Instant timestamp = Instant.parse("2026-01-01T00:00:00Z");
         List<StoredEvent> events = new ArrayList<>(aggregate.events().size());
         for (int index = 0; index < aggregate.events().size(); index++) {
@@ -123,7 +98,7 @@ public class H1JmhBenchmarks {
         return new SerializedStream(aggregate.aggregateId(), eventTypes, payloads);
     }
 
-    private static GeneratedAggregate generateAggregate(int eventsPerStream) {
+    static GeneratedAggregate generateAggregate(int eventsPerStream) {
         return EventGenerator.generateEvents(
                 EventGenerator.DEFAULT_SEED, 1, eventsPerStream).iterator().next();
     }
@@ -157,15 +132,14 @@ public class H1JmhBenchmarks {
         @Param({"0", "1", "3", "6", "9"})
         public int chainDepth;
 
-        private final ObjectMapper objectMapper = new ObjectMapper();
         private List<StoredEvent> sourceEvents;
-        private List<String> serializedPayloads;
+        private UpcastingChain chain;
 
         @Setup(Level.Trial)
-        public void setUp() throws IOException {
+        public void setUp() {
             GeneratedAggregate aggregate = generateAggregate(eventsPerStream);
             sourceEvents = toStoredEvents(aggregate);
-            serializedPayloads = serializePayloads(objectMapper, sourceEvents);
+            chain = OptionalAttributeUpcasting.toVersion(chainDepth + 1);
         }
     }
 
@@ -177,20 +151,39 @@ public class H1JmhBenchmarks {
         @Param({"0", "3", "9"})
         public int chainDepth;
 
-        private final ObjectMapper objectMapper = new ObjectMapper();
-        private List<SerializedStream> streams;
+        private ReconstructionSample sample;
 
         @Setup(Level.Trial)
         public void setUp() throws IOException {
+            sample = new ReconstructionSample(eventsPerStream, chainDepth + 1);
+        }
+    }
+
+    static final class ReconstructionSample {
+        private final ObjectMapper objectMapper = new ObjectMapper();
+        private final List<SerializedStream> streams;
+        private final UpcastingChain chain;
+
+        ReconstructionSample(int eventsPerStream, int targetVersion) throws IOException {
+            chain = OptionalAttributeUpcasting.toVersion(targetVersion);
+            int population = Math.min(EventGenerator.DEFAULT_AGGREGATE_COUNT,
+                    10_000_000 / eventsPerStream);
             List<SerializedStream> sample = new ArrayList<>(1_000);
             for (GeneratedAggregate aggregate : EventGenerator.generateSampleEvents(
                     EventGenerator.DEFAULT_SEED,
-                    EventGenerator.DEFAULT_AGGREGATE_COUNT,
+                    population,
                     1_000,
                     eventsPerStream)) {
                 sample.add(serializeAggregate(objectMapper, aggregate));
             }
             streams = List.copyOf(sample);
+        }
+
+        void reconstruct(Blackhole blackhole) throws IOException {
+            for (SerializedStream source : streams) {
+                List<StoredEvent> upcasted = chain.upcast(deserializeSource(source));
+                blackhole.consume(BankAccount.replay(source.aggregateId(), upcasted).state());
+            }
         }
 
         private List<StoredEvent> deserializeSource(SerializedStream source)

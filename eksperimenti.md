@@ -129,17 +129,20 @@ Za H3 se uporabi 10.000 agregatov. Nivoji R in analitično ocenjeni deleži agre
 | Porazdelitev | R | Število dostopov | Delež agregatov, prebranih vsaj enkrat |
 |---|---:|---:|---:|
 | Enakomerna | 0,1 | 1.000 | 9,5 % |
+| Enakomerna | 0,25 | 2.500 | 22,1 % |
 | Enakomerna | 0,5 | 5.000 | 39 % |
 | Enakomerna | 1 | 10.000 | 63 % |
-| Enakomerna | 3 | 20.000 | 95 % |
+| Enakomerna | 2 | 20.000 | 86,5 % |
+| Enakomerna | 5 | 50.000 | 99,3 % |
 | Enakomerna | 10 | 100.000 | 100 % |
-
 | Zipf (s = 1) | 0,1 | 1.000 | 5,1 % |
 | Zipf (s = 1) | 1 | 10.000 | 28 % |
 | Zipf (s = 1) | 10 | 100.000 | 86 % |
 | Zipf (s = 1) | 100 | 1.000.000 | 100 % |
 
 Deleži so zaokrožene analitične ocene pri 10.000 agregatih. Uporabljeni nivoji so R = 0,1/0,25/0,5/1/2/5/10 za enakomerno porazdelitev in R = 0,1/1/10/100 za Zipfovo porazdelitev.
+
+Pri A neodvisnih dostopih je pričakovani delež prebranih agregatov (1/N) · Σᵢ [1 − (1 − pᵢ)^A]. Pri enakomerni porazdelitvi je pᵢ = 1/N, pri Zipfovi porazdelitvi s = 1 pa pᵢ = 1/(i · Σⱼ 1/j), kjer vsota teče od 1 do N.
 
 Ta faktor je posebej pomemben za primerjavo lazy transformation z ostalimi strategijami.
 
@@ -301,7 +304,7 @@ Polno predvajanje je definirano kot rekonstrukcija vseh agregatov iz celotne zgo
 
 Pri neenakomerni porazdelitvi dostopa do agregatov (Zipfova porazdelitev) ima lazy transformation nižji skupni strošek kot copy-and-transform in upcasting, saj se transformirajo samo agregati, do katerih dejansko dostopamo. Pri enakomerni porazdelitvi dostopa se njegova prednost zmanjša ali izgine.
 
-V H3 se v shrambo dogodkov ne dodajajo novi dogodki. Pri primerjavi z upcastingom se dodatni strošek upcastinga na branje napove iz pilotnih meritev. Pri 100 dogodkih in 3 korakih znaša njegova začetna ocena 30–300 µs na branje (100 × 3 × 0,1–1 µs). Prvo branje pri lazy transformation stane M_L; predvideno število branj do izenačenja z upcastingom je n* = ceil(M_L / ΔT_U), kjer je ΔT_U izmerjeni dodatni strošek upcastinga na branje. M_L in ΔT_U se ocenita v pilotnih meritvah, napoved pa se primerja z izmerjenim številom branj posameznega agregata.
+V H3 se v shrambo dogodkov ne dodajajo novi dogodki. Pri primerjavi z upcastingom se dodatni strošek upcastinga na branje napove iz pilotnih meritev. Pri 100 dogodkih in 3 korakih znaša njegova začetna ocena 30–300 µs na branje (100 × 3 × 0,1–1 µs). Prvo branje pri lazy transformation ima pribitek M_L nad stroškom ponovljenega branja. Ob enakem osnovnem strošku branja je predvideno število branj do izenačenja z upcastingom n* = ceil(M_L / ΔT_U), kjer je ΔT_U izmerjeni dodatni strošek upcastinga na branje. M_L in ΔT_U se ocenita v pilotnih meritvah, napoved pa se primerja z izmerjenim številom branj posameznega agregata.
 
 **Metrike:**
 - Skupni čas izvajanja.
@@ -329,9 +332,9 @@ Uporabita se enakomerna porazdelitev in Zipfova porazdelitev s parametrom s=1, p
 Hipoteza je podprta, če:
 1. Pri Zipfovi porazdelitvi lazy transformation doseže nižji skupni strošek kot preostali strategiji pri R ≤ 3. Pri višjih R se izmeri in poroča, pri kateri vrednosti njegova prednost izgine.
 2. Se njena prednost zmanjša pri enakomerni porazdelitvi.
-3. Pri enakomerni porazdelitvi lazy transformation izgubi prednost pred copy-and-transform pri razmerju (R) med 2 in 3.
+3. Pri enakomerni porazdelitvi se točka preloma med lazy transformation in copy-and-transform napove iz meritev. M_L je dodatni strošek prvega lazy branja glede na ponovljeno branje, M_B je strošek paketne migracije na agregat, c pa skupni osnovni strošek branja. Na agregat sta stroška približno R · c + (1 − e⁻ᴿ) · M_L in R · c + M_B. Če velja 0 < M_B < M_L, je napoved R* = −ln(1 − M_B/M_L). Če M_B ≥ M_L, model pri pozitivnih R ne napove končnega prehoda v korist copy-and-transform.
 
-za točko 3. se izmeri točko preloma in poroča zadnji testirani nivo R s prednostjo in prvi nivo brez nje.
+Za točko 3 se izmerjeni prelom primerja z napovedjo. Poročata se zadnji testirani nivo R s prednostjo lazy transformation in prvi nivo brez nje, če ju zajeti nivoji razmejijo. Če se izmerjena ponovljena branja po strategijah razlikujejo, se v tabeli stroškov uporabita ločeni meritvi.
 
 Posebej se preveri vpliv razmerja med številom dostopov in številom agregatov. Pri velikem številu dostopov se postopoma transformira vedno več agregatov, zaradi česar lahko prednost lazy transformation izgine.
 
@@ -488,6 +491,8 @@ Za preverjanje hipoteze se uporabita dve skupini konfiguracij:
 
 Za strategijo s je skupni strošek po k polnih rekonstrukcijah C_s(k) = M_s + k · (R_s + P_s), kjer je M_s začetni strošek migracije, R_s čas rekonstrukcije agregatov, P_s pa čas obnove projekcij. Krivulje in presečišča se poročajo za k; za upcasting proti copy-and-transform se presečišče primerja tudi z napovedjo iz H2.
 
+Pri copy-and-transform začetni strošek M_s vključuje obnovo obeh projekcij po migraciji. Za P_s se izmeri obnova iz dogodkov, ki jih strategija uporablja pri poznejšem branju. Komponentna napoved uporablja izmerjeno obnovo v pomnilniku na agregat za izvirne in že pretvorjene dogodke. Celovita meritev zajame vseh 1.000 agregatov ter vhod in izhod projekcij. Napoved za weak schema in versioned events uporablja osnovni strošek branja, rekonstrukcije in projekcij. Meritve obeh strategij preverijo to predpostavko.
+
 Hipoteza je podprta, če:
 
 1. V zgodnji fazi razvoja sistema imata weak schema in versioned events nižji C_s(k) kot upcasting in copy-and-transform.
@@ -531,6 +536,8 @@ Tok dogodkov bo generiran sintetično. Predlagana porazdelitev tipov dogodkov je
 
 Generator med ustvarjanjem dogodkov spremlja stanje in status računa ter upošteva domenska pravila. `MoneyWithdrawn` ustvari le za aktivni račun in za znesek, ki ne preseže trenutnega stanja; `AccountBlocked` ustvari le za aktiven račun, `AccountUnblocked` pa le za blokiranega. Če je predlagani tip dogodka v trenutnem stanju nedovoljen, generator ponovno izbere med dovoljenimi tipi po njihovih utežeh. Zato so deleži v tabeli ciljne uteži, dejanski deleži pa se lahko nekoliko razlikujejo in se zabeležijo.
 
+Generator za takšno ponovno izbiro uporabi samostojne tipe dogodkov, da ohrani že razporejene pare imen. Pri ponovnem izboru dviga določi znesek v veljavnem razponu. Ob koncu vsakega generiranja zabeleži seme, število in dolžino tokov, razdaljo T4 ter dejanska števila in deleže tipov.
+
 Stanje računa se izračuna iz dogodkov: `AccountOpened` določi začetno stanje, valuto in povezavo s stranko ter račun odpre v aktivnem statusu; valuta in povezava se v preostalem toku ne spreminjata. Vplačila in veljavni dvigi spreminjajo stanje, status pa se spreminja z dovoljenimi prehodi blokade in odblokade.
 
 ### 7.2 Razporeditev dogodkov za T3 in T4
@@ -538,6 +545,8 @@ Stanje računa se izračuna iz dogodkov: `AccountOpened` določi začetno stanje
 Za T3 se v zgodovini pojavi dogodek `AccountContactDetailsChanged`, ki vsebuje obe spremembi (e-poštni naslov in telefonsko številko). Pri transformaciji se ta dogodek nadomesti z dvema zaporednima dogodkoma: najprej `AccountEmailChanged`, nato `AccountPhoneChanged`. Oba nova dogodka ohranita povezavo z izvirnim dogodkom prek `sourceEventId` in skupnega `changeId`.
 
 Za T4 se dogodka `AccountHolderFirstNameChanged` in `AccountHolderLastNameChanged` v osnovnem toku generirata kot sosednji par, ki predstavlja eno logično spremembo imena. Oba imata enak `changeId`. V scenarijih H5 generator vstavi med par W − 1 drugih dogodkov, tako da sta njuni poziciji v toku oddaljeni W; uporabljene vrednosti so W = 2, 4, 8 in 16. Vmesni dogodki spreminjajo polja, neodvisna od imena imetnika, pari pa se ne prekrivajo. Transformacija ju združi v en dogodek `AccountHolderNameChanged`, ki vsebuje `givenName` in `familyName` ter reference na oba izvorna dogodka. Združeni dogodek se postavi na mesto prvega dogodka para, zato transformacija do prihoda drugega dogodka medpomni prvi dogodek in vse vmesne dogodke, nato pa izpiše vmesne dogodke v prvotnem vrstnem redu. Par se določi izključno z `changeId`; dogodkov z različnima `changeId` se nikoli ne združi.
+
+Za primerljivost H5 uporablja enako število parov pri vseh štirih oknih. Število je omejeno na ⌊(E − 1)/17⌋, saj par z vmesnimi dogodki pri W = 16 zasede 17 mest poleg dogodka odprtja. Pri E = 100 to pomeni pet parov pri vsakem W.
 
 ---
 
@@ -548,7 +557,7 @@ Naslednja konfiguracija je predlagana referenčna konfiguracija. Pred začetkom 
 | Komponenta | Predlagana konfiguracija |
 |---|---|
 | Operacijski sistem | Ubuntu Server 24.04 LTS, 64-bit |
-| Java | OpenJDK 26 (zabeležiti natančno izdajo in build) |
+| Java | OpenJDK 21 LTS (zabeležiti natančno izdajo in build) |
 | Gradilno orodje | Maven 3.9.x |
 | JSON knjižnica | Jackson Databind 2.18.x (zabeležiti natančno različico vseh Jackson modulov) |
 | Mikrobenčmarki | JMH 1.37 |
@@ -561,6 +570,8 @@ Naslednja konfiguracija je predlagana referenčna konfiguracija. Pred začetkom 
 Največja konfiguracija je omejena na 10^7 dogodkov. Ob grobi oceni 400–500 B na dogodek skupaj z indeksi to pomeni približno 4–5 GB za podatke in indekse. Med copy-and-transform, ko sočasno obstajata izvorni in ciljni zapis, je pričakovana zasedenost približno 8–10 GB. Po tej oceni 64-GB disk zadošča. Dejansko porabo je treba zabeležiti pri največji konfiguraciji.
 
 Različice v tabeli so ciljna izbira in ne nadomeščajo zapisa dejansko uporabljenih različic. Med vsemi primerjanimi strategijami morajo biti strojna oprema, JVM, konfiguracija podatkovne baze in način dostopa do podatkov enaki.
+
+Kalibracijske meritve JMH in PostgreSQL 16 tečejo neposredno v istem gostujočem Ubuntu sistemu na referenčni VM. JDBC se poveže prek zanke na VM, podatki PostgreSQL pa so na lokalno priklopljenem SSD. Pilotni zagoni na Windows, v Docker Desktop ali WSL2 so razvojni rezultati. Kalibracija uporabi ločeno zbrane Linux meritve z JDK 21.
 
 ## 9. Način merjenja
 

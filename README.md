@@ -1,6 +1,6 @@
 # PostgreSQL Event Store
 
-A small Java 17 event store backed by PostgreSQL 16. It appends versioned JSON events
+A small Java 21 LTS event store backed by PostgreSQL 16. It appends versioned JSON events
 to aggregate streams and reads them back in sequence order.
 
 ## Start PostgreSQL
@@ -28,11 +28,10 @@ To remove the former redundant aggregate index from an existing volume, apply
 `DROP INDEX IF EXISTS idx_events_aggregate_id;` once; the initialization script is not
 re-run automatically for an existing volume.
 
-To run the example (requires Java 17 or newer; the Maven Wrapper downloads Maven
-automatically the first time):
+To run the example, use JDK 21 and Maven:
 
 ```powershell
-.\mvnw.cmd compile exec:java
+mvn compile exec:java
 ```
 
 The basic example appends version 1 bank-account events, reads the stream, and replays
@@ -42,7 +41,7 @@ This baseline does not perform upcasting.
 Run the test suite with:
 
 ```powershell
-.\mvnw.cmd test
+mvn test
 ```
 
 Surefire reports are written to `target\surefire-reports\`.
@@ -54,18 +53,24 @@ in-memory stream. It does not update stored events. T1 adds `ownerEmail`, T2 ren
 `ownerId` to `customerId`, T3 splits contact changes while retaining their
 `sourceEventId` and `changeId`, and T4 merges matching name changes. T4 validates the
 pair's `changeId` and maximum event distance; an unmatched pair fails the upcast.
-The generator accepts T4 windows 2, 4, 8, and 16.
+The generator places T4 pairs next to each other in baseline streams. Pass
+an explicit window of 2, 4, 8, or 16 to generate H5 streams with that exact
+distance. H5 holds pair count constant across the four windows. Each completed
+generation logs the realized counts and shares of event types.
 
-`UpcastingChain` applies registered upcasters in order and supports the specification's
-chain depths V1=0, V2=3, and V3=9. The specification defines the depths but does not
-define nine distinct schema transformations, so the nine-step chain must be supplied
-explicitly rather than filled with invented no-op migrations.
+`UpcastingChain` applies registered upcasters in order. Pass a version from 1
+through 10 to `OptionalAttributeUpcasting.toVersion` to build the chain shared
+by H1, H6, and H7. Nine consecutive migrations add `sourceSystem`, `channel`,
+`correlationId`, `causationId`, `actorId`, `requestId`, `tenantId`, `traceId`,
+and `externalReference`. Each adds a nullable attribute to events at its source
+version, preserves existing values and event identity, and advances the schema
+version by one. The same chain can be passed to `EventStore.copyAndTransform`.
 
 To generate and store the experiment's default bank-account dataset (10,000 accounts,
 100 events per account, seed 12345), run:
 
 ```powershell
-.\mvnw.cmd exec:java "-Dexec.args=generate"
+mvn exec:java "-Dexec.args=generate"
 ```
 
 This inserts 1,000,000 version-1 JSON events in one transaction. Account IDs and event
@@ -130,13 +135,16 @@ dependencies to the regular application build. It measures:
 - In-memory deserialization, upcasting, and replay of a fixed-seed, uniform
   1,000-aggregate sample at those stream lengths and depths 0/3/9.
 
-The reconstruction benchmark excludes PostgreSQL reads. Each chain step
-deep-copies and changes the JSON data of every event, so it models the H1
-assumption that 100% of events are transformed; it is not one of the domain
-T1–T4 transformations. Each reconstruction invocation processes 1,000
-aggregates; JMH reports its time normalized per aggregate.
+The reconstruction benchmark excludes PostgreSQL reads. Its version-1 inputs
+exercise every selected migration for every event through the production
+`UpcastingChain`. Each reconstruction invocation processes 1,000 aggregates
+and JMH reports its time per aggregate. `SchemaEvolutionJmhBenchmarks` measures
+the same in-memory reconstruction path for H6 with target versions 1/3/10
+and H7 with target versions 3/10 and stream lengths 500/5,000. These cases
+cover the upcasting arm. H6 strategy comparisons and H7 database migration
+and other strategy measurements require separate benchmarks.
 
-Run the full pilot in PowerShell:
+Run a development pilot on Windows in PowerShell:
 
 ```powershell
 .\scripts\run-h1-pilot.ps1
@@ -149,6 +157,24 @@ interval; the environment file records the commit, JVM, OS, CPU count, benchmark
 parameters, and JMH settings. Do not combine raw measurements from different
 machines or JVM configurations into one result file. Derived tables/plots
 should be generated separately so the raw measurements remain unchanged.
+
+To profile allocations and GC for the 25 H1 upcasting cases and plot the
+residuals, run the following from the repository root with Maven and Java on
+the PATH:
+
+```powershell
+mvn -Pbenchmarks -DskipTests package
+New-Item -ItemType Directory -Force results/h1-gc/run | Out-Null
+java -jar target/benchmarks.jar '.*H1JmhBenchmarks.upcastEvents$' -prof gc -f 1 -wi 2 -i 3 -w 300ms -r 300ms -jvmArgs '-Xms512m -Xmx512m' -foe true -rf json -rff results/h1-gc/run/jmh-results.json
+py scripts/cost-model.py --upcast-only --upcast-results results/h1-gc/run/jmh-results.json --output results/h1-gc/run/analysis.txt --residual-plot results/h1-gc/run/residuals.svg
+```
+
+The analysis fits latency against chain depth separately for each stream
+length, including depth zero. It reports the fitted intercept, slope, R²,
+residuals, and allocation and collection metrics. Keep production-chain
+measurements separate from older pilot runs that used a benchmark-local loop.
+To run the H6 and H7 upcasting cases, use
+`java -jar target/benchmarks.jar '.*SchemaEvolutionJmhBenchmarks.*'`.
 
 ## H1 component benchmarks
 
@@ -163,10 +189,10 @@ Each JMH trial creates a uniquely named schema and drops only that schema at
 trial teardown. Write benchmarks truncate their isolated events table between
 iterations. Lazy benchmarks use the specified parallel event-table and
 aggregate-id/version evidence shape, but are benchmark-only prototypes, not an
-implemented production lazy strategy. Snapshot and projection-rebuild costs
-are not measured because those mechanisms are not implemented yet.
+implemented production lazy strategy. The component suite excludes snapshots
+and projection rebuilds. The H7 suite measures in-memory projection rebuilds separately.
 
-Run the component suite in PowerShell:
+Run the development component suite on Windows in PowerShell:
 
 ```powershell
 .\scripts\run-h1-components.ps1
@@ -175,15 +201,85 @@ Run the component suite in PowerShell:
 Results and environment metadata are stored under
 `results\h1-components\` separately from the in-memory H1 pilot.
 
+## Reference VM calibration
+
+Use Ubuntu Server 24.04 LTS x64 on Azure `Standard_D4s_v5` with 4 vCPU,
+16 GiB RAM and a managed OS SSD of at least 64 GiB. Keep the project and
+PostgreSQL data on the VM's Linux filesystem. Record the disk SKU and its
+provisioned IOPS and throughput alongside the runner logs. Configure inbound SSH
+with a public key and restrict it to your client IP. PostgreSQL uses
+loopback on the VM. [Azure Ubuntu VM quickstart](https://learn.microsoft.com/azure/virtual-machines/linux/quick-create-portal?tabs=ubuntu) · [Dsv5 specifications](https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dsv5-series)
+
+On the VM, install OpenJDK 21, native PostgreSQL 16 and the command-line tools.
+Install a Maven 3.9.x binary distribution separately and put its `bin` on
+the PATH. The Ubuntu 24.04 `maven` package is 3.8.7. [Apache Maven installation](https://maven.apache.org/install) · [Ubuntu package](https://packages.ubuntu.com/noble/maven)
+
+```bash
+sudo apt update
+sudo apt install openjdk-21-jdk postgresql-16 git python3
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+mvn -version
+
+sudo -u postgres createuser --pwprompt benchmark
+sudo -u postgres createdb --owner=benchmark eventstore
+sudo -u postgres psql -c "ALTER SYSTEM SET shared_buffers = '4GB'"
+sudo systemctl restart postgresql
+```
+
+In the project checkout, run the three suites sequentially on the same VM
+and with the same revision and JDK:
+
+```bash
+export DB_HOST=127.0.0.1 DB_PORT=5432 DB_NAME=eventstore DB_USER=benchmark
+read -rsp 'Benchmark database password: ' DB_PASSWORD
+echo
+export DB_PASSWORD
+
+bash scripts/run-reference-benchmarks.sh pilot
+bash scripts/run-reference-benchmarks.sh components
+bash scripts/run-reference-benchmarks.sh projections
+python3 scripts/cost-model.py --output results/reference/cost-model.txt
+unset DB_PASSWORD
+```
+
+The runner saves JMH JSON, build and console logs, system and JVM metadata,
+and PostgreSQL server settings under `results/reference/`. Keep the raw
+runs and copy them off the VM before releasing it. Azure stops compute
+billing when the VM is deallocated. Disks and some networking resources
+can continue to incur charges. [Azure VM billing states](https://learn.microsoft.com/azure/virtual-machines/states-billing)
+
 ## Cost-model forecasts
 
-Use the standard-library Python script to fit simple per-event costs to the latest
-non-empty H1 pilot and component JMH result files and print forecasts for H2, H3,
-H4, and H7. The report is also saved to `results\cost-model.txt` by default:
+Use the standard-library Python script to fit costs to completed reference VM
+runs and print forecasts for H2, H3, H4, and H7. It checks that inputs share the
+same reference host, Git revision, Linux kernel, and Java build. Use
+`--development-results` only for exploratory analysis of older runs.
 
 ```powershell
-py .\scripts\cost-model.py
+python3 scripts/cost-model.py --output results/reference/cost-model.txt
 ```
+
+Use `--upcast-results` to select a separate JMH run for the upcasting fits.
+The forecasts use the fitted latency difference from depth zero at each
+length. They interpolate per-event rates between measured lengths. The checked-in
+`results/cost-model.txt` records the historical pilot that used the earlier loop.
+
+The H7 projection component measures both in-memory projections on one
+aggregate per operation, using version-1 events and events already migrated
+to versions 3 or 10. Run it at both H7 stream lengths after building the JMH jar:
+
+```powershell
+New-Item -ItemType Directory -Force results/h7-projections/run | Out-Null
+java -jar target/benchmarks.jar '.*h7RebuildProjections$' -rf json -rff results/h7-projections/run/jmh-results.json
+```
+
+The cost model loads the latest reference projection run, or a run supplied with
+`--projection-results`. It includes an initial rebuild in copy-and-transform
+migration cost and a projection rebuild in each recurring cycle. H7 totals
+require measured projection scores. They scale the component timings to
+1,000 aggregates and leave projection storage I/O for end-to-end measurement.
 
 Choose another output file with `--output`:
 
@@ -192,9 +288,9 @@ py .\scripts\cost-model.py --output results\forecasts\cost-model.txt
 ```
 
 These are component-based estimates, not validation of the hypotheses. H2/H3/H4/H7
-end-to-end benchmark suites are not implemented; snapshot, projection-rebuild,
-and strategy-specific weak-schema/versioned-event costs are not measured. The
-script reports those limitations alongside its forecasts.
+end-to-end benchmark suites still require measurements. Snapshot, projection
+storage I/O, and strategy-specific weak-schema/versioned-event costs remain
+unmeasured. The script reports those limitations alongside its forecasts.
 `EventStore.copyAndTransform(targetTable, upcaster)` provides the table migration
 path. It reads the source table through one ordered cursor, transforms one aggregate
 at a time, and batches destination inserts across stream boundaries in chunks of
@@ -206,6 +302,6 @@ streaming migration.
 For an abbreviated launch check, use JMH directly:
 
 ```powershell
-.\mvnw.cmd clean -Pbenchmarks -DskipTests package
+mvn clean -Pbenchmarks -DskipTests package
 java -jar target\benchmarks.jar "com.eventstore.benchmark.H1JmhBenchmarks.*" -f 1 -wi 0 -i 1 -r 100ms -p eventsPerStream=100 -p chainDepth=0,3
 ```

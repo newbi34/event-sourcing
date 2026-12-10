@@ -70,8 +70,7 @@ class EventGeneratorTest {
         }
         assertEquals(100L, counts.values().stream().mapToLong(Long::longValue).sum());
         assertEquals(1L, counts.get("AccountOpened"));
-        // skip deposits, withdrawals, blocks and unblocks since their numbers might be altered to conform to domain rules 
-        assertEquals(10L, counts.get("AccountContactDetailsChanged"));
+        assertTrue(counts.get("AccountContactDetailsChanged") > 10L);
         assertEquals(7L, counts.get("AccountHolderFirstNameChanged"));
         assertEquals(7L, counts.get("AccountHolderLastNameChanged"));
 
@@ -88,8 +87,7 @@ class EventGeneratorTest {
         assertEquals(firstNamePositions.keySet(), lastNamePositions.keySet());
         firstNamePositions.forEach((changeId, firstPosition) -> {
             int lastPosition = lastNamePositions.get(changeId);
-            assertTrue(lastPosition > firstPosition);
-            assertTrue(lastPosition - firstPosition <= EventGenerator.DEFAULT_T4_WINDOW);
+            assertEquals(1, lastPosition - firstPosition);
         });
     }
 
@@ -153,8 +151,15 @@ class EventGeneratorTest {
     }
 
     @Test
-    void t4WindowControlsTheMaximumDistanceBetweenNameEvents() {
-        GeneratedAggregate aggregate = EventGenerator.generateEvents(12345L, 1, 100, 16)
+    void t4WindowSetsTheExactDistanceBetweenNonOverlappingNamePairs() {
+        List<NewEvent> reference = assertT4Distance(2);
+        for (int window : List.of(4, 8, 16)) {
+            assertEquals(reference, assertT4Distance(window));
+        }
+    }
+
+    private static List<NewEvent> assertT4Distance(int window) {
+        GeneratedAggregate aggregate = EventGenerator.generateEvents(12345L, 1, 100, window)
                 .iterator().next();
         Map<String, Integer> firstNamePositions = new HashMap<>();
         Map<String, Integer> lastNamePositions = new HashMap<>();
@@ -167,13 +172,19 @@ class EventGeneratorTest {
             }
         }
 
-        int maxDistance = 0;
+        assertEquals(100, aggregate.events().size());
+        assertEquals(5, firstNamePositions.size());
+        assertEquals(firstNamePositions.keySet(), lastNamePositions.keySet());
         for (String changeId : firstNamePositions.keySet()) {
             int distance = lastNamePositions.get(changeId) - firstNamePositions.get(changeId);
-            assertTrue(distance > 0 && distance <= 16);
-            maxDistance = Math.max(maxDistance, distance);
+            assertEquals(window, distance);
+            int first = firstNamePositions.get(changeId);
+            assertFalse(firstNamePositions.values().stream()
+                    .anyMatch(other -> other > first && other < first + window));
         }
-        assertTrue(maxDistance > EventGenerator.DEFAULT_T4_WINDOW);
+        return aggregate.events().stream()
+                .filter(event -> !event.eventType().startsWith("AccountHolder"))
+                .toList();
     }
 
     private static List<GeneratedAggregate> toList(

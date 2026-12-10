@@ -1,0 +1,1 @@
+-jar target/benchmarks.jar .*H1JmhBenchmarks.upcastEvents$ -prof gc -f 1 -wi 2 -i 3 -w 300ms -r 300ms -jvmArgs -Xms512m -Xmx512m -foe true -rf json -rff C:\Users\Andrej\Documents\matej_faks\event-sourcing\results\h1-gc\20261210T073015661Z\jmh-results.json
