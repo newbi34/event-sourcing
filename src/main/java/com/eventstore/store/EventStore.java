@@ -28,6 +28,7 @@ import javax.sql.DataSource;
 
 public final class EventStore implements AutoCloseable {
     private static final String SELECT_COLUMNS = "event_id, aggregate_id, sequence_number, event_type, version, timestamp, data";
+    private static final String INSERT_EVENTS = " (" + SELECT_COLUMNS + ") VALUES (?, ?, ?, ?, ?, ?, ?::jsonb)";
     private static final int INSERT_BATCH_SIZE = 1_000;
 
     private final DataSource dataSource;
@@ -141,25 +142,152 @@ public final class EventStore implements AutoCloseable {
 
     public List<StoredEvent> readStream(UUID aggregateId, long afterSequenceNumber)
             throws SQLException {
+        return readStreamFrom("events", aggregateId, afterSequenceNumber);
+    }
+
+    /** Reads an aggregate from a destination populated by copyAndTransform. */
+    public List<StoredEvent> readCopiedStream(String table, UUID aggregateId, long afterSequenceNumber)
+            throws SQLException {
+        return readStreamFrom(quoteTableName(table), aggregateId, afterSequenceNumber);
+    }
+
+    private List<StoredEvent> readStreamFrom(String table, UUID aggregateId, long afterSequenceNumber)
+            throws SQLException {
+        validateRead(aggregateId, afterSequenceNumber);
+        try (Connection connection = dataSource.getConnection()) {
+            return readStreamFrom(connection, table, aggregateId, afterSequenceNumber);
+        }
+    }
+
+    private static void validateRead(UUID aggregateId, long afterSequenceNumber) {
         Objects.requireNonNull(aggregateId, "aggregateId");
         if (afterSequenceNumber < 0) {
             throw new IllegalArgumentException("afterSequenceNumber cannot be negative");
         }
+    }
 
+    private List<StoredEvent> readStreamFrom(
+            Connection connection, String table, UUID aggregateId, long afterSequenceNumber)
+            throws SQLException {
         String sql = "SELECT " + SELECT_COLUMNS
-                + " FROM events WHERE aggregate_id = ? AND sequence_number > ?"
+                + " FROM " + table + " WHERE aggregate_id = ? AND sequence_number > ?"
                 + " ORDER BY sequence_number";
-        try (Connection connection = dataSource.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setObject(1, aggregateId);
             statement.setLong(2, afterSequenceNumber);
-            try (ResultSet resultSet = statement.executeQuery()) {
-                List<StoredEvent> events = new ArrayList<>();
-                while (resultSet.next()) {
-                    events.add(readEvent(resultSet));
-                }
-                return List.copyOf(events);
+            return readEvents(statement);
+        }
+    }
+
+    private List<StoredEvent> readEvents(PreparedStatement statement) throws SQLException {
+        try (ResultSet resultSet = statement.executeQuery()) {
+            List<StoredEvent> events = new ArrayList<>();
+            while (resultSet.next()) {
+                events.add(readEvent(resultSet));
             }
+            return List.copyOf(events);
+        }
+    }
+
+    /**
+     * Reads and caches a transformed view of one aggregate. The migration ID and version
+     * identify the transform. The offset refers to sequence numbers in the transformed view.
+     */
+    public List<StoredEvent> readStreamLazily(
+            UUID aggregateId, long afterSequenceNumber, String migrationId, int version,
+            EventStreamUpcaster upcaster) throws SQLException {
+        validateRead(aggregateId, afterSequenceNumber);
+        Objects.requireNonNull(migrationId, "migrationId");
+        Objects.requireNonNull(upcaster, "upcaster");
+        if (migrationId.isBlank() || version < 1) {
+            throw new IllegalArgumentException("Lazy transformation requires a migration ID and a positive version");
+        }
+
+        try (Connection connection = dataSource.getConnection()) {
+            connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+            connection.setAutoCommit(false);
+            try {
+                lockAggregate(connection, aggregateId);
+                long sourceSequence = readLatestSequenceNumber(connection, aggregateId);
+                List<StoredEvent> events;
+                if (sourceSequence == 0) {
+                    events = List.of();
+                } else {
+                    if (!hasCurrentTransformation(connection, aggregateId, migrationId, version, sourceSequence)) {
+                        List<StoredEvent> transformed = transform(aggregateId,
+                                readStreamFrom(connection, "events", aggregateId, 0), upcaster);
+                        cacheTransformation(connection, aggregateId, migrationId, version, sourceSequence, transformed);
+                    }
+                    events = readLazyStream(connection, aggregateId, migrationId, afterSequenceNumber);
+                }
+                connection.commit();
+                return events;
+            } catch (SQLException | RuntimeException exception) {
+                rollback(connection, exception);
+                throw exception;
+            }
+        }
+    }
+
+    private static boolean hasCurrentTransformation(
+            Connection connection, UUID aggregateId, String migrationId, int version,
+            long sourceSequence) throws SQLException {
+        String sql = "SELECT 1 FROM lazy_transform_evidence "
+                + "WHERE migration_id = ? AND aggregate_id = ? AND version = ? AND source_sequence_number = ?";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, migrationId);
+            statement.setObject(2, aggregateId);
+            statement.setInt(3, version);
+            statement.setLong(4, sourceSequence);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
+            }
+        }
+    }
+
+    private List<StoredEvent> readLazyStream(
+            Connection connection, UUID aggregateId, String migrationId, long afterSequenceNumber)
+            throws SQLException {
+        String sql = "SELECT " + SELECT_COLUMNS + " FROM lazy_transformed_events "
+                + "WHERE migration_id = ? AND aggregate_id = ? AND sequence_number > ? ORDER BY sequence_number";
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, migrationId);
+            statement.setObject(2, aggregateId);
+            statement.setLong(3, afterSequenceNumber);
+            return readEvents(statement);
+        }
+    }
+
+    private void cacheTransformation(
+            Connection connection, UUID aggregateId, String migrationId, int version,
+            long sourceSequence, List<StoredEvent> events) throws SQLException {
+        String deleteSql = "DELETE FROM lazy_transformed_events WHERE migration_id = ? AND aggregate_id = ?";
+        String insertSql = """
+                INSERT INTO lazy_transformed_events
+                (event_id, aggregate_id, sequence_number, event_type, version, timestamp, data, migration_id)
+                VALUES (?, ?, ?, ?, ?, ?, ?::jsonb, ?)
+                """;
+        String evidenceSql = """
+                INSERT INTO lazy_transform_evidence (migration_id, aggregate_id, version, source_sequence_number)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT (migration_id, aggregate_id) DO UPDATE
+                SET version = EXCLUDED.version, source_sequence_number = EXCLUDED.source_sequence_number
+                """;
+        try (PreparedStatement delete = connection.prepareStatement(deleteSql);
+             PreparedStatement insert = connection.prepareStatement(insertSql);
+             PreparedStatement evidence = connection.prepareStatement(evidenceSql)) {
+            delete.setString(1, migrationId);
+            delete.setObject(2, aggregateId);
+            delete.executeUpdate();
+            insert.setString(8, migrationId);
+            if (batchStoredEvents(insert, events, 0) > 0) {
+                insert.executeBatch();
+            }
+            evidence.setString(1, migrationId);
+            evidence.setObject(2, aggregateId);
+            evidence.setInt(3, version);
+            evidence.setLong(4, sourceSequence);
+            evidence.executeUpdate();
         }
     }
 
@@ -169,15 +297,14 @@ public final class EventStore implements AutoCloseable {
         String quotedTargetTable = quoteTableName(targetTable);
         String selectSql = "SELECT " + SELECT_COLUMNS
                 + " FROM events ORDER BY aggregate_id, sequence_number";
-        String insertSql = "INSERT INTO " + quotedTargetTable
-                + " (event_id, aggregate_id, sequence_number, event_type, version, timestamp, data)"
-                + " VALUES (?, ?, ?, ?, ?, ?, ?::jsonb)";
+        String insertSql = "INSERT INTO " + quotedTargetTable + INSERT_EVENTS;
 
         try (Connection connection = dataSource.getConnection()) {
             connection.setAutoCommit(false);
             try (PreparedStatement selectStatement = connection.prepareStatement(
                     selectSql, ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
                  PreparedStatement insertStatement = connection.prepareStatement(insertSql)) {
+                lockEmptyDestination(connection, quotedTargetTable);
                 selectStatement.setFetchSize(INSERT_BATCH_SIZE);
                 long insertedEvents = 0;
                 int pendingEvents = 0;
@@ -188,10 +315,9 @@ public final class EventStore implements AutoCloseable {
                         StoredEvent event = readEvent(resultSet);
                         if (currentAggregateId != null
                                 && !currentAggregateId.equals(event.aggregateId())) {
-                            InsertBatchResult batchResult = insertTransformedStream(
-                                    insertStatement, stream, upcaster, pendingEvents);
-                            insertedEvents += batchResult.insertedEvents();
-                            pendingEvents = batchResult.pendingEvents();
+                            List<StoredEvent> transformed = transform(currentAggregateId, stream, upcaster);
+                            pendingEvents = batchStoredEvents(insertStatement, transformed, pendingEvents);
+                            insertedEvents += transformed.size();
                             stream.clear();
                         }
                         currentAggregateId = event.aggregateId();
@@ -199,10 +325,9 @@ public final class EventStore implements AutoCloseable {
                     }
                 }
                 if (!stream.isEmpty()) {
-                    InsertBatchResult batchResult = insertTransformedStream(
-                            insertStatement, stream, upcaster, pendingEvents);
-                    insertedEvents += batchResult.insertedEvents();
-                    pendingEvents = batchResult.pendingEvents();
+                    List<StoredEvent> transformed = transform(currentAggregateId, stream, upcaster);
+                    pendingEvents = batchStoredEvents(insertStatement, transformed, pendingEvents);
+                    insertedEvents += transformed.size();
                 }
                 if (pendingEvents > 0) {
                     insertStatement.executeBatch();
@@ -210,23 +335,40 @@ public final class EventStore implements AutoCloseable {
                 connection.commit();
                 return insertedEvents;
             } catch (SQLException | RuntimeException exception) {
-                try {
-                    connection.rollback();
-                } catch (SQLException rollbackException) {
-                    exception.addSuppressed(rollbackException);
-                }
+                rollback(connection, exception);
                 throw exception;
             }
         }
     }
 
-    private InsertBatchResult insertTransformedStream(
-            PreparedStatement statement,
-            List<StoredEvent> stream,
-            EventStreamUpcaster upcaster,
-            int pendingEvents) throws SQLException {
-        List<StoredEvent> transformedEvents = upcaster.upcast(List.copyOf(stream));
-        for (StoredEvent event : transformedEvents) {
+    private static void lockEmptyDestination(Connection connection, String table) throws SQLException {
+        try (var statement = connection.createStatement()) {
+            statement.execute("LOCK TABLE " + table + " IN SHARE ROW EXCLUSIVE MODE");
+            try (ResultSet rows = statement.executeQuery("SELECT 1 FROM " + table + " LIMIT 1")) {
+                if (rows.next()) {
+                    throw new IllegalStateException("Copy-and-transform destination must be empty");
+                }
+            }
+        }
+    }
+
+    private static List<StoredEvent> transform(
+            UUID aggregateId, List<StoredEvent> source, EventStreamUpcaster upcaster) {
+        List<StoredEvent> events = List.copyOf(upcaster.upcast(List.copyOf(source)));
+        long sequenceNumber = 0;
+        for (StoredEvent event : events) {
+            if (!aggregateId.equals(event.aggregateId()) || event.sequenceNumber() != ++sequenceNumber
+                    || event.version() < 1) {
+                throw new IllegalArgumentException(
+                        "A transformed stream must keep its aggregate ID, contiguous sequence numbers, and positive versions");
+            }
+        }
+        return events;
+    }
+
+    private int batchStoredEvents(
+            PreparedStatement statement, List<StoredEvent> events, int pendingEvents) throws SQLException {
+        for (StoredEvent event : events) {
             statement.setObject(1, event.eventId());
             statement.setObject(2, event.aggregateId());
             statement.setLong(3, event.sequenceNumber());
@@ -242,10 +384,10 @@ public final class EventStore implements AutoCloseable {
                 pendingEvents = 0;
             }
         }
-        return new InsertBatchResult(transformedEvents.size(), pendingEvents);
+        return pendingEvents;
     }
 
-    private String quoteTableName(String tableName) {
+    private static String quoteTableName(String tableName) {
         Objects.requireNonNull(tableName, "targetTable");
         String[] parts = tableName.split("\\.", -1);
         if (parts.length > 2
@@ -254,7 +396,7 @@ public final class EventStore implements AutoCloseable {
             throw new IllegalArgumentException("targetTable must be a separate table name");
         }
         for (String part : parts) {
-            if (!part.matches("[a-z][a-z0-9_]*")) {
+            if (part.length() > 63 || !part.matches("[a-z][a-z0-9_]*")) {
                 throw new IllegalArgumentException("targetTable contains an invalid identifier");
             }
         }
@@ -263,7 +405,12 @@ public final class EventStore implements AutoCloseable {
                 .collect(Collectors.joining("."));
     }
 
-    private record InsertBatchResult(long insertedEvents, int pendingEvents) {
+    private static void rollback(Connection connection, Exception exception) {
+        try {
+            connection.rollback();
+        } catch (SQLException rollbackException) {
+            exception.addSuppressed(rollbackException);
+        }
     }
 
     private void lockAggregate(Connection connection, UUID aggregateId) throws SQLException {

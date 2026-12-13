@@ -46,7 +46,56 @@ mvn test
 
 Surefire reports are written to `target\surefire-reports\`.
 
-## Schema evolution and upcasting
+## Schema evolution
+
+The bank-account readers support two strategies that replay stored events directly.
+Use the same strategy for aggregate replay and projection rebuilds.
+
+```java
+List<StoredEvent> stream = store.readStream(accountId, 0);
+AccountEventSchema schema = AccountEventSchema.VERSIONED_EVENTS;
+BankAccountState state = BankAccount.replay(accountId, stream, schema).state();
+var accountStates = new AccountStateProjection().rebuild(stream, schema);
+var customerAccounts = new CustomerAccountsProjection().rebuild(stream, schema);
+```
+
+### Weak schema
+
+Use `AccountEventSchema.WEAK_SCHEMA` to add optional fields to existing event types.
+New writes keep the original version and required fields. The reader ignores unknown
+fields. A missing or null `ownerEmail` defaults to null on `AccountOpened` and to
+the existing `email` on `AccountContactDetailsChanged`. Field renames, event splits,
+and event merges require a different strategy.
+
+### Versioned events
+
+Use `AccountEventSchema.VERSIONED_EVENTS` to read old and new event shapes in the
+same stream. New writes choose the event type and payload version from the table.
+Replay uses those two values to select the handler and rejects unknown versions.
+
+| Event type | Version | Payload change |
+|---|---:|---|
+| `AccountOpened` | 1 | Original `ownerId` |
+| `AccountOpened` | 2 | Adds optional `ownerEmail` |
+| `AccountOpened` | 3 | Uses `customerId` in place of `ownerId` |
+| `AccountContactDetailsChanged` | 1 | Original `email` and `phone` |
+| `AccountContactDetailsChanged` | 2 | Adds optional `ownerEmail` |
+| `AccountEmailChanged`, `AccountPhoneChanged` | 2 | Record email and phone changes independently |
+| `AccountHolderNameChanged` | 2 | Records both `givenName` and `familyName` |
+
+Unchanged event types keep version 1. Replay still applies historical contact and
+first- or last-name changes at their original sequence numbers.
+
+The demos append new events to the configured PostgreSQL database.
+
+```powershell
+mvn compile exec:java "-Dexec.args=weak-schema"
+mvn compile exec:java "-Dexec.args=versioned-events"
+```
+
+### Upcasting
+
+The existing replay and projection overloads accept baseline and upcast payloads.
 
 `AccountEventUpcaster` applies one of the specified T1–T4 transformations to an
 in-memory stream. It does not update stored events. T1 adds `ownerEmail`, T2 renames
@@ -65,6 +114,62 @@ by H1, H6, and H7. Nine consecutive migrations add `sourceSystem`, `channel`,
 and `externalReference`. Each adds a nullable attribute to events at its source
 version, preserves existing values and event identity, and advances the schema
 version by one. The same chain can be passed to `EventStore.copyAndTransform`.
+
+### Copy-and-transform
+
+Create a separate empty destination table, pause source writes during migration
+and cutover, and copy using an upcaster. The store reads and transforms whole
+streams and commits the destination in one transaction. If a stream fails,
+PostgreSQL rolls back the destination writes. Switch readers to the copy after
+the migration succeeds.
+
+```sql
+CREATE TABLE copied_events (LIKE events INCLUDING ALL);
+```
+
+```java
+store.copyAndTransform("copied_events", OptionalAttributeUpcasting.toVersion(3));
+List<StoredEvent> migrated = store.readCopiedStream("copied_events", accountId, 0);
+```
+
+![Copy-and-transform demo output showing the bulk migration and replay from the destination table](docs/screenshots/copy-and-transform.png)
+
+### Lazy transformation
+
+`readStreamLazily` transforms the full aggregate on its first read. It commits
+the transformed events and the evidence row together. Later reads use the stored
+result while the migration version and source sequence still match. An append
+to the source or a change to the requested version causes a rebuild on the next
+read. Concurrent reads share the aggregate lock used by `append`.
+
+```java
+List<StoredEvent> migrated = store.readStreamLazily(
+        accountId, 0, "optional-attributes", 3, OptionalAttributeUpcasting.toVersion(3));
+```
+
+Reuse a migration ID for the same transformation and increment its version when
+you change the rules. Read from offset `0` for aggregate replay. Nonzero offsets
+refer to the current transformed sequence, which can differ from the source
+sequence after a split or merge.
+
+![Lazy transformation demo output showing a first-read transform, a cache hit, and a rebuild after append](docs/screenshots/lazy-transformation.png)
+
+For an existing Docker volume, apply [schema.sql](src/main/resources/db/schema.sql)
+to create the two lazy transformation tables. The demo commands create and remove
+their own schemas in the configured PostgreSQL database.
+
+```powershell
+mvn compile exec:java "-Dexec.args=copy-and-transform"
+mvn compile exec:java "-Dexec.args=lazy-transformation"
+```
+
+Run the PostgreSQL integration tests with an account that can create schemas.
+
+```powershell
+$env:EVENTSTORE_TEST_POSTGRES = "true"
+mvn test
+Remove-Item Env:EVENTSTORE_TEST_POSTGRES
+```
 
 To generate and store the experiment's default bank-account dataset (10,000 accounts,
 100 events per account, seed 12345), run:
@@ -187,10 +292,9 @@ PostgreSQL instance to be running.
 
 Each JMH trial creates a uniquely named schema and drops only that schema at
 trial teardown. Write benchmarks truncate their isolated events table between
-iterations. Lazy benchmarks use the specified parallel event-table and
-aggregate-id/version evidence shape, but are benchmark-only prototypes, not an
-implemented production lazy strategy. The component suite excludes snapshots
-and projection rebuilds. The H7 suite measures in-memory projection rebuilds separately.
+iterations. The lazy benchmarks still use the original benchmark-local
+implementation. The component suite excludes snapshots and projection rebuilds.
+The H7 suite measures in-memory projection rebuilds separately.
 
 Run the development component suite on Windows in PowerShell:
 
@@ -250,6 +354,53 @@ runs and copy them off the VM before releasing it. Azure stops compute
 billing when the VM is deallocated. Disks and some networking resources
 can continue to incur charges. [Azure VM billing states](https://learn.microsoft.com/azure/virtual-machines/states-billing)
 
+## End-to-end experiment runner
+
+The PostgreSQL runner defines the 105 cases in the RQ1 and H1–H7 run matrix
+in [eksperimenti.md](eksperimenti.md). It uses the configured database account
+to create a separate schema for each case and drops that schema on completion.
+The account needs permission to create schemas. Each case uses the fixed seed,
+warms its source streams before each repetition, and resets derived storage
+between repetitions.
+
+List the case IDs without connecting to PostgreSQL, then use a suite or an exact
+case ID to select the work.
+
+```powershell
+mvn compile exec:java "-Dexec.mainClass=com.eventstore.experiment.ExperimentRunner" "-Dexec.args=all --list"
+mvn compile exec:java "-Dexec.mainClass=com.eventstore.experiment.ExperimentRunner" "-Dexec.args=all --smoke"
+mvn compile exec:java "-Dexec.mainClass=com.eventstore.experiment.ExperimentRunner" "-Dexec.args=h2 --cycles 20"
+```
+
+Normal runs use three warmups and ten measured repetitions. Smoke runs use up
+to four aggregates, shorter streams, and one measured repetition. H2 and H7
+record cumulative cost for ten cycles by default. Choose a longer horizon with
+`--cycles` if a crossing may occur later. H4 uses a nine-step additive chain.
+H6 uses the 1/3/10 levels in §12 and the additive schema history, while T2–T4
+versioned replay remains covered by the domain tests.
+
+Each run writes `environment.json`, `trials.jsonl`, and `summary.csv` under
+`results/experiments/`. Use `--output path` to choose a new directory. The raw
+rows include warmups, failed repetitions, durations in nanoseconds, and
+correctness status. The summary includes only valid measured repetitions,
+with medians and 95% bootstrap intervals when at least two samples exist.
+Any invalid measured repetition makes the command exit with an error.
+
+The runner checks reconstructed state and both projections outside the timed
+sections. It checks T3 and T4 lineage and records T4's peak number of buffered
+events. H4 stages the original snapshots before migration, then measures
+invalidation, rebuilding, and replay from the latest snapshot. H7 measures
+PostgreSQL projection reads and writes for the whole sample, including the
+initial rebuild for copy-and-transform.
+
+Use the reference VM and keep JMH microbenchmarks separate from the end-to-end
+results. Add `--jfr` to a separate profiling run to save `profile.jfr`.
+Storage metrics report relation sizes at phase boundaries, and heap metrics
+report the sum of individual JVM heap-pool peaks. Use dedicated profiling for
+transient disk peaks, PostgreSQL process memory, and allocation attribution.
+The runner reports timings and counts for analysis. Handler counts, LOC, and
+hypothesis decisions remain part of the analysis.
+
 ## Cost-model forecasts
 
 Use the standard-library Python script to fit costs to completed reference VM
@@ -266,6 +417,15 @@ The forecasts use the fitted latency difference from depth zero at each
 length. They interpolate per-event rates between measured lengths. The checked-in
 `results/cost-model.txt` records the historical pilot that used the earlier loop.
 
+H2, H3, and H7 estimate one bulk migration by scaling the PostgreSQL stream-read
+and batch-write fits to the full table. Table-sized migrations exceed the
+calibration range. H3 uses `lazyFirstReadAndReplay` and `lazyCachedReadAndReplay`
+from the component suite. These run the same three-step lazy read and replay
+path as the PostgreSQL experiment. Older development scores lack those timings,
+so the report leaves H3 pending. H4 averages the fitted cost over the eligible
+full stream and snapshot-tail lengths and reports the specification's
+`F = 2E/S` alongside the component estimate.
+
 The H7 projection component measures both in-memory projections on one
 aggregate per operation, using version-1 events and events already migrated
 to versions 3 or 10. Run it at both H7 stream lengths after building the JMH jar:
@@ -279,7 +439,11 @@ The cost model loads the latest reference projection run, or a run supplied with
 `--projection-results`. It includes an initial rebuild in copy-and-transform
 migration cost and a projection rebuild in each recurring cycle. H7 totals
 require measured projection scores. They scale the component timings to
-1,000 aggregates and leave projection storage I/O for end-to-end measurement.
+1,000 aggregates, include a fitted history read for each rebuild, and use the
+same migrated projection timing for upcasting and copy-and-transform. The
+transform estimate uses the mean number of applicable steps in the mixed
+history. Projection writes and the cost of scanning events that skip a step
+remain for end-to-end measurement.
 
 Choose another output file with `--output`:
 

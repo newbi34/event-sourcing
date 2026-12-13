@@ -1,6 +1,7 @@
 package com.eventstore.benchmark;
 
 import com.eventstore.account.BankAccount;
+import com.eventstore.account.BankAccountState;
 import com.eventstore.config.DatabaseConfig;
 import com.eventstore.event.NewEvent;
 import com.eventstore.event.StoredEvent;
@@ -8,9 +9,8 @@ import com.eventstore.generator.EventGenerator;
 import com.eventstore.generator.GeneratedAggregate;
 import com.eventstore.store.EventStore;
 import com.eventstore.upcasting.AccountEventUpcaster;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.eventstore.upcasting.OptionalAttributeUpcasting;
+import com.eventstore.upcasting.UpcastingChain;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.openjdk.jmh.annotations.Benchmark;
@@ -28,6 +28,7 @@ import org.openjdk.jmh.annotations.TearDown;
 import org.openjdk.jmh.annotations.Warmup;
 import org.openjdk.jmh.infra.Blackhole;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -36,9 +37,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.Instant;
-import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -49,6 +47,9 @@ import java.util.concurrent.TimeUnit;
 @Measurement(iterations = 10, time = 1)
 @Fork(3)
 public class H1ComponentJmhBenchmarks {
+    private static final String H3_MIGRATION = "h3";
+    private static final int H3_VERSION = 4;
+
     @Benchmark
     public void readStreamFromPostgres(ReadState state, Blackhole blackhole)
             throws SQLException {
@@ -95,24 +96,22 @@ public class H1ComponentJmhBenchmarks {
     }
 
     @Benchmark
-    public void lazyFirstReadTransformAndPersist(
+    public void lazyFirstReadAndReplay(
             LazyFirstReadState state, Blackhole blackhole) throws SQLException {
-        if (state.fixture.hasLazyEvidence(state.aggregateId, state.targetVersion)) {
-            throw new IllegalStateException("Expected an untransformed aggregate");
-        }
-        List<StoredEvent> source = state.eventStore.readStream(state.aggregateId, 0);
-        List<StoredEvent> transformed = state.upcaster.upcast(source);
-        state.fixture.writeLazyResult(transformed, state.targetVersion);
-        blackhole.consume(transformed);
+        blackhole.consume(replayLazyStream(state.fixture, state.aggregateId, state.upcaster));
     }
 
     @Benchmark
-    public void lazyReadAfterEvidenceHit(
+    public void lazyCachedReadAndReplay(
             LazyRepeatedReadState state, Blackhole blackhole) throws SQLException {
-        if (!state.fixture.hasLazyEvidence(state.aggregateId, state.targetVersion)) {
-            throw new IllegalStateException("Expected transformation evidence");
-        }
-        blackhole.consume(state.fixture.readTransformedEvents(state.aggregateId));
+        blackhole.consume(replayLazyStream(state.fixture, state.aggregateId, state.upcaster));
+    }
+
+    private static BankAccountState replayLazyStream(
+            DatabaseFixture fixture, UUID aggregateId, UpcastingChain upcaster)
+            throws SQLException {
+        return BankAccount.replay(aggregateId, fixture.eventStore.readStreamLazily(
+                aggregateId, 0, H3_MIGRATION, H3_VERSION, upcaster)).state();
     }
 
     @Benchmark
@@ -210,22 +209,16 @@ public class H1ComponentJmhBenchmarks {
         public int eventsPerStream;
 
         private DatabaseFixture fixture;
-        private EventStore eventStore;
         private UUID aggregateId;
-        private int targetVersion;
-        private AccountEventUpcaster upcaster;
+        private final UpcastingChain upcaster = OptionalAttributeUpcasting.toVersion(H3_VERSION);
 
         @Setup(Level.Trial)
-        public void setUp() throws SQLException {
+        public void setUp() throws SQLException, IOException {
             fixture = DatabaseFixture.create();
             fixture.createLazyTables();
-            eventStore = fixture.eventStore;
             GeneratedAggregate source = generateAggregate(eventsPerStream);
             aggregateId = source.aggregateId();
-            targetVersion = 2;
-            upcaster = new AccountEventUpcaster(
-                    AccountEventUpcaster.Transformation.T1_ADD_OWNER_EMAIL);
-            eventStore.appendNewStreams(List.of(source));
+            fixture.eventStore.appendNewStreams(List.of(source));
         }
 
         @Setup(Level.Invocation)
@@ -246,20 +239,16 @@ public class H1ComponentJmhBenchmarks {
 
         private DatabaseFixture fixture;
         private UUID aggregateId;
-        private int targetVersion;
+        private final UpcastingChain upcaster = OptionalAttributeUpcasting.toVersion(H3_VERSION);
 
         @Setup(Level.Trial)
-        public void setUp() throws SQLException {
+        public void setUp() throws SQLException, IOException {
             fixture = DatabaseFixture.create();
             fixture.createLazyTables();
             GeneratedAggregate source = generateAggregate(eventsPerStream);
             aggregateId = source.aggregateId();
-            targetVersion = 2;
             fixture.eventStore.appendNewStreams(List.of(source));
-            List<StoredEvent> transformed = new AccountEventUpcaster(
-                    AccountEventUpcaster.Transformation.T1_ADD_OWNER_EMAIL)
-                    .upcast(fixture.eventStore.readStream(aggregateId, 0));
-            fixture.writeLazyResult(transformed, targetVersion);
+            fixture.eventStore.readStreamLazily(aggregateId, 0, H3_MIGRATION, H3_VERSION, upcaster);
         }
 
         @TearDown(Level.Trial)
@@ -317,7 +306,6 @@ public class H1ComponentJmhBenchmarks {
         private final String password;
         private final HikariDataSource dataSource;
         private final EventStore eventStore;
-        private final ObjectMapper objectMapper = new ObjectMapper();
 
         private DatabaseFixture(
                 String schemaName,
@@ -415,21 +403,14 @@ public class H1ComponentJmhBenchmarks {
             }
         }
 
-        private void createLazyTables() throws SQLException {
-            try (Connection connection = openConnection();
+        private void createLazyTables() throws SQLException, IOException {
+            try (var schema = EventStore.class.getResourceAsStream("/db/schema.sql");
+                 Connection connection = openConnection();
                  Statement statement = connection.createStatement()) {
-                statement.execute("CREATE TABLE lazy_transformed_events ("
-                        + "event_id UUID PRIMARY KEY, "
-                        + "aggregate_id UUID NOT NULL, "
-                        + "sequence_number BIGINT NOT NULL, "
-                        + "event_type VARCHAR(100) NOT NULL, "
-                        + "version INTEGER NOT NULL, "
-                        + "timestamp TIMESTAMPTZ NOT NULL, "
-                        + "data JSONB NOT NULL, "
-                        + "UNIQUE (aggregate_id, sequence_number))");
-                statement.execute("CREATE TABLE lazy_transform_evidence ("
-                        + "aggregate_id UUID PRIMARY KEY, "
-                        + "version INTEGER NOT NULL)");
+                if (schema == null) {
+                    throw new IOException("Missing /db/schema.sql");
+                }
+                statement.execute(new String(schema.readAllBytes(), StandardCharsets.UTF_8));
             }
         }
 
@@ -450,79 +431,6 @@ public class H1ComponentJmhBenchmarks {
                 statement.setInt(2, version);
                 try (ResultSet resultSet = statement.executeQuery()) {
                     return resultSet.next();
-                }
-            }
-        }
-
-        private void writeLazyResult(List<StoredEvent> events, int version)
-                throws SQLException {
-            String eventSql = "INSERT INTO lazy_transformed_events "
-                    + "(event_id, aggregate_id, sequence_number, event_type, version, timestamp, data)"
-                    + " VALUES (?, ?, ?, ?, ?, ?, ?::jsonb)";
-            String evidenceSql = "INSERT INTO lazy_transform_evidence (aggregate_id, version) "
-                    + "VALUES (?, ?)";
-            try (Connection connection = openConnection()) {
-                connection.setAutoCommit(false);
-                try (PreparedStatement eventStatement = connection.prepareStatement(eventSql);
-                     PreparedStatement evidenceStatement = connection.prepareStatement(evidenceSql)) {
-                    for (StoredEvent event : events) {
-                        eventStatement.setObject(1, event.eventId());
-                        eventStatement.setObject(2, event.aggregateId());
-                        eventStatement.setLong(3, event.sequenceNumber());
-                        eventStatement.setString(4, event.eventType());
-                        eventStatement.setInt(5, event.version());
-                        eventStatement.setObject(6,
-                                OffsetDateTime.ofInstant(event.timestamp(), ZoneOffset.UTC));
-                        try {
-                            eventStatement.setString(
-                                    7, objectMapper.writeValueAsString(event.data()));
-                        } catch (JsonProcessingException exception) {
-                            throw new SQLException("Could not serialize transformed event", exception);
-                        }
-                        eventStatement.addBatch();
-                    }
-                    eventStatement.executeBatch();
-                    evidenceStatement.setObject(1, events.get(0).aggregateId());
-                    evidenceStatement.setInt(2, version);
-                    evidenceStatement.executeUpdate();
-                    connection.commit();
-                } catch (SQLException | RuntimeException exception) {
-                    try {
-                        connection.rollback();
-                    } catch (SQLException rollbackException) {
-                        exception.addSuppressed(rollbackException);
-                    }
-                    throw exception;
-                }
-            }
-        }
-
-        private List<StoredEvent> readTransformedEvents(UUID aggregateId) throws SQLException {
-            String sql = "SELECT event_id, aggregate_id, sequence_number, event_type, version, "
-                    + "timestamp, data FROM lazy_transformed_events "
-                    + "WHERE aggregate_id = ? ORDER BY sequence_number";
-            try (Connection connection = openConnection();
-                 PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setObject(1, aggregateId);
-                try (ResultSet resultSet = statement.executeQuery()) {
-                    List<StoredEvent> events = new ArrayList<>();
-                    while (resultSet.next()) {
-                        JsonNode data;
-                        try {
-                            data = objectMapper.readTree(resultSet.getString("data"));
-                        } catch (JsonProcessingException exception) {
-                            throw new SQLException("Could not deserialize transformed event", exception);
-                        }
-                        events.add(new StoredEvent(
-                                resultSet.getObject("event_id", UUID.class),
-                                resultSet.getObject("aggregate_id", UUID.class),
-                                resultSet.getLong("sequence_number"),
-                                resultSet.getString("event_type"),
-                                resultSet.getInt("version"),
-                                resultSet.getTimestamp("timestamp").toInstant(),
-                                data));
-                    }
-                    return List.copyOf(events);
                 }
             }
         }

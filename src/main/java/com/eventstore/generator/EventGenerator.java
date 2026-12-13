@@ -117,7 +117,7 @@ public final class EventGenerator {
                 }
                 if (!reported) {
                     reported = true;
-                    long total = (long) aggregateCount * streamLength;
+                    long total = counts.values().stream().mapToLong(Long::longValue).sum();
                     List<String> shares = counts.entrySet().stream()
                             .map(entry -> String.format(Locale.ROOT, "%s=%d (%.4f%%)",
                                     entry.getKey(), entry.getValue(), 100.0 * entry.getValue() / total))
@@ -126,7 +126,8 @@ public final class EventGenerator {
                             "Generated event mix: seed={0}, streams={1}, events/stream={2}, "
                                     + "T4 distance={3}, total={4}, {5}",
                             Long.toString(seed), Integer.toString(aggregateCount),
-                            Integer.toString(streamLength), Integer.toString(nameDistance),
+                            streamLength == 0 ? "variable" : Integer.toString(streamLength),
+                            Integer.toString(nameDistance),
                             Long.toString(total), String.join(", ", shares));
                 }
                 return false;
@@ -147,6 +148,18 @@ public final class EventGenerator {
                 return aggregate;
             }
         };
+    }
+
+    public static Iterable<GeneratedAggregate> generateVariableLengthEvents(
+            long seed, int aggregateCount, int meanLength) {
+        if (aggregateCount < 1 || meanLength < 2) {
+            throw new IllegalArgumentException("Variable streams require a positive count and mean length of at least two");
+        }
+        return generateWithCounts(seed, aggregateCount, 0, 1, index -> {
+            SplittableRandom lengths = new SplittableRandom(mixSeed(seed ^ 0xD1B54A32D192ED03L, index));
+            int length = lengths.nextInt((meanLength + 1) / 2, Math.toIntExact(3L * meanLength / 2 + 1));
+            return generateAggregate(seed, index, length, 1);
+        });
     }
 
     private static GeneratedAggregate generateAggregate(

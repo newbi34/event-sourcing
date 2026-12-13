@@ -611,7 +611,7 @@ Pravilnostni test vključuje:
 
 Če pravilnostni test pade, se meritev označi kot neveljavna in se ne vključi v rezultate.
 
-Trenutno avtomatizirani testi preverjajo enakost projekcij `AccountStateProjection` in `CustomerAccountsProjection` med izvirnimi tokovi in vsemi implementiranimi upcasting transformacijami. Ker weak schema, versioned events in copy-and-transform še nimajo implementiranih izvajalnih poti, njihovih primerjav ta test ne pokriva. Preverjanje po vsaki merjeni ponovitvi je treba vključiti v izvajalnik meritev, ko bodo te poti implementirane; za zdaj se preverjanja izvajajo v testni zbirki (`mvn test`).
+Avtomatizirani testi preverjajo enakost projekcij `AccountStateProjection` in `CustomerAccountsProjection` med izvirnimi tokovi in vsemi implementiranimi upcasting transformacijami. Testi za weak schema in versioned events preverjajo rekonstrukcijo in obnovo projekcij iz starejših in novejših oblik dogodkov. Integracijski testi s PostgreSQL preverjajo atomarnost copy-and-transform ter shranjevanje, osveževanje in sočasno branje pri lazy transformation. Izvajalnik `ExperimentRunner` izvede preverjanje stanja, projekcij in povezav T3/T4 zunaj merjenega časa. Neveljavne ponovitve zabeleži v surove rezultate in jih izloči iz povzetka.
 
 ---
 

@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import static com.eventstore.account.AccountEventSchema.requiredText;
+
 public final class BankAccount {
     private final UUID accountId;
     private BigDecimal balance;
@@ -25,7 +27,13 @@ public final class BankAccount {
     }
 
     public static BankAccount replay(UUID accountId, List<StoredEvent> events) {
+        return replay(accountId, events, AccountEventSchema.COMPATIBLE);
+    }
+
+    public static BankAccount replay(
+            UUID accountId, List<StoredEvent> events, AccountEventSchema schema) {
         Objects.requireNonNull(accountId, "accountId");
+        Objects.requireNonNull(schema, "schema");
         List<StoredEvent> stream = List.copyOf(events);
         if (stream.isEmpty()) {
             throw new IllegalArgumentException("Cannot replay an empty account stream");
@@ -33,7 +41,7 @@ public final class BankAccount {
 
         BankAccount account = new BankAccount(accountId);
         for (StoredEvent event : stream) {
-            account.apply(event);
+            account.apply(event, schema);
         }
         return account;
     }
@@ -53,7 +61,30 @@ public final class BankAccount {
                 sequenceNumber);
     }
 
-    private void apply(StoredEvent event) {
+    public static BankAccount replayFrom(
+            BankAccountState snapshot, List<StoredEvent> tail, AccountEventSchema schema) {
+        Objects.requireNonNull(snapshot, "snapshot");
+        Objects.requireNonNull(schema, "schema");
+        if (snapshot.sequenceNumber() < 1) {
+            throw new IllegalArgumentException("A snapshot must include the opening event");
+        }
+        BankAccount account = new BankAccount(snapshot.accountId());
+        account.balance = snapshot.balance();
+        account.currency = snapshot.currency();
+        account.status = snapshot.status();
+        account.customerId = snapshot.customerId();
+        account.email = snapshot.email();
+        account.phone = snapshot.phone();
+        account.firstName = snapshot.firstName();
+        account.lastName = snapshot.lastName();
+        account.sequenceNumber = snapshot.sequenceNumber();
+        for (StoredEvent event : tail) {
+            account.apply(event, schema);
+        }
+        return account;
+    }
+
+    private void apply(StoredEvent event, AccountEventSchema schema) {
         Objects.requireNonNull(event, "event");
         if (!accountId.equals(event.aggregateId())) {
             throw new IllegalArgumentException("Event belongs to a different aggregate");
@@ -63,58 +94,64 @@ public final class BankAccount {
                     "Expected event sequence " + (sequenceNumber + 1)
                             + " but received " + event.sequenceNumber());
         }
-        if (event.version() < 1) {
-            throw new IllegalArgumentException("Event version must be positive");
-        }
+        schema.validate(event);
         if (sequenceNumber == 0 && !"AccountOpened".equals(event.eventType())) {
             throw new IllegalArgumentException("The first event must be AccountOpened");
         }
 
         JsonNode data = Objects.requireNonNull(event.data(), "event data");
         switch (event.eventType()) {
-            case "AccountOpened" -> open(data);
+            case "AccountOpened" -> open(event, schema);
             case "MoneyDeposited" -> changeBalance(data, true);
             case "MoneyWithdrawn" -> changeBalance(data, false);
             case "AccountBlocked" -> status = BankAccountState.Status.BLOCKED;
             case "AccountUnblocked" -> status = BankAccountState.Status.ACTIVE;
             case "AccountContactDetailsChanged" -> {
-                email = data.hasNonNull("ownerEmail")
-                        ? requiredText(data, "ownerEmail")
-                        : requiredText(data, "email");
+                email = schema.contactEmail(event);
                 phone = requiredText(data, "phone");
             }
-            case "AccountEmailChanged" -> email = requiredText(data, "email");
-            case "AccountPhoneChanged" -> phone = requiredText(data, "phone");
+            case "AccountEmailChanged" -> applyEmailChanged(data);
+            case "AccountPhoneChanged" -> applyPhoneChanged(data);
             case "AccountHolderFirstNameChanged" ->
                     firstName = requiredText(data, "firstName");
             case "AccountHolderLastNameChanged" ->
                     lastName = requiredText(data, "lastName");
-            case "AccountHolderNameChanged" -> {
-                firstName = requiredText(data, "givenName");
-                lastName = requiredText(data, "familyName");
-            }
+            case "AccountHolderNameChanged" -> applyHolderNameChanged(data);
             default -> throw new IllegalArgumentException(
                     "Unsupported account event type: " + event.eventType());
         }
         sequenceNumber = event.sequenceNumber();
     }
 
-    private void open(JsonNode data) {
+    private void open(StoredEvent event, AccountEventSchema schema) {
         if (sequenceNumber != 0) {
             throw new IllegalArgumentException("AccountOpened can only be the first event");
         }
-        customerId = data.hasNonNull("customerId")
-                ? requiredText(data, "customerId")
-                : requiredText(data, "ownerId");
+        JsonNode data = event.data();
+        AccountEventSchema.OpeningHandler handler = schema.openingHandler(event);
+        customerId = handler.customerId(data);
         currency = requiredText(data, "currency");
         firstName = requiredText(data, "firstName");
         lastName = requiredText(data, "lastName");
         balance = requiredAmount(data, "initialBalance");
-        email = optionalText(data, "ownerEmail");
+        email = handler.openingEmail(data);
         if (balance.signum() < 0) {
             throw new IllegalArgumentException("Initial balance cannot be negative");
         }
         status = BankAccountState.Status.ACTIVE;
+    }
+
+    private void applyEmailChanged(JsonNode data) {
+        email = requiredText(data, "email");
+    }
+
+    private void applyPhoneChanged(JsonNode data) {
+        phone = requiredText(data, "phone");
+    }
+
+    private void applyHolderNameChanged(JsonNode data) {
+        firstName = requiredText(data, "givenName");
+        lastName = requiredText(data, "familyName");
     }
 
     private void changeBalance(JsonNode data, boolean deposit) {
@@ -142,24 +179,5 @@ public final class BankAccount {
             throw new IllegalArgumentException("Event data must contain numeric " + field);
         }
         return value.decimalValue();
-    }
-
-    private static String requiredText(JsonNode data, String field) {
-        JsonNode value = data.get(field);
-        if (value == null || !value.isTextual() || value.textValue().isBlank()) {
-            throw new IllegalArgumentException("Event data must contain non-empty " + field);
-        }
-        return value.textValue();
-    }
-
-    private static String optionalText(JsonNode data, String field) {
-        JsonNode value = data.get(field);
-        if (value == null || value.isNull()) {
-            return null;
-        }
-        if (!value.isTextual() || value.textValue().isBlank()) {
-            throw new IllegalArgumentException("Event data field " + field + " must be text or null");
-        }
-        return value.textValue();
     }
 }

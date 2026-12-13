@@ -21,6 +21,10 @@ public abstract sealed class OptionalAttributeUpcaster implements EventStreamUpc
         this.attribute = attribute;
     }
 
+    String attribute() {
+        return attribute;
+    }
+
     @Override
     public final List<StoredEvent> upcast(List<StoredEvent> events) {
         List<StoredEvent> transformed = new ArrayList<>(events.size());

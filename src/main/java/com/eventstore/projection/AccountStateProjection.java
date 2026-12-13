@@ -1,5 +1,6 @@
 package com.eventstore.projection;
 
+import com.eventstore.account.AccountEventSchema;
 import com.eventstore.account.BankAccount;
 import com.eventstore.account.BankAccountState;
 import com.eventstore.event.StoredEvent;
@@ -15,7 +16,12 @@ import java.util.UUID;
 
 public final class AccountStateProjection {
     public Map<UUID, AccountState> rebuild(Iterable<StoredEvent> events) {
+        return rebuild(events, AccountEventSchema.COMPATIBLE);
+    }
+
+    public Map<UUID, AccountState> rebuild(Iterable<StoredEvent> events, AccountEventSchema schema) {
         Objects.requireNonNull(events, "events");
+        Objects.requireNonNull(schema, "schema");
         Map<UUID, List<StoredEvent>> streams = new HashMap<>();
         for (StoredEvent event : events) {
             Objects.requireNonNull(event, "events must not contain null");
@@ -27,7 +33,7 @@ public final class AccountStateProjection {
         for (Map.Entry<UUID, List<StoredEvent>> stream : streams.entrySet()) {
             stream.getValue().sort(Comparator.comparingLong(StoredEvent::sequenceNumber));
             BankAccountState state = BankAccount.replay(
-                    stream.getKey(), stream.getValue()).state();
+                    stream.getKey(), stream.getValue(), schema).state();
             projection.put(stream.getKey(), new AccountState(
                     state.accountId(),
                     state.balance(),

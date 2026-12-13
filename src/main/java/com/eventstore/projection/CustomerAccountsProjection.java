@@ -1,5 +1,6 @@
 package com.eventstore.projection;
 
+import com.eventstore.account.AccountEventSchema;
 import com.eventstore.event.StoredEvent;
 import com.fasterxml.jackson.databind.JsonNode;
 
@@ -17,7 +18,13 @@ import java.util.UUID;
 
 public final class CustomerAccountsProjection {
     public Map<String, List<AccountSummary>> rebuild(Iterable<StoredEvent> events) {
+        return rebuild(events, AccountEventSchema.COMPATIBLE);
+    }
+
+    public Map<String, List<AccountSummary>> rebuild(
+            Iterable<StoredEvent> events, AccountEventSchema schema) {
         Objects.requireNonNull(events, "events");
+        Objects.requireNonNull(schema, "schema");
         Set<UUID> aggregateIds = new HashSet<>();
         Map<UUID, StoredEvent> openedEvents = new HashMap<>();
         for (StoredEvent event : events) {
@@ -45,8 +52,7 @@ public final class CustomerAccountsProjection {
                         "Account stream has no AccountOpened event: " + aggregateId);
             }
             JsonNode data = Objects.requireNonNull(opened.data(), "AccountOpened data");
-            String customerField = data.hasNonNull("customerId") ? "customerId" : "ownerId";
-            String customerId = requiredText(data, customerField);
+            String customerId = schema.customerId(opened);
             AccountSummary account = new AccountSummary(
                     aggregateId,
                     requiredText(data, "currency"),

@@ -24,8 +24,10 @@ COMPONENT_RESULTS = ROOT / "results" / "h1-components"
 PROJECTION_RESULTS = ROOT / "results" / "h7-projections"
 REFERENCE_RESULTS = ROOT / "results" / "reference"
 
-H3_AGGREGATE_COUNT = 10_000
+H2_H3_AGGREGATE_COUNT = 10_000
 H7_AGGREGATE_COUNT = 1_000
+H3_LAZY_FIRST = "lazyFirstReadAndReplay"
+H3_LAZY_CACHED = "lazyCachedReadAndReplay"
 
 
 def latest_results(
@@ -96,7 +98,7 @@ def parameter_rows(
     """Select one benchmark family and validate every selected JMH result."""
     rows: list[tuple[dict[str, str], float]] = []
     for result in results:
-        if not result.get("benchmark", "").endswith(benchmark_suffix):
+        if result.get("benchmark", "").rsplit(".", 1)[-1] != benchmark_suffix:
             continue
         score = validate_jmh_result(result, source)
         params = result.get("params") or {}
@@ -233,15 +235,13 @@ def get_linear_model(
     event_parameter: str = "eventsPerStream",
     benchmark_suffix: str = "<selected benchmark>",
 ) -> tuple[float, float, float]:
-    return fit_line(
-        [
-            (
-                float(require_parameter(params, event_parameter, benchmark_suffix)),
-                score,
-            )
-            for params, score in rows
-        ]
-    )
+    points = {}
+    for params, score in rows:
+        events = require_parameter(params, event_parameter, benchmark_suffix)
+        if events <= 0 or events in points:
+            raise ValueError(f"{benchmark_suffix}: invalid or duplicate {event_parameter}={events}")
+        points[events] = score
+    return fit_line(list(points.items()))
 
 
 def by_events(
@@ -249,16 +249,26 @@ def by_events(
     events: int,
     benchmark_suffix: str,
 ) -> float:
-    for params, score in rows:
-        if require_parameter(params, "eventsPerStream", benchmark_suffix) == events:
-            return score
-    raise KeyError(
-        f"No {benchmark_suffix!r} measurement for eventsPerStream={events}"
+    scores = [
+        score for params, score in rows
+        if require_parameter(params, "eventsPerStream", benchmark_suffix) == events
+    ]
+    if len(scores) == 1:
+        return scores[0]
+    raise ValueError(
+        f"Expected one {benchmark_suffix!r} measurement for eventsPerStream={events}, got {len(scores)}"
     )
 
 
 def seconds(nanoseconds: float) -> str:
     return f"{nanoseconds / 1e9:,.3f}"
+
+
+def replay_crossing(migration: float, savings_per_cycle: float) -> str:
+    if savings_per_cycle <= 0:
+        return "no finite crossing"
+    crossing = migration / savings_per_cycle
+    return f"{crossing:,.2f} cycles (copy first cheaper at {math.floor(crossing) + 1:,})"
 
 
 def expected_distinct(aggregate_count: int, access_count: int, distribution: str) -> float:
@@ -277,6 +287,86 @@ def uniform_h3_crossing(lazy_premium: float, bulk_per_aggregate: float) -> float
     if 0 < bulk_per_aggregate < lazy_premium:
         return -math.log1p(-bulk_per_aggregate / lazy_premium)
     return None
+
+
+def h3_accesses_to_match_upcasting(
+    lazy_first: float, lazy_cached: float, upcast_read: float
+) -> int | None:
+    if lazy_first <= upcast_read:
+        return 1
+    recurring_savings = upcast_read - lazy_cached
+    if recurring_savings <= 0:
+        return None
+    return math.ceil((lazy_first - lazy_cached) / recurring_savings)
+
+
+def print_h3_forecast(
+    count: int, events: int, upcast_premium: float, base_per_read: float, copy_migration: float,
+    lazy_first: float, lazy_repeat: float,
+) -> None:
+    print(f"H3 forecast: {count:,} aggregates, {events} events each, 3 upcast steps.")
+    print("    Lazy component timings include replay on the first read and on cache hits.")
+    print("    Access counts use the expected occupancy for uniform and Zipf(s=1) sampling.")
+    h3_levels = {
+        "uniform": (0.1, 0.25, 0.5, 1, 2, 5, 10),
+        "zipf": (0.1, 1, 10, 100),
+    }
+    upcast_per_read = base_per_read + upcast_premium
+    lazy_premium = lazy_first - lazy_repeat
+    bulk_per_aggregate = copy_migration / count
+    crossing = uniform_h3_crossing(lazy_premium, bulk_per_aggregate)
+    crossing_text = f"{crossing:.3f}" if crossing is not None else "no positive finite crossing"
+    print(f"    Uniform H3.3: M_L={lazy_premium:,.0f}, M_B={bulk_per_aggregate:,.0f}, "
+          f"c={base_per_read:,.0f} ns, R*={crossing_text}.")
+    print("    R* = -ln(1 - M_B/M_L) assumes a common recurring read cost.")
+    equal_base_accesses = h3_accesses_to_match_upcasting(lazy_premium, 0, upcast_premium)
+    fitted_accesses = h3_accesses_to_match_upcasting(lazy_first, lazy_repeat, upcast_per_read)
+    print("    Reads per aggregate for lazy to match or beat upcasting: "
+          f"{equal_base_accesses if equal_base_accesses is not None else 'no finite crossing'} "
+          "with a common recurring cost, "
+          f"{fitted_accesses if fitted_accesses is not None else 'no finite crossing'} "
+          f"with separate read costs (lazy cache hit {lazy_repeat:,.0f} ns).")
+    print("  distribution R   distinct %  upcast(s)  copy-and-transform(s)  lazy(s)   predicted winner")
+    uniform_comparisons = []
+    for distribution, levels in h3_levels.items():
+        for ratio in levels:
+            access_count = round(ratio * count)
+            unique = expected_distinct(count, access_count, distribution)
+            totals = {
+                "upcasting": access_count * upcast_per_read,
+                "copy": copy_migration + access_count * base_per_read,
+                "lazy": unique * lazy_first + (access_count - unique) * lazy_repeat,
+            }
+            if distribution == "uniform":
+                uniform_comparisons.append((ratio, totals["lazy"] < totals["copy"]))
+            print(
+                f"  {distribution:11s} {ratio:>5g} {100 * unique / count:>10.2f} "
+                f"{seconds(totals['upcasting']):>10s} {seconds(totals['copy']):>21s} "
+                f"{seconds(totals['lazy']):>8s}   {min(totals, key=totals.get)}"
+            )
+    brackets = [
+        f"{left:g}–{right:g}"
+        for (left, cheaper_left), (right, cheaper_right) in zip(
+            uniform_comparisons, uniform_comparisons[1:]
+        )
+        if cheaper_left and not cheaper_right
+    ]
+    print("    Uniform lazy-to-copy brackets using the table's separate read costs: "
+          + (", ".join(brackets) if brackets else "none across the configured R levels"))
+
+
+def mixed_history_depth(events: int, versions: int, count: int) -> float:
+    """Mean number of migrations applied per event in ExperimentTrial's H7 fixture."""
+    whole_groups, extra_streams = divmod(count, versions)
+    steps = 0
+    for first_version in range(1, versions + 1):
+        streams = whole_groups + (first_version <= extra_streams)
+        width = versions - first_version + 1
+        # A step at this revision applies to each event originally below the next revision.
+        steps += streams * sum(
+            (boundary * events + width - 1) // width for boundary in range(1, width)
+        )
+    return steps / (count * events)
 
 
 def projection_scores(
@@ -353,13 +443,6 @@ def generate_report(
     batch_rows = parameter_rows(
         components, "appendStreamWithJdbcBatch", component_path
     )
-    lazy_first_rows = parameter_rows(
-        components, "lazyFirstReadTransformAndPersist", component_path
-    )
-    lazy_repeat_rows = parameter_rows(
-        components, "lazyReadAfterEvidenceHit", component_path
-    )
-
     base_reconstruction = [
         (params, score)
         for params, score in reconstruct_rows
@@ -377,19 +460,12 @@ def generate_report(
     batch_fit = get_linear_model(
         batch_rows, benchmark_suffix="appendStreamWithJdbcBatch"
     )
-    lazy_first_fit = get_linear_model(
-        lazy_first_rows, benchmark_suffix="lazyFirstReadTransformAndPersist"
-    )
-    lazy_repeat_fit = get_linear_model(
-        lazy_repeat_rows, benchmark_suffix="lazyReadAfterEvidenceHit"
-    )
-
     lengths = list(upcast_fits)
 
     def rate(length: int) -> float:
         return upcast_fits[length].slope / length
 
-    def transform(events: float, depth: int) -> float:
+    def transform(events: int, depth: float) -> float:
         # Forecast the fitted cost difference from depth zero at the same stream length.
         index = bisect_left(lengths, events)
         if index == 0:
@@ -402,12 +478,6 @@ def generate_report(
             per_event = rate(lower) + fraction * (rate(upper) - rate(lower))
         return max(0.0, per_event * events * depth)
 
-    def expected_snapshot_tail(events: int, interval: int) -> float:
-        min_length = (events + 1) // 2
-        max_length = (3 * events) // 2
-        lengths = range(min_length, max_length + 1)
-        return sum(length % interval for length in lengths) / len(lengths)
-
     def db_read(events: int) -> float:
         return max(0.0, db_read_fit[0] + db_read_fit[1] * events)
 
@@ -417,7 +487,11 @@ def generate_report(
     def batch_write(events: int) -> float:
         return max(0.0, batch_fit[0] + batch_fit[1] * events)
 
-    print("Cost model (nanoseconds unless stated); source JMH runs:")
+    def bulk_migration(count: int, events: int, transform_per_stream: float) -> float:
+        total_events = count * events
+        return db_read(total_events) + count * transform_per_stream + batch_write(total_events)
+
+    print("Cost model using saved JMH runs (nanoseconds unless stated):")
     print("  Environment: development (exploratory)" if development else "  Environment: reference Linux")
     print(f"  H1 pilot:    {pilot_path.relative_to(ROOT)}")
     print(f"  Upcasting:  {upcast_path}")
@@ -430,7 +504,12 @@ def generate_report(
     print("    k=full replays per aggregate; k*=break-even replay count; versions=schema versions.")
     print("    P_s=projection-rebuild cost for strategy s.")
     print("    H7 base=read+replay cost; upcast premium=extra transform cost; copy migration=one-time copy cost.")
-    print("    Copy migration assumes one whole-table scan and bulk write, not per-stream transactions.")
+    max_calibrated_read = max(int(params["eventsPerStream"]) for params, _ in db_read_rows)
+    max_calibrated_write = max(int(params["eventsPerStream"]) for params, _ in batch_rows)
+    print("    Copy migration prices one whole-table scan and one bulk write using stream-level fits.")
+    print(f"    These fits were measured through {max_calibrated_read:,} read and "
+          f"{max_calibrated_write:,} written events per operation.")
+    print("    For larger tables, the migration estimate extrapolates those fits.")
     print("    In H3 tables, copy=copy-and-transform and lazy=lazy transformation.")
     print()
 
@@ -458,133 +537,64 @@ def generate_report(
           "the range the closest measured rate is used.")
     print()
 
-    print("H2 forecast: migration = PostgreSQL read + upcast + batch write.")
-    print("    Break-even k = one-time copy migration / extra upcast cost per later replay.")
+    print(f"H2 forecast: one bulk migration of {H2_H3_AGGREGATE_COUNT:,} streams.")
+    print("    Break-even k = total copy migration / extra upcast cost per full replay cycle.")
     for depth in (3, 9):
         events = 100
         extra_read_cost = transform(events, depth)
-        migration = db_read(events) + extra_read_cost + batch_write(events)
-        if extra_read_cost <= 0:
-            break_even_text = "undefined (no positive upcast premium)"
-        else:
-            break_even_text = f"{migration / extra_read_cost:,.1f} replays"
+        migration = bulk_migration(H2_H3_AGGREGATE_COUNT, events, extra_read_cost)
+        break_even_text = replay_crossing(migration, H2_H3_AGGREGATE_COUNT * extra_read_cost)
         print(
             f"  depth={depth}, events={events}: migration={seconds(migration)} "
-            f"s/aggregate, upcast premium={extra_read_cost:,.0f} ns/replay, "
+            f"s total, upcast premium={extra_read_cost:,.0f} ns/aggregate/replay, "
             f"k*={break_even_text}"
         )
-    print("  Full H2 measurements: NOT AVAILABLE (no H2 end-to-end benchmark/result files).")
     print()
 
-    print(
-        f"H3 forecast: {H3_AGGREGATE_COUNT:,} aggregates, 100 events each, "
-        "3 upcast steps."
-    )
-    print("    Uniform unique-access fractions use the occupancy formula.")
-    print("    Zipf occupancy uses p_rank = 1/(rank * H_N) and sum(1 - (1 - p_rank)^A).")
-    print("    Copy migration reads, transforms and batch-writes the full table in one pass.")
-    print("    Lazy costs use first-read and subsequent evidence-hit component benchmarks.")
-    h3_levels = {
-        "uniform": (0.1, 0.25, 0.5, 1, 2, 5, 10),
-        "zipf": (0.1, 1, 10, 100),
-    }
-    events = 100
-    upcast_per_read = db_replay(events) + transform(events, 3)
-    base_per_read = db_replay(events)
-    lazy_first = by_events(
-        lazy_first_rows, events, "lazyFirstReadTransformAndPersist"
-    )
-    lazy_repeat = by_events(
-        lazy_repeat_rows, events, "lazyReadAfterEvidenceHit"
-    )
-    total_events = H3_AGGREGATE_COUNT * events
-    copy_migration = (
-        db_read(total_events)
-        + H3_AGGREGATE_COUNT * transform(events, 3)
-        + batch_write(total_events)
-    )
-
-    lazy_premium = lazy_first - lazy_repeat
-    bulk_per_aggregate = copy_migration / H3_AGGREGATE_COUNT
-    crossing = uniform_h3_crossing(lazy_premium, bulk_per_aggregate)
-    crossing_text = f"{crossing:.3f}" if crossing is not None else "no positive finite crossing"
-    print(f"    Uniform H3.3: M_L={lazy_premium:,.0f}, M_B={bulk_per_aggregate:,.0f}, "
-          f"c={base_per_read:,.0f} ns; R*={crossing_text}.")
-    print("    R* = -ln(1 - M_B/M_L) assumes a common recurring read cost c that cancels.")
-    print(f"    The table uses the measured lazy repeat cost of {lazy_repeat:,.0f} ns "
-          "and copy read cost c.")
-    print("  distribution R   distinct %  upcast(s)  copy-and-transform(s)  lazy(s)   predicted winner")
-    h3_winners: list[str] = []
-    for distribution, ratio in (
-        (distribution, ratio) for distribution, levels in h3_levels.items() for ratio in levels
-    ):
-        access_count = round(ratio * H3_AGGREGATE_COUNT)
-        unique = expected_distinct(H3_AGGREGATE_COUNT, access_count, distribution)
-        repeat = access_count - unique
-        upcast_total = access_count * upcast_per_read
-        copy_total = copy_migration + access_count * base_per_read
-        lazy_total = unique * lazy_first + repeat * lazy_repeat
-
-        totals = {
-            "upcasting": upcast_total,
-            "copy": copy_total,
-            "lazy": lazy_total,
-        }
-        winner = min(totals, key=totals.get)
-        h3_winners.append(winner)
-        print(
-            f"  {distribution:11s} {ratio:>5g} {100 * unique / H3_AGGREGATE_COUNT:>10.2f} "
-            f"{seconds(upcast_total):>10s} "
-            f"{seconds(copy_total):>21s} {seconds(lazy_total):>8s}   {winner}"
+    component_methods = {row.get("benchmark", "").rsplit(".", 1)[-1] for row in components}
+    if development and component_methods.isdisjoint({H3_LAZY_FIRST, H3_LAZY_CACHED}):
+        print("H3 forecast requires lazy first-read and cache-hit replay timings from the updated component suite.")
+    else:
+        events = 100
+        upcast_premium = transform(events, 3)
+        lazy_first = by_events(parameter_rows(components, H3_LAZY_FIRST, component_path), events, H3_LAZY_FIRST)
+        lazy_repeat = by_events(parameter_rows(components, H3_LAZY_CACHED, component_path), events, H3_LAZY_CACHED)
+        print_h3_forecast(
+            H2_H3_AGGREGATE_COUNT, events, upcast_premium, db_replay(events),
+            bulk_migration(H2_H3_AGGREGATE_COUNT, events, upcast_premium), lazy_first, lazy_repeat,
         )
-    print(
-        f"  Forecast: upcasting wins {h3_winners.count('upcasting')}/{len(h3_winners)} "
-        "component-estimated cases. These are forecasts, not evidence for or "
-        "against H3's strategy prediction."
-    )
-    print("  Full H3 measurements: NOT AVAILABLE (no access-distribution end-to-end benchmarks).")
     print()
 
     print("H4 forecast: expected final-state snapshot tail over variable stream lengths.")
     print("    E is the target mean; actual integer lengths are uniform from E/2 to 3E/2.")
     print("    Tail for each stream is its actual length modulo S (or its full length if shorter than S).")
-    h4_reduction_factors: list[float] = []
     for events in (100, 1_000, 10_000):
-        print(f"  E={events}:")
-        no_snapshot_premium = transform(events, 9)
+        count = min(1_000, 20_000_000 // (3 * events))
+        stream_lengths = range((events + 1) // 2, 3 * events // 2 + 1)
+        no_snapshot_premium = math.fsum(transform(length, 9) for length in stream_lengths) / len(stream_lengths)
+        print(f"  E={events:,}, aggregates={count:,}:")
+        print(f"    S=    0: mean upcast overhead={no_snapshot_premium:,.0f} ns/aggregate")
         for interval in (100, 500, 1_000):
             if interval >= events:
                 continue
-            mean_tail = expected_snapshot_tail(events, interval)
-            snapshot_premium = transform(mean_tail, 9)
-            factor = (
-                no_snapshot_premium / snapshot_premium
-                if snapshot_premium
-                else float("inf")
-            )
-            h4_reduction_factors.append(factor)
+            tails = [length % interval for length in stream_lengths]
+            mean_tail = sum(tails) / len(tails)
+            snapshot_premium = math.fsum(transform(tail, 9) for tail in tails) / len(tails)
+            if snapshot_premium > 0:
+                factor = f"{no_snapshot_premium / snapshot_premium:,.2f}"
+            else:
+                factor = "unbounded" if no_snapshot_premium > 0 else "undefined"
             print(
                 f"    S={interval:>5}: mean final tail={mean_tail:,.2f} events, "
-                f"expected post-snapshot upcast overhead={snapshot_premium:,.0f} ns, "
-                f"overhead reduction factor={factor:,.2f}"
+                f"mean upcast overhead={snapshot_premium:,.0f} ns/aggregate, "
+                f"component F={factor}, specification F={2 * events / interval:g}"
             )
-        print(
-            f"    S=    0: expected no-snapshot upcast overhead="
-            f"{no_snapshot_premium:,.0f} ns"
-        )
-    print(
-        f"  Forecast: snapshots reduce modeled upcast overhead by "
-        f"{min(h4_reduction_factors):.2f}x-{max(h4_reduction_factors):.2f}x "
-        "in eligible cases, consistent with H4's direction; its 50% accuracy "
-        "criterion requires end-to-end measurements."
-    )
-    print("  Snapshot creation/rebuild cost is not included in these recurring-read estimates.")
-    print("  Full H4 measurements: NOT AVAILABLE (no snapshot benchmark/result files).")
+    print("    The component factor covers recurring transformation overhead. Snapshot rebuilds are timed separately.")
     print()
 
     print(
         f"H7 forecast: {H7_AGGREGATE_COUNT:,} aggregates; "
-        "3/10 versions => 2/9 upcast steps."
+        "3/10 versions with mixed-version histories."
     )
     print(
         "    Prediction to test: weak schema and versioned events follow the baseline "
@@ -594,45 +604,41 @@ def generate_report(
         print("    Numeric H7 totals require measured projection rebuild costs.")
     else:
         print(f"    Projection measurements: {projection_path}")
-    print("    P is the measured in-memory rebuild of both projections per aggregate.")
-    print("    Copy-and-transform includes one migrated projection rebuild in M and "
-          "the migrated rebuild in P for each later cycle.")
-    print("    Upcasting models projection rebuilds as a separate read of the history, "
-          "with one transform shared by both projections.")
-    print("    Projection I/O and whole-sample scaling effects are unmeasured.")
+    print("    A projection pass adds one fitted history read and one measured in-memory rebuild of both projections.")
+    print("    Upcasting and copy-and-transform rebuild from the same upgraded payloads. "
+          "Upcasting also transforms once per projection pass.")
+    print("    Copy-and-transform pays for one migrated projection pass during startup.")
+    print("    Mixed-history transform estimates scale by the mean number of applicable steps per event. "
+          "The cost of scanning events that skip a step is uncalibrated.")
+    print("    Projection writes and whole-sample scaling effects are unmeasured.")
     for events in (500, 5_000):
         base = db_replay(events)
+        projection_read = db_read(events)
         for versions in (3, 10):
             baseline_projection = projections.get((events, 1))
             migrated_projection = projections.get((events, versions))
             if baseline_projection is None or migrated_projection is None:
                 print(f"  E={events}, versions={versions}: awaiting projection measurements.")
                 continue
-            depth = versions - 1
+            depth = mixed_history_depth(events, versions, H7_AGGREGATE_COUNT)
             transform_cost = transform(events, depth)
-            total_events = H7_AGGREGATE_COUNT * events
-            migration = (
-                db_read(total_events)
-                + H7_AGGREGATE_COUNT * transform_cost
-                + batch_write(total_events)
-            ) / H7_AGGREGATE_COUNT + migrated_projection
-            baseline_cycle = base + baseline_projection
-            upcast_cycle = baseline_cycle + 2 * transform_cost
-            copy_cycle = base + migrated_projection
-            cycle_savings = upcast_cycle - copy_cycle
-            break_even = (
-                migration / cycle_savings if cycle_savings > 0 else None
-            )
-            break_even_text = (
-                f"{break_even:,.1f}" if break_even is not None else "undefined"
-            )
+            migrated_projection_pass = projection_read + migrated_projection
+            migration = bulk_migration(H7_AGGREGATE_COUNT, events, transform_cost) / H7_AGGREGATE_COUNT
+            migration += migrated_projection_pass
+            baseline_cycle = base + projection_read + baseline_projection
+            copy_cycle = base + migrated_projection_pass
+            cycle_savings = 2 * transform_cost
+            upcast_cycle = copy_cycle + cycle_savings
             print(
                 f"  E={events}, versions={versions}: base={base:,.0f} ns/aggregate, "
-                f"upcast premium={transform_cost:,.0f} ns/replay, "
-                f"P_base={baseline_projection:,.0f}, P_copy={migrated_projection:,.0f} ns/aggregate, "
+                f"mean applied depth={depth:.3f}, upcast premium={transform_cost:,.0f} ns/pass, "
+                f"P_base={projection_read + baseline_projection:,.0f}, "
+                f"P_copy={migrated_projection_pass:,.0f} ns/aggregate, "
                 f"copy migration={migration:,.0f} ns/aggregate, "
-                f"upcast/copy k*={break_even_text}"
+                f"upcast/copy k*={replay_crossing(migration, cycle_savings)}"
             )
+            print(f"    Weak/versioned baseline proxy vs copy k*="
+                  f"{replay_crossing(migration, baseline_cycle - copy_cycle)}")
             for replays in (1, 10, 100, 1_000):
                 weak_or_versioned = H7_AGGREGATE_COUNT * replays * baseline_cycle
                 upcasting = H7_AGGREGATE_COUNT * replays * upcast_cycle
@@ -647,7 +653,6 @@ def generate_report(
         "  Forecast break-even counts depend on extrapolated bulk-operation "
         "costs and unmeasured baseline proxies."
     )
-    print("  Full H7 measurements: NOT AVAILABLE (no four-strategy end-to-end benchmarks).")
     print()
     print(
         "Limitations: forecasts combine existing component JMH scores, extrapolate "

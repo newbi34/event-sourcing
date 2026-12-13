@@ -127,6 +127,16 @@ class AccountEventUpcasterTest {
     }
 
     @Test
+    void t4MeasuresThePeakNumberOfBufferedEventsForEveryWindow() {
+        for (int window : List.of(2, 4, 8, 16)) {
+            var peaks = new java.util.ArrayList<Integer>();
+            new AccountEventUpcaster(AccountEventUpcaster.Transformation.T4_MERGE_HOLDER_NAME,
+                    window, peaks::add).upcast(sourceStream(window));
+            assertEquals(List.of(window), peaks);
+        }
+    }
+
+    @Test
     void t4FailsWhenMatchingEventsAreOutsideTheWindow() {
         List<StoredEvent> source = sourceStream(16);
         assertThrows(UpcastingException.class, () -> upcast(

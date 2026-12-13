@@ -8,12 +8,16 @@ import com.eventstore.event.StoredEvent;
 import com.eventstore.generator.EventGenerator;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
+import java.util.function.IntConsumer;
 
 public final class AccountEventUpcaster implements EventStreamUpcaster {
     public enum Transformation {
@@ -25,18 +29,24 @@ public final class AccountEventUpcaster implements EventStreamUpcaster {
 
     private final Transformation transformation;
     private final int window;
+    private final IntConsumer bufferPeak;
 
     public AccountEventUpcaster(Transformation transformation) {
         this(transformation, EventGenerator.DEFAULT_T4_WINDOW);
     }
 
     public AccountEventUpcaster(Transformation transformation, int window) {
+        this(transformation, window, ignored -> {});
+    }
+
+    public AccountEventUpcaster(Transformation transformation, int window, IntConsumer bufferPeak) {
         this.transformation = Objects.requireNonNull(transformation, "transformation");
         if (transformation == Transformation.T4_MERGE_HOLDER_NAME
                 && !List.of(2, 4, 8, 16).contains(window)) {
             throw new IllegalArgumentException("T4 window must be one of 2, 4, 8, 16");
         }
         this.window = window;
+        this.bufferPeak = Objects.requireNonNull(bufferPeak, "bufferPeak");
     }
 
     @Override
@@ -46,7 +56,7 @@ public final class AccountEventUpcaster implements EventStreamUpcaster {
             case T1_ADD_OWNER_EMAIL -> addOwnerEmail(events);
             case T2_RENAME_OWNER_ID -> renameOwnerId(events);
             case T3_SPLIT_CONTACT_DETAILS -> splitContactDetails(events);
-            case T4_MERGE_HOLDER_NAME -> mergeHolderName(events, window);
+            case T4_MERGE_HOLDER_NAME -> mergeHolderName(events);
         };
     }
 
@@ -136,77 +146,86 @@ public final class AccountEventUpcaster implements EventStreamUpcaster {
         return resequence(result);
     }
 
-    private static List<StoredEvent> mergeHolderName(List<StoredEvent> events, int window) {
-        Map<String, Integer> firstNamePositions = new HashMap<>();
-        Map<String, Integer> lastNamePositions = new HashMap<>();
-        for (int i = 0; i < events.size(); i++) {
-            StoredEvent event = events.get(i);
-            if (event.eventType().equals("AccountHolderFirstNameChanged")) {
-                putUnique(firstNamePositions, requiredChangeId(event), i, "first-name");
-            } else if (event.eventType().equals("AccountHolderLastNameChanged")) {
-                putUnique(lastNamePositions, requiredChangeId(event), i, "last-name");
-            }
-        }
-
-        Map<Integer, Integer> pairs = new HashMap<>();
-        for (Map.Entry<String, Integer> firstName : firstNamePositions.entrySet()) {
-            Integer lastNamePosition = lastNamePositions.get(firstName.getKey());
-            int firstNamePosition = firstName.getValue();
-            if (lastNamePosition == null
-                    || lastNamePosition <= firstNamePosition
-                    || lastNamePosition - firstNamePosition > window) {
-                throw new UpcastingException(
-                        "No matching last-name event for changeId " + firstName.getKey()
-                                + " within window " + window);
-            }
-            pairs.put(firstNamePosition, lastNamePosition);
-        }
-        for (String changeId : lastNamePositions.keySet()) {
-            if (!firstNamePositions.containsKey(changeId)) {
-                throw new UpcastingException(
-                        "No matching first-name event for changeId " + changeId);
-            }
-        }
-
-        boolean[] consumedLastName = new boolean[events.size()];
-        for (int lastNamePosition : pairs.values()) {
-            consumedLastName[lastNamePosition] = true;
-        }
-
-        List<StoredEvent> result = new ArrayList<>(events.size() - pairs.size());
-        for (int i = 0; i < events.size(); i++) {
-            StoredEvent firstNameEvent = events.get(i);
-            if (consumedLastName[i]) {
-                continue;
-            }
-            Integer lastNamePosition = pairs.get(i);
-            if (lastNamePosition == null) {
-                result.add(firstNameEvent);
-                continue;
+    private List<StoredEvent> mergeHolderName(List<StoredEvent> events) {
+        ArrayDeque<BufferedEvent> buffer = new ArrayDeque<>(window);
+        Map<String, BufferedEvent> pending = new HashMap<>();
+        Set<String> seenFirstNames = new HashSet<>();
+        List<StoredEvent> result = new ArrayList<>(events.size());
+        int peak = 0;
+        for (int position = 0; position < events.size(); position++) {
+            StoredEvent event = events.get(position);
+            switch (event.eventType()) {
+                case "AccountHolderFirstNameChanged" -> {
+                    String changeId = requiredChangeId(event);
+                    if (!seenFirstNames.add(changeId)) {
+                        throw new UpcastingException("Multiple first-name events found for changeId " + changeId);
+                    }
+                    BufferedEvent first = new BufferedEvent(position, event, true);
+                    pending.put(changeId, first);
+                    buffer.addLast(first);
+                }
+                case "AccountHolderLastNameChanged" -> {
+                    String changeId = requiredChangeId(event);
+                    BufferedEvent first = pending.remove(changeId);
+                    if (first == null) {
+                        throw new UpcastingException("No matching first-name event for changeId " + changeId);
+                    }
+                    first.event = mergeNamePair(changeId, first.event, event);
+                    first.waiting = false;
+                    while (!buffer.isEmpty() && !buffer.getFirst().waiting) {
+                        result.add(buffer.removeFirst().event);
+                    }
+                }
+                default -> {
+                    if (buffer.isEmpty()) {
+                        result.add(event);
+                    } else {
+                        buffer.addLast(new BufferedEvent(position, event, false));
+                    }
+                }
             }
 
-            StoredEvent lastNameEvent = events.get(lastNamePosition);
-            ObjectNode firstData = objectData(firstNameEvent);
-            ObjectNode lastData = objectData(lastNameEvent);
-            String changeId = requiredChangeId(firstNameEvent);
-            ObjectNode mergedData = JsonNodeFactory.instance.objectNode()
-                    .put("changeId", changeId)
-                    .put("givenName", requiredText(firstData, "firstName"))
-                    .put("familyName", requiredText(lastData, "lastName"));
-            ArrayNode sourceEventIds = mergedData.putArray("sourceEventIds");
-            sourceEventIds.add(firstNameEvent.eventId().toString());
-            sourceEventIds.add(lastNameEvent.eventId().toString());
-
-            result.add(new StoredEvent(
-                    derivedUuid("T4-name", firstNameEvent.eventId() + ":" + lastNameEvent.eventId()),
-                    firstNameEvent.aggregateId(),
-                    0,
-                    "AccountHolderNameChanged",
-                    nextVersion(Math.max(firstNameEvent.version(), lastNameEvent.version())),
-                    firstNameEvent.timestamp(),
-                    mergedData));
+            if (!buffer.isEmpty() && position - buffer.getFirst().position >= window) {
+                throw missingLastName(buffer.getFirst());
+            }
+            peak = Math.max(peak, buffer.size());
         }
+        if (!buffer.isEmpty()) {
+            throw missingLastName(buffer.getFirst());
+        }
+        bufferPeak.accept(peak);
         return resequence(result);
+    }
+
+    private UpcastingException missingLastName(BufferedEvent first) {
+        return new UpcastingException("No matching last-name event for changeId "
+                + requiredChangeId(first.event) + " within window " + window);
+    }
+
+    private static StoredEvent mergeNamePair(String changeId, StoredEvent first, StoredEvent last) {
+        ObjectNode data = JsonNodeFactory.instance.objectNode()
+                .put("changeId", changeId)
+                .put("givenName", requiredText(objectData(first), "firstName"))
+                .put("familyName", requiredText(objectData(last), "lastName"));
+        ArrayNode sourceIds = data.putArray("sourceEventIds");
+        sourceIds.add(first.eventId().toString());
+        sourceIds.add(last.eventId().toString());
+        return new StoredEvent(
+                derivedUuid("T4-name", first.eventId() + ":" + last.eventId()),
+                first.aggregateId(), 0, "AccountHolderNameChanged",
+                nextVersion(Math.max(first.version(), last.version())), first.timestamp(), data);
+    }
+
+    private static final class BufferedEvent {
+        private final int position;
+        private StoredEvent event;
+        private boolean waiting;
+
+        private BufferedEvent(int position, StoredEvent event, boolean waiting) {
+            this.position = position;
+            this.event = event;
+            this.waiting = waiting;
+        }
     }
 
     private static List<StoredEvent> validateAndCopy(List<StoredEvent> source) {
@@ -262,14 +281,6 @@ public final class AccountEventUpcaster implements EventStreamUpcaster {
                     event.data()));
         }
         return List.copyOf(result);
-    }
-
-    private static void putUnique(
-            Map<String, Integer> positions, String changeId, int position, String eventName) {
-        if (positions.putIfAbsent(changeId, position) != null) {
-            throw new UpcastingException(
-                    "Multiple " + eventName + " events found for changeId " + changeId);
-        }
     }
 
     private static String requiredChangeId(StoredEvent event) {
