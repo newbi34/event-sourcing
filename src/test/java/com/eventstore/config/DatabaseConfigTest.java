@@ -46,6 +46,18 @@ class DatabaseConfigTest {
         assertEquals("override-password", config.password());
     }
 
+    @Test
+    void loadsEnvironmentVariablesWithoutConfigFile() {
+        DatabaseConfig config = DatabaseConfig.load(tempDirectory.resolve(".env"), Map.of(
+                "DB_HOST", "127.0.0.1",
+                "DB_PORT", "5432",
+                "DB_NAME", "eventstore",
+                "DB_USER", "benchmark",
+                "DB_PASSWORD", "vm-password"));
+
+        assertEquals(new DatabaseConfig("127.0.0.1", 5432, "eventstore", "benchmark", "vm-password"), config);
+    }
+
     private Path writeConfig() throws IOException {
         Path configFile = tempDirectory.resolve(".env");
         Files.writeString(configFile, """

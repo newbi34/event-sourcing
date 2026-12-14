@@ -336,8 +336,10 @@ sudo -u postgres psql -c "ALTER SYSTEM SET shared_buffers = '4GB'"
 sudo systemctl restart postgresql
 ```
 
-In the project checkout, run the three suites sequentially on the same VM
-and with the same revision and JDK:
+In the project checkout, export the database settings in the current shell.
+These settings are sufficient for both the reference suites and the end-to-end
+experiments. Run the three suites sequentially on the same VM and with the
+same revision and JDK:
 
 ```bash
 export DB_HOST=127.0.0.1 DB_PORT=5432 DB_NAME=eventstore DB_USER=benchmark

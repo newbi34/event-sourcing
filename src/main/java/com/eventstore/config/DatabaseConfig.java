@@ -3,6 +3,7 @@ package com.eventstore.config;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.Objects;
@@ -35,6 +36,8 @@ public record DatabaseConfig(
         Properties properties = new Properties();
         try (var reader = Files.newBufferedReader(configFile, StandardCharsets.UTF_8)) {
             properties.load(reader);
+        } catch (NoSuchFileException ignored) {
+            // All settings can be supplied through environment variables.
         } catch (IOException exception) {
             throw new IllegalStateException(
                     "Cannot read database config " + configFile
