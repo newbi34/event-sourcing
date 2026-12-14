@@ -1,0 +1,20 @@
+{
+  "environment": "reference-linux",
+  "suite": "components",
+  "runIdUtc": "20261214T143736Z",
+  "gitCommit": "0909c53914a2551052aa60d5e77030e0cbfd8462",
+  "gitDirty": false,
+  "hostname": "ubuntu-vm-event-scourcing",
+  "operatingSystem": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-1021-gcp",
+  "architecture": "x86_64",
+  "javaVersion": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)",
+  "mavenVersion": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)\nMaven home: /home/mkristan03/.local/opt/apache-maven-3.9.16\nJava version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.0.0-1021-gcp\", arch: \"amd64\", family: \"unix\"",
+  "jmhSettings": {
+    "forks": 3,
+    "warmupIterations": 5,
+    "measurementIterations": 10,
+    "warmupDuration": "1s",
+    "measurementDuration": "1s"
+  }
+}
