@@ -16,8 +16,8 @@ if [[ $(uname -s) != Linux ]] || grep -Eqi 'microsoft-standard|wsl' /proc/sys/ke
 fi
 # shellcheck source=/dev/null
 source /etc/os-release
-if [[ $ID != ubuntu || $VERSION_ID != 24.04 ]]; then
-    echo "The reference environment uses Ubuntu 24.04 LTS." >&2
+if [[ $ID != ubuntu || $VERSION_ID != 26.04 ]]; then
+    echo "The reference environment uses Ubuntu 26.04 LTS." >&2
     exit 1
 fi
 
@@ -49,15 +49,16 @@ if [[ $suite == components ]]; then
     esac
     db_version=$(PGPASSWORD="$DB_PASSWORD" psql -X -w -v ON_ERROR_STOP=1 \
         -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -Atc 'SHOW server_version_num')
-    if [[ ! $db_version =~ ^16[0-9]{4}$ ]]; then
-        echo "The reference environment uses PostgreSQL 16. Found server_version_num=$db_version." >&2
+    if [[ ! $db_version =~ ^18[0-9]{4}$ ]]; then
+        echo "The reference environment uses PostgreSQL 18. Found server_version_num=$db_version." >&2
         exit 1
     fi
     PGPASSWORD="$DB_PASSWORD" psql -X -w -v ON_ERROR_STOP=1 \
         -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" > "$output/postgres-settings.txt" <<'SQL'
 SELECT version();
 SELECT name, setting, unit FROM pg_settings
-WHERE name IN ('shared_buffers', 'work_mem', 'effective_cache_size', 'fsync',
+WHERE name IN ('shared_buffers', 'work_mem', 'effective_cache_size', 'io_method',
+               'io_workers', 'effective_io_concurrency', 'fsync',
                'synchronous_commit', 'full_page_writes', 'wal_level', 'max_wal_size',
                'checkpoint_timeout', 'max_connections', 'jit')
 ORDER BY name;

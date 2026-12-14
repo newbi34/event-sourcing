@@ -1,6 +1,6 @@
 # PostgreSQL Event Store
 
-A small Java 21 LTS event store backed by PostgreSQL 16. It appends versioned JSON events
+A small Java 21 LTS event store backed by PostgreSQL 18. It appends versioned JSON events
 to aggregate streams and reads them back in sequence order.
 
 ## Start PostgreSQL
@@ -19,6 +19,10 @@ do not use them in production.
 ```powershell
 docker compose up -d
 ```
+
+PostgreSQL 18 stores its data in the `postgres18_data` volume. To bring data from a
+previous PostgreSQL 16 installation, dump the database from the old server and restore
+it into an empty PostgreSQL 18 database. See the [PostgreSQL upgrade guide](https://www.postgresql.org/docs/18/upgrading.html).
 
 Docker creates the `events` table from `src/main/resources/db/schema.sql` when the
 database volume is first initialized. PostgreSQL applies the configured database name
@@ -307,24 +311,24 @@ Results and environment metadata are stored under
 
 ## Reference VM calibration
 
-Use Ubuntu Server 24.04 LTS x64 on Azure `Standard_D4s_v5` with 4 vCPU,
-16 GiB RAM and a managed OS SSD of at least 64 GiB. Keep the project and
-PostgreSQL data on the VM's Linux filesystem. Record the disk SKU and its
-provisioned IOPS and throughput alongside the runner logs. Configure inbound SSH
-with a public key and restrict it to your client IP. PostgreSQL uses
-loopback on the VM. [Azure Ubuntu VM quickstart](https://learn.microsoft.com/azure/virtual-machines/linux/quick-create-portal?tabs=ubuntu) · [Dsv5 specifications](https://learn.microsoft.com/azure/virtual-machines/sizes/general-purpose/dsv5-series)
+Use Ubuntu Server 26.04 LTS x64 on Google Compute Engine with 4 vCPUs, 16 GiB RAM,
+and an SSD Persistent Disk of at least 64 GiB. The `n2-standard-4` machine type
+matches those CPU and memory settings. Keep the project and PostgreSQL data on
+the VM's Linux filesystem. Record the actual machine type, disk type, IOPS, and
+throughput alongside the runner logs. Connect over SSH and use loopback for
+PostgreSQL. [Compute Engine VM setup](https://docs.cloud.google.com/compute/docs/create-linux-vm-instance) · [N2 machine specifications](https://docs.cloud.google.com/compute/docs/general-purpose-machines#n2_machine_types)
 
-On the VM, install OpenJDK 21, native PostgreSQL 16 and the command-line tools.
-Install a Maven 3.9.x binary distribution separately and put its `bin` on
-the PATH. The Ubuntu 24.04 `maven` package is 3.8.7. [Apache Maven installation](https://maven.apache.org/install) · [Ubuntu package](https://packages.ubuntu.com/noble/maven)
+Install OpenJDK 21, native PostgreSQL 18, and Maven 3.9.x from Ubuntu's package
+repositories. [Ubuntu Maven package](https://packages.ubuntu.com/resolute/maven)
 
 ```bash
 sudo apt update
-sudo apt install openjdk-21-jdk postgresql-16 git python3
+sudo apt install openjdk-21-jdk postgresql-18 maven git python3
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 export PATH="$JAVA_HOME/bin:$PATH"
 java -version
 mvn -version
+psql --version
 
 sudo -u postgres createuser --pwprompt benchmark
 sudo -u postgres createdb --owner=benchmark eventstore
@@ -350,9 +354,9 @@ unset DB_PASSWORD
 
 The runner saves JMH JSON, build and console logs, system and JVM metadata,
 and PostgreSQL server settings under `results/reference/`. Keep the raw
-runs and copy them off the VM before releasing it. Azure stops compute
-billing when the VM is deallocated. Disks and some networking resources
-can continue to incur charges. [Azure VM billing states](https://learn.microsoft.com/azure/virtual-machines/states-billing)
+runs and copy them off the VM before releasing it. Stopping the VM pauses
+compute charges. Persistent disks and some networking resources can continue
+to incur charges. [Compute Engine VM billing](https://docs.cloud.google.com/compute/docs/instances/stop-start-instance)
 
 ## End-to-end experiment runner
 
@@ -405,7 +409,8 @@ hypothesis decisions remain part of the analysis.
 
 Use the standard-library Python script to fit costs to completed reference VM
 runs and print forecasts for H2, H3, H4, and H7. It checks that inputs share the
-same reference host, Git revision, Linux kernel, and Java build. Use
+same reference host, Git revision, Linux kernel, and Java build. Rerun all three
+reference suites on Ubuntu 26.04 and PostgreSQL 18 to generate updated forecasts. Use
 `--development-results` only for exploratory analysis of older runs.
 
 ```powershell
