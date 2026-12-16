@@ -354,6 +354,18 @@ python3 scripts/cost-model.py --output results/reference/cost-model.txt
 unset DB_PASSWORD
 ```
 
+Run the H1 GC pilot on the reference VM with the GC suite.
+
+```bash
+bash scripts/run-reference-benchmarks.sh gc
+```
+
+The GC suite uses OpenJDK 21, `-prof gc`, and three forks for each of the 25
+upcasting cases. It uses the original pilot's fixed 512 MiB heap and the
+reference suite's five warmup and ten measurement iterations of one second
+each. Results and the allocation analysis are saved under
+`results/reference/gc/`.
+
 The runner saves JMH JSON, build and console logs, system and JVM metadata,
 and PostgreSQL server settings under `results/reference/`. Keep the raw
 runs and copy them off the VM before releasing it. Stopping the VM pauses

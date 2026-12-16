@@ -1,0 +1,3149 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithIndividualInserts",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 4.924716302453102E7,
+            "scoreError" : 725792.5728948084,
+            "scoreConfidence" : [
+                4.852137045163621E7,
+                4.997295559742583E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.722322727272727E7,
+                "50.0" : 4.890494761904762E7,
+                "90.0" : 5.08668935E7,
+                "95.0" : 5.141542975E7,
+                "99.0" : 5.1591075E7,
+                "99.9" : 5.1591075E7,
+                "99.99" : 5.1591075E7,
+                "99.999" : 5.1591075E7,
+                "99.9999" : 5.1591075E7,
+                "100.0" : 5.1591075E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.920239523809524E7,
+                    4.884469047619048E7,
+                    4.8871023809523806E7,
+                    4.90063E7,
+                    4.848740952380952E7,
+                    4.8678566666666664E7,
+                    4.972134285714286E7,
+                    4.85436380952381E7,
+                    4.8722033333333336E7,
+                    4.808215714285714E7
+                ],
+                [
+                    4.893679047619048E7,
+                    4.920224761904762E7,
+                    4.839164761904762E7,
+                    5.1591075E7,
+                    5.05474E7,
+                    5.0027405E7,
+                    5.0180875E7,
+                    5.0878035E7,
+                    4.961304761904762E7,
+                    4.97841380952381E7
+                ],
+                [
+                    4.854964285714286E7,
+                    5.041703E7,
+                    5.076662E7,
+                    5.127172E7,
+                    4.728122727272727E7,
+                    4.722322727272727E7,
+                    4.876939523809524E7,
+                    4.81248E7,
+                    4.882590476190476E7,
+                    4.887310476190476E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithIndividualInserts",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "500"
+        },
+        "primaryMetric" : {
+            "score" : 2.0665334155555555E8,
+            "scoreError" : 6788595.1446533445,
+            "scoreConfidence" : [
+                1.998647464109022E8,
+                2.134419367002089E8
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.986948E8,
+                "50.0" : 2.0372171E8,
+                "90.0" : 2.2469235800000003E8,
+                "95.0" : 2.38680043E8,
+                "99.0" : 2.4067882E8,
+                "99.9" : 2.4067882E8,
+                "99.99" : 2.4067882E8,
+                "99.999" : 2.4067882E8,
+                "99.9999" : 2.4067882E8,
+                "100.0" : 2.4067882E8
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.986948E8,
+                    2.001294E8,
+                    2.13773E8,
+                    2.0534666E8,
+                    2.3704468E8,
+                    2.031363E8,
+                    2.0119636E8,
+                    2.0162134E8,
+                    2.0452738E8,
+                    2.4067882E8
+                ],
+                [
+                    2.006901E8,
+                    2.0404772E8,
+                    2.0143366E8,
+                    2.022488E8,
+                    2.064615E8,
+                    2.0947412E8,
+                    2.033957E8,
+                    2.0626576E8,
+                    2.0534042E8,
+                    2.0449254E8
+                ],
+                [
+                    2.0086132E8,
+                    2.019389E8,
+                    2.0207184E8,
+                    2.0462446666666666E8,
+                    2.0725438E8,
+                    2.0450778E8,
+                    1.9968203333333334E8,
+                    2.0331168E8,
+                    2.2590562E8,
+                    1.9944316666666666E8
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithIndividualInserts",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 4.3403254999999994E8,
+            "scoreError" : 2.38227404936417E7,
+            "scoreConfidence" : [
+                4.1020980950635827E8,
+                4.578552904936416E8
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.789069333333333E8,
+                "50.0" : 4.416711333333334E8,
+                "90.0" : 4.7126646E8,
+                "95.0" : 4.9255147E8,
+                "99.0" : 5.000431666666667E8,
+                "99.9" : 5.000431666666667E8,
+                "99.99" : 5.000431666666667E8,
+                "99.999" : 5.000431666666667E8,
+                "99.9999" : 5.000431666666667E8,
+                "100.0" : 5.000431666666667E8
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    3.923728E8,
+                    3.950679666666667E8,
+                    3.789069333333333E8,
+                    3.909610333333333E8,
+                    3.913364E8,
+                    4.018882E8,
+                    3.858123666666667E8,
+                    3.869453666666667E8,
+                    3.965094E8,
+                    3.958031E8
+                ],
+                [
+                    4.266373E8,
+                    4.074891666666667E8,
+                    4.350823E8,
+                    4.666663E8,
+                    5.000431666666667E8,
+                    4.626861333333333E8,
+                    4.187670666666667E8,
+                    4.302803666666667E8,
+                    4.559628E8,
+                    4.605226E8
+                ],
+                [
+                    4.614659333333333E8,
+                    4.613412666666667E8,
+                    4.864219E8,
+                    4.633106333333333E8,
+                    4.652969666666667E8,
+                    4.667508E8,
+                    4.641422E8,
+                    4.717682E8,
+                    4.524778666666667E8,
+                    4.482599666666667E8
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithIndividualInserts",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "5000"
+        },
+        "primaryMetric" : {
+            "score" : 2.11290752E9,
+            "scoreError" : 7.029867405544722E7,
+            "scoreConfidence" : [
+                2.042608845944553E9,
+                2.183206194055447E9
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.9415708E9,
+                "50.0" : 2.1085633E9,
+                "90.0" : 2.25923857E9,
+                "95.0" : 2.272272935E9,
+                "99.0" : 2.2811336E9,
+                "99.9" : 2.2811336E9,
+                "99.99" : 2.2811336E9,
+                "99.999" : 2.2811336E9,
+                "99.9999" : 2.2811336E9,
+                "100.0" : 2.2811336E9
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.1466086E9,
+                    2.2811336E9,
+                    2.2114647E9,
+                    2.2578085E9,
+                    2.1725614E9,
+                    2.1523206E9,
+                    2.227581E9,
+                    2.1680959E9,
+                    2.2587712E9,
+                    2.2592905E9
+                ],
+                [
+                    2.1156712E9,
+                    2.1778094E9,
+                    2.2650233E9,
+                    2.2266303E9,
+                    1.9867915E9,
+                    2.1014554E9,
+                    2.0392208E9,
+                    1.9933898E9,
+                    2.0991755E9,
+                    1.9955172E9
+                ],
+                [
+                    2.0500521E9,
+                    2.0923336E9,
+                    2.0717195E9,
+                    1.9887917E9,
+                    2.1224544E9,
+                    1.9692291E9,
+                    1.9945277E9,
+                    2.0196579E9,
+                    2.0005684E9,
+                    1.9415708E9
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithIndividualInserts",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 4.1561507333333335E9,
+            "scoreError" : 1.3731436495837495E8,
+            "scoreConfidence" : [
+                4.0188363683749585E9,
+                4.2934650982917085E9
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.9402575E9,
+                "50.0" : 4.10698605E9,
+                "90.0" : 4.25977032E9,
+                "95.0" : 4.87359332E9,
+                "99.0" : 4.8963807E9,
+                "99.9" : 4.8963807E9,
+                "99.99" : 4.8963807E9,
+                "99.999" : 4.8963807E9,
+                "99.9999" : 4.8963807E9,
+                "100.0" : 4.8963807E9
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.1921484E9,
+                    4.2280149E9,
+                    4.0503861E9,
+                    4.0659136E9,
+                    4.8963807E9,
+                    4.8549491E9,
+                    4.142023E9,
+                    4.0613948E9,
+                    4.0670378E9,
+                    4.2632987E9
+                ],
+                [
+                    4.1413276E9,
+                    4.0734581E9,
+                    4.1082987E9,
+                    4.0917013E9,
+                    4.1289913E9,
+                    4.1720457E9,
+                    4.1339705E9,
+                    4.0549039E9,
+                    4.0273164E9,
+                    4.0860185E9
+                ],
+                [
+                    4.1391864E9,
+                    4.0974342E9,
+                    4.0656306E9,
+                    4.086201E9,
+                    4.0194875E9,
+                    3.9402575E9,
+                    4.1056734E9,
+                    4.1247857E9,
+                    4.1541662E9,
+                    4.1121204E9
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithJdbcBatch",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 5.573241767056532E7,
+            "scoreError" : 587968.8913774245,
+            "scoreConfidence" : [
+                5.5144448779187895E7,
+                5.632038656194275E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 5.4318147368421055E7,
+                "50.0" : 5.582589444444445E7,
+                "90.0" : 5.689831611111111E7,
+                "95.0" : 5.7414705833333336E7,
+                "99.0" : 5.7850027777777776E7,
+                "99.9" : 5.7850027777777776E7,
+                "99.99" : 5.7850027777777776E7,
+                "99.999" : 5.7850027777777776E7,
+                "99.9999" : 5.7850027777777776E7,
+                "100.0" : 5.7850027777777776E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    5.535848421052632E7,
+                    5.6925622222222224E7,
+                    5.65069E7,
+                    5.57029E7,
+                    5.496742105263158E7,
+                    5.5068268421052635E7,
+                    5.4318147368421055E7,
+                    5.647478888888889E7,
+                    5.50511947368421E7,
+                    5.4668252631578945E7
+                ],
+                [
+                    5.653194444444445E7,
+                    5.7058533333333336E7,
+                    5.7850027777777776E7,
+                    5.613621111111111E7,
+                    5.665256111111111E7,
+                    5.6123927777777776E7,
+                    5.528232105263158E7,
+                    5.4705452631578945E7,
+                    5.4596952631578945E7,
+                    5.439654210526316E7
+                ],
+                [
+                    5.594888888888889E7,
+                    5.6331072222222224E7,
+                    5.600673888888889E7,
+                    5.612210555555555E7,
+                    5.619229444444445E7,
+                    5.5151968421052635E7,
+                    5.564501578947368E7,
+                    5.4629468421052635E7,
+                    5.619355555555555E7,
+                    5.5374968421052635E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithJdbcBatch",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "500"
+        },
+        "primaryMetric" : {
+            "score" : 1.005538353030303E8,
+            "scoreError" : 1768873.7594519407,
+            "scoreConfidence" : [
+                9.878496154357836E7,
+                1.0232270906248224E8
+            ],
+            "scorePercentiles" : {
+                "0.0" : 9.385227272727273E7,
+                "50.0" : 1.0111939E8,
+                "90.0" : 1.0336398E8,
+                "95.0" : 1.049038615E8,
+                "99.0" : 1.0631113E8,
+                "99.9" : 1.0631113E8,
+                "99.99" : 1.0631113E8,
+                "99.999" : 1.0631113E8,
+                "99.9999" : 1.0631113E8,
+                "100.0" : 1.0631113E8
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.0338278E8,
+                    1.0233294E8,
+                    1.0312068E8,
+                    9.94989909090909E7,
+                    1.0631113E8,
+                    1.0101452E8,
+                    1.0206051E8,
+                    1.0191419E8,
+                    9.918136363636364E7,
+                    1.0145918E8
+                ],
+                [
+                    1.0122426E8,
+                    1.0154493E8,
+                    9.81556090909091E7,
+                    1.0087098E8,
+                    1.0164919E8,
+                    1.0083139E8,
+                    1.0041492E8,
+                    9.722963636363636E7,
+                    9.82753909090909E7,
+                    9.710341818181819E7
+                ],
+                [
+                    1.0004116363636364E8,
+                    9.67344E7,
+                    9.923397272727273E7,
+                    1.0319478E8,
+                    1.0375246E8,
+                    1.0208774E8,
+                    9.59905909090909E7,
+                    1.013755E8,
+                    9.385227272727273E7,
+                    1.0277617E8
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithJdbcBatch",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 1.890797811111111E8,
+            "scoreError" : 3149914.801359993,
+            "scoreConfidence" : [
+                1.8592986630975112E8,
+                1.922296959124711E8
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.7839005E8,
+                "50.0" : 1.904779916666667E8,
+                "90.0" : 1.95302495E8,
+                "95.0" : 1.9567714916666666E8,
+                "99.0" : 1.9587506666666666E8,
+                "99.9" : 1.9587506666666666E8,
+                "99.99" : 1.9587506666666666E8,
+                "99.999" : 1.9587506666666666E8,
+                "99.9999" : 1.9587506666666666E8,
+                "100.0" : 1.9587506666666666E8
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.8659143333333334E8,
+                    1.924897E8,
+                    1.878898E8,
+                    1.8413408333333334E8,
+                    1.9453136666666666E8,
+                    1.791575E8,
+                    1.9551521666666666E8,
+                    1.8450123333333334E8,
+                    1.914039E8,
+                    1.9001705E8
+                ],
+                [
+                    1.8500851666666666E8,
+                    1.886676E8,
+                    1.9254468333333334E8,
+                    1.9216983333333334E8,
+                    1.8503628333333334E8,
+                    1.9188935E8,
+                    1.869055E8,
+                    1.9531548333333334E8,
+                    1.951856E8,
+                    1.8521028333333334E8
+                ],
+                [
+                    1.7839005E8,
+                    1.9587506666666666E8,
+                    1.877424E8,
+                    1.921946E8,
+                    1.9093893333333334E8,
+                    1.865691E8,
+                    1.9200383333333334E8,
+                    1.9105316666666666E8,
+                    1.9123093333333334E8,
+                    1.8223093333333334E8
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithJdbcBatch",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "5000"
+        },
+        "primaryMetric" : {
+            "score" : 9.5950208E8,
+            "scoreError" : 2.8884303267190173E7,
+            "scoreConfidence" : [
+                9.306177767328098E8,
+                9.883863832671902E8
+            ],
+            "scorePercentiles" : {
+                "0.0" : 9.0809955E8,
+                "50.0" : 9.40038875E8,
+                "90.0" : 1.02151265E9,
+                "95.0" : 1.05873316E9,
+                "99.0" : 1.0818259E9,
+                "99.9" : 1.0818259E9,
+                "99.99" : 1.0818259E9,
+                "99.999" : 1.0818259E9,
+                "99.9999" : 1.0818259E9,
+                "100.0" : 1.0818259E9
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    9.699613E8,
+                    1.0818259E9,
+                    1.00597695E9,
+                    1.0222541E9,
+                    9.598437E8,
+                    9.4033175E8,
+                    1.00032665E9,
+                    1.0019082E9,
+                    9.8727045E8,
+                    9.2671805E8
+                ],
+                [
+                    9.7459385E8,
+                    9.285139E8,
+                    9.76644E8,
+                    9.0809955E8,
+                    9.129484E8,
+                    9.177829E8,
+                    9.182628E8,
+                    9.336043E8,
+                    9.3832435E8,
+                    9.2398455E8
+                ],
+                [
+                    9.2156755E8,
+                    9.671033E8,
+                    9.39746E8,
+                    9.2628015E8,
+                    9.30818E8,
+                    9.2225955E8,
+                    9.367871E8,
+                    9.566464E8,
+                    1.0148396E9,
+                    1.0398391E9
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.appendStreamWithJdbcBatch",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 1.8399569633333333E9,
+            "scoreError" : 1.3806248021733021E7,
+            "scoreConfidence" : [
+                1.8261507153116002E9,
+                1.8537632113550663E9
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.8055801E9,
+                "50.0" : 1.83991205E9,
+                "90.0" : 1.86756326E9,
+                "95.0" : 1.882939035E9,
+                "99.0" : 1.8846805E9,
+                "99.9" : 1.8846805E9,
+                "99.99" : 1.8846805E9,
+                "99.999" : 1.8846805E9,
+                "99.9999" : 1.8846805E9,
+                "100.0" : 1.8846805E9
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.8418482E9,
+                    1.8507195E9,
+                    1.8681521E9,
+                    1.8478208E9,
+                    1.8394217E9,
+                    1.8471727E9,
+                    1.8401615E9,
+                    1.8603782E9,
+                    1.8410014E9,
+                    1.8218126E9
+                ],
+                [
+                    1.8305282E9,
+                    1.8289852E9,
+                    1.8423107E9,
+                    1.8195302E9,
+                    1.8055801E9,
+                    1.8846805E9,
+                    1.8168094E9,
+                    1.811463E9,
+                    1.8298561E9,
+                    1.8156831E9
+                ],
+                [
+                    1.8603571E9,
+                    1.8622637E9,
+                    1.8135014E9,
+                    1.8213023E9,
+                    1.8559144E9,
+                    1.8380289E9,
+                    1.8611858E9,
+                    1.8396626E9,
+                    1.8210633E9,
+                    1.8815142E9
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.checkLazyEvidenceHit",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 9507622.183652261,
+            "scoreError" : 204061.91315028118,
+            "scoreConfidence" : [
+                9303560.27050198,
+                9711684.096802542
+            ],
+            "scorePercentiles" : {
+                "0.0" : 8938280.357142856,
+                "50.0" : 9482820.283018868,
+                "90.0" : 9968063.104251603,
+                "95.0" : 1.009151301980198E7,
+                "99.0" : 1.02271E7,
+                "99.9" : 1.02271E7,
+                "99.99" : 1.02271E7,
+                "99.999" : 1.02271E7,
+                "99.9999" : 1.02271E7,
+                "100.0" : 1.02271E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    9563661.904761905,
+                    9485245.283018868,
+                    9723183.653846154,
+                    9478381.132075472,
+                    8938280.357142856,
+                    9621855.76923077,
+                    9647957.692307692,
+                    9420918.691588785,
+                    9332950.925925925,
+                    9156627.272727273
+                ],
+                [
+                    9980578.217821782,
+                    9976785.148514852,
+                    9369897.196261682,
+                    9480395.283018868,
+                    9292420.370370371,
+                    9658310.576923076,
+                    9243552.293577982,
+                    9307294.444444444,
+                    9307915.74074074,
+                    9593600.952380951
+                ],
+                [
+                    9757801.941747572,
+                    9684082.692307692,
+                    9858826.470588235,
+                    9581167.61904762,
+                    9889564.705882354,
+                    1.02271E7,
+                    9368118.691588785,
+                    9073549.54954955,
+                    8987279.464285715,
+                    9221361.467889909
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.checkLazyEvidenceMiss",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 9524418.33662105,
+            "scoreError" : 192075.3521186758,
+            "scoreConfidence" : [
+                9332342.984502373,
+                9716493.688739726
+            ],
+            "scorePercentiles" : {
+                "0.0" : 9072629.72972973,
+                "50.0" : 9505557.075471697,
+                "90.0" : 9889588.921568628,
+                "95.0" : 1.0159716461671941E7,
+                "99.0" : 1.0339659793814434E7,
+                "99.9" : 1.0339659793814434E7,
+                "99.99" : 1.0339659793814434E7,
+                "99.999" : 1.0339659793814434E7,
+                "99.9999" : 1.0339659793814434E7,
+                "100.0" : 1.0339659793814434E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    9762316.504854368,
+                    9817051.960784314,
+                    9587105.714285715,
+                    9573200.952380951,
+                    9498100.943396226,
+                    9203988.073394496,
+                    9356340.186915888,
+                    9603573.333333334,
+                    9574650.476190476,
+                    9699148.076923076
+                ],
+                [
+                    9617492.38095238,
+                    9513013.20754717,
+                    9845327.450980391,
+                    1.0339659793814434E7,
+                    9585765.714285715,
+                    9242715.596330276,
+                    9355481.481481481,
+                    9072629.72972973,
+                    9366385.185185185,
+                    9155720.909090908
+                ],
+                [
+                    9425618.691588785,
+                    9742599.029126214,
+                    1.0012490099009901E7,
+                    9482310.37735849,
+                    9375812.149532711,
+                    9099536.036036037,
+                    9455591.588785047,
+                    9894506.862745099,
+                    9143250.0,
+                    9331167.592592593
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.checkLazyEvidenceStaleVersion",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "primaryMetric" : {
+            "score" : 9464346.527510244,
+            "scoreError" : 200422.28085846308,
+            "scoreConfidence" : [
+                9263924.246651782,
+                9664768.808368707
+            ],
+            "scorePercentiles" : {
+                "0.0" : 8976423.214285715,
+                "50.0" : 9454504.619996473,
+                "90.0" : 9898770.0,
+                "95.0" : 1.005015597659766E7,
+                "99.0" : 1.0174615151515152E7,
+                "99.9" : 1.0174615151515152E7,
+                "99.99" : 1.0174615151515152E7,
+                "99.999" : 1.0174615151515152E7,
+                "99.9999" : 1.0174615151515152E7,
+                "100.0" : 1.0174615151515152E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    9756071.844660195,
+                    9831300.0,
+                    9705880.76923077,
+                    9679417.307692308,
+                    8976423.214285715,
+                    9324325.925925925,
+                    9041669.369369369,
+                    9257260.550458716,
+                    9211007.339449542,
+                    8977116.07142857
+                ],
+                [
+                    9500762.264150944,
+                    9948325.742574258,
+                    9388573.8317757,
+                    9508540.566037735,
+                    9360911.214953272,
+                    9673139.423076924,
+                    9599739.047619049,
+                    9206988.073394496,
+                    9231241.28440367,
+                    9420620.560747664
+                ],
+                [
+                    1.0174615151515152E7,
+                    9906266.666666666,
+                    9526548.113207547,
+                    9391809.345794393,
+                    9104877.272727273,
+                    9488388.679245284,
+                    9125452.727272727,
+                    9291763.888888888,
+                    9607003.80952381,
+                    9714355.76923077
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyFirstReadTransformAndPersist",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 7.887772053246754E7,
+            "scoreError" : 2178778.6462634467,
+            "scoreConfidence" : [
+                7.66989418862041E7,
+                8.1056499178731E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 7.296526363636364E7,
+                "50.0" : 7.83447E7,
+                "90.0" : 8.241012666666667E7,
+                "95.0" : 8.669154325396825E7,
+                "99.0" : 9.063997142857143E7,
+                "99.9" : 9.063997142857143E7,
+                "99.99" : 9.063997142857143E7,
+                "99.999" : 9.063997142857143E7,
+                "99.9999" : 9.063997142857143E7,
+                "100.0" : 9.063997142857143E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    8.24412E7,
+                    7.796589E7,
+                    7.710836363636364E7,
+                    7.965848E7,
+                    7.681231E7,
+                    7.750358E7,
+                    7.661456363636364E7,
+                    7.699967E7,
+                    7.567374545454545E7,
+                    7.867606E7
+                ],
+                [
+                    7.605061E7,
+                    7.927372E7,
+                    8.075828E7,
+                    8.059094E7,
+                    7.616557E7,
+                    7.65727E7,
+                    8.028812E7,
+                    7.795025E7,
+                    7.296526363636364E7,
+                    7.499385454545455E7
+                ],
+                [
+                    8.213046666666667E7,
+                    8.047649E7,
+                    7.801334E7,
+                    9.063997142857143E7,
+                    8.34610111111111E7,
+                    7.892932E7,
+                    7.946211E7,
+                    7.911285E7,
+                    8.190662222222222E7,
+                    7.713626363636364E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyFirstReadTransformAndPersist",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "500"
+        },
+        "primaryMetric" : {
+            "score" : 1.2388976303571428E8,
+            "scoreError" : 3305292.7959550316,
+            "scoreConfidence" : [
+                1.2058447023975925E8,
+                1.2719505583166932E8
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.15781725E8,
+                "50.0" : 1.2419339285714287E8,
+                "90.0" : 1.3126555E8,
+                "95.0" : 1.33857195E8,
+                "99.0" : 1.344881E8,
+                "99.9" : 1.344881E8,
+                "99.99" : 1.344881E8,
+                "99.999" : 1.344881E8,
+                "99.9999" : 1.344881E8,
+                "100.0" : 1.344881E8
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.216414625E8,
+                    1.2264597142857143E8,
+                    1.201150875E8,
+                    1.247261E8,
+                    1.16472125E8,
+                    1.20834275E8,
+                    1.2142275E8,
+                    1.162887875E8,
+                    1.2257538571428572E8,
+                    1.15781725E8
+                ],
+                [
+                    1.2239312857142857E8,
+                    1.21824025E8,
+                    1.2546605714285715E8,
+                    1.2366068571428572E8,
+                    1.2526778571428572E8,
+                    1.3145378571428572E8,
+                    1.2628248571428572E8,
+                    1.2957142857142857E8,
+                    1.344881E8,
+                    1.33341E8
+                ],
+                [
+                    1.272946E8,
+                    1.253449E8,
+                    1.165458625E8,
+                    1.2510828571428572E8,
+                    1.160509875E8,
+                    1.21836375E8,
+                    1.2513622857142857E8,
+                    1.2656187142857143E8,
+                    1.2943688571428572E8,
+                    1.2712474285714285E8
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyFirstReadTransformAndPersist",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 2.2258801783333334E8,
+            "scoreError" : 1.25693591027115E7,
+            "scoreConfidence" : [
+                2.1001865873062184E8,
+                2.3515737693604484E8
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.0750872E8,
+                "50.0" : 2.1572241E8,
+                "90.0" : 2.6407392100000003E8,
+                "95.0" : 2.7337186625E8,
+                "99.0" : 2.75264925E8,
+                "99.9" : 2.75264925E8,
+                "99.99" : 2.75264925E8,
+                "99.999" : 2.75264925E8,
+                "99.9999" : 2.75264925E8,
+                "100.0" : 2.75264925E8
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.44130325E8,
+                    2.0759128E8,
+                    2.120958E8,
+                    2.1486844E8,
+                    2.5296145E8,
+                    2.087466E8,
+                    2.144396E8,
+                    2.1392812E8,
+                    2.175244E8,
+                    2.150126E8
+                ],
+                [
+                    2.1418226E8,
+                    2.1620152E8,
+                    2.1175096E8,
+                    2.2336706E8,
+                    2.1793634E8,
+                    2.1337664E8,
+                    2.1331438E8,
+                    2.1666188E8,
+                    2.1341676E8,
+                    2.71823E8
+                ],
+                [
+                    2.1995034E8,
+                    2.6530864E8,
+                    2.1718794E8,
+                    2.17261375E8,
+                    2.1689758E8,
+                    2.75264925E8,
+                    2.161811E8,
+                    2.0750872E8,
+                    2.1348678E8,
+                    2.1526372E8
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyFirstReadTransformAndPersist",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "5000"
+        },
+        "primaryMetric" : {
+            "score" : 9.908398666666666E8,
+            "scoreError" : 3.959578149939396E7,
+            "scoreConfidence" : [
+                9.512440851672727E8,
+                1.0304356481660606E9
+            ],
+            "scorePercentiles" : {
+                "0.0" : 9.377819E8,
+                "50.0" : 9.662533E8,
+                "90.0" : 1.0630863E9,
+                "95.0" : 1.141558225E9,
+                "99.0" : 1.2144016E9,
+                "99.9" : 1.2144016E9,
+                "99.99" : 1.2144016E9,
+                "99.999" : 1.2144016E9,
+                "99.9999" : 1.2144016E9,
+                "100.0" : 1.2144016E9
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    9.745913E8,
+                    1.0632209E9,
+                    1.00257445E9,
+                    1.0391167E9,
+                    9.6490085E8,
+                    9.470863E8,
+                    9.6760575E8,
+                    9.609162E8,
+                    9.901131E8,
+                    9.581897E8
+                ],
+                [
+                    9.771859E8,
+                    1.0263497E9,
+                    9.441681E8,
+                    1.2144016E9,
+                    1.0412245E9,
+                    9.628321E8,
+                    9.9592325E8,
+                    9.434707E8,
+                    9.4380335E8,
+                    9.377819E8
+                ],
+                [
+                    1.0618749E9,
+                    9.885278E8,
+                    9.5765145E8,
+                    9.6443715E8,
+                    9.4935285E8,
+                    1.0819591E9,
+                    9.5641565E8,
+                    1.0286633E9,
+                    9.402658E8,
+                    9.4059165E8
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyFirstReadTransformAndPersist",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 1.8354572866666667E9,
+            "scoreError" : 2.758295167063731E7,
+            "scoreConfidence" : [
+                1.8078743349960294E9,
+                1.863040238337304E9
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.8016684E9,
+                "50.0" : 1.82233965E9,
+                "90.0" : 1.9058844E9,
+                "95.0" : 1.946925905E9,
+                "99.0" : 1.9910914E9,
+                "99.9" : 1.9910914E9,
+                "99.99" : 1.9910914E9,
+                "99.999" : 1.9910914E9,
+                "99.9999" : 1.9910914E9,
+                "100.0" : 1.9910914E9
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.8905781E9,
+                    1.8267879E9,
+                    1.8190464E9,
+                    1.8116749E9,
+                    1.8447157E9,
+                    1.8246499E9,
+                    1.8094918E9,
+                    1.8108179E9,
+                    1.9107905E9,
+                    1.8016684E9
+                ],
+                [
+                    1.8556967E9,
+                    1.8687502E9,
+                    1.8325095E9,
+                    1.8223662E9,
+                    1.8103436E9,
+                    1.8034239E9,
+                    1.8223654E9,
+                    1.8277443E9,
+                    1.8180443E9,
+                    1.8104626E9
+                ],
+                [
+                    1.8089045E9,
+                    1.9075851E9,
+                    1.8223139E9,
+                    1.8282738E9,
+                    1.8118146E9,
+                    1.8098637E9,
+                    1.8370963E9,
+                    1.8165703E9,
+                    1.8082768E9,
+                    1.9910914E9
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyReadAfterEvidenceHit",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 1.7565877833745237E7,
+            "scoreError" : 262009.83446687466,
+            "scoreConfidence" : [
+                1.7303867999278363E7,
+                1.7827887668212112E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.6823438333333332E7,
+                "50.0" : 1.7617612280701756E7,
+                "90.0" : 1.802579857142857E7,
+                "95.0" : 1.8278024698051948E7,
+                "99.0" : 1.851022909090909E7,
+                "99.9" : 1.851022909090909E7,
+                "99.99" : 1.851022909090909E7,
+                "99.999" : 1.851022909090909E7,
+                "99.9999" : 1.851022909090909E7,
+                "100.0" : 1.851022909090909E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.778767894736842E7,
+                    1.796900714285714E7,
+                    1.7451339655172415E7,
+                    1.7331387931034483E7,
+                    1.71042E7,
+                    1.7167118644067798E7,
+                    1.7011627118644066E7,
+                    1.7617059649122808E7,
+                    1.7252094827586208E7,
+                    1.7091871186440676E7
+                ],
+                [
+                    1.763554385964912E7,
+                    1.8031010714285713E7,
+                    1.8088039285714287E7,
+                    1.721816101694915E7,
+                    1.7826419298245613E7,
+                    1.7578827586206898E7,
+                    1.76181649122807E7,
+                    1.763164912280702E7,
+                    1.6823438333333332E7,
+                    1.713339491525424E7
+                ],
+                [
+                    1.851022909090909E7,
+                    1.757953157894737E7,
+                    1.7703412280701753E7,
+                    1.7871114285714287E7,
+                    1.701339491525424E7,
+                    1.7929251785714287E7,
+                    1.787654285714286E7,
+                    1.771151754385965E7,
+                    1.743441724137931E7,
+                    1.7978889285714287E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyReadAfterEvidenceHit",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "500"
+        },
+        "primaryMetric" : {
+            "score" : 1.9069399676965035E7,
+            "scoreError" : 386781.02745085314,
+            "scoreConfidence" : [
+                1.8682618649514183E7,
+                1.9456180704415888E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.803133392857143E7,
+                "50.0" : 1.894842473794549E7,
+                "90.0" : 1.9932103333333332E7,
+                "95.0" : 2.00917405E7,
+                "99.0" : 2.0107982E7,
+                "99.9" : 2.0107982E7,
+                "99.99" : 2.0107982E7,
+                "99.999" : 2.0107982E7,
+                "99.9999" : 2.0107982E7,
+                "100.0" : 2.0107982E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.9832139215686273E7,
+                    1.8880816666666668E7,
+                    1.8492194545454547E7,
+                    1.8282281818181816E7,
+                    1.857547037037037E7,
+                    2.0078452E7,
+                    1.864165E7,
+                    1.803133392857143E7,
+                    1.8109098214285713E7,
+                    1.8972871698113207E7
+                ],
+                [
+                    1.884087037037037E7,
+                    1.9090050943396226E7,
+                    1.8799027777777776E7,
+                    1.9483184615384616E7,
+                    1.953063653846154E7,
+                    1.906021886792453E7,
+                    1.8687555555555556E7,
+                    1.8923977777777776E7,
+                    1.967442745098039E7,
+                    1.8719866666666668E7
+                ],
+                [
+                    1.987077450980392E7,
+                    1.928593846153846E7,
+                    1.8731262962962963E7,
+                    1.962215E7,
+                    1.9063605660377357E7,
+                    1.8565390740740743E7,
+                    2.0107982E7,
+                    1.9938917647058822E7,
+                    1.9501669230769232E7,
+                    1.8688174074074075E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyReadAfterEvidenceHit",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 2.0881484614688244E7,
+            "scoreError" : 551130.5516080293,
+            "scoreConfidence" : [
+                2.0330354063080214E7,
+                2.1432615166296273E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.9555805769230768E7,
+                "50.0" : 2.0592521428571425E7,
+                "90.0" : 2.2153296304347824E7,
+                "95.0" : 2.2406295222222224E7,
+                "99.0" : 2.2474291111111112E7,
+                "99.9" : 2.2474291111111112E7,
+                "99.99" : 2.2474291111111112E7,
+                "99.999" : 2.2474291111111112E7,
+                "99.9999" : 2.2474291111111112E7,
+                "100.0" : 2.2474291111111112E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.2153067391304348E7,
+                    2.1779326086956523E7,
+                    2.0635967346938774E7,
+                    2.0850487755102042E7,
+                    2.1212645833333332E7,
+                    2.0541732653061226E7,
+                    2.054907551020408E7,
+                    2.0296678E7,
+                    2.0147676E7,
+                    2.0057204E7
+                ],
+                [
+                    2.2010078260869566E7,
+                    2.2474291111111112E7,
+                    2.145909574468085E7,
+                    2.1103629166666668E7,
+                    2.2350662222222224E7,
+                    2.2076384782608695E7,
+                    2.0268144E7,
+                    2.0256262E7,
+                    2.018063E7,
+                    2.032272E7
+                ],
+                [
+                    2.10552625E7,
+                    2.0402004E7,
+                    2.0420336E7,
+                    2.017432E7,
+                    2.11725625E7,
+                    2.03257E7,
+                    1.9555805769230768E7,
+                    1.9775682352941178E7,
+                    2.0683785714285713E7,
+                    2.2153321739130434E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyReadAfterEvidenceHit",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "5000"
+        },
+        "primaryMetric" : {
+            "score" : 3.4092320591231085E7,
+            "scoreError" : 788316.1070944658,
+            "scoreConfidence" : [
+                3.330400448413662E7,
+                3.488063669832555E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.2330948387096774E7,
+                "50.0" : 3.376181E7,
+                "90.0" : 3.568049448275862E7,
+                "95.0" : 3.66561105952381E7,
+                "99.0" : 3.760895925925926E7,
+                "99.9" : 3.760895925925926E7,
+                "99.99" : 3.760895925925926E7,
+                "99.999" : 3.760895925925926E7,
+                "99.9999" : 3.760895925925926E7,
+                "100.0" : 3.760895925925926E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    3.541696551724138E7,
+                    3.760895925925926E7,
+                    3.33903E7,
+                    3.3491406666666668E7,
+                    3.332825806451613E7,
+                    3.2801570967741936E7,
+                    3.3865173333333336E7,
+                    3.481457931034483E7,
+                    3.483613448275862E7,
+                    3.3624543333333336E7
+                ],
+                [
+                    3.3878063333333336E7,
+                    3.341672E7,
+                    3.3658446666666664E7,
+                    3.4212433333333336E7,
+                    3.3605323333333336E7,
+                    3.309864516129032E7,
+                    3.2759248387096774E7,
+                    3.2330948387096774E7,
+                    3.28931E7,
+                    3.2559609677419353E7
+                ],
+                [
+                    3.587650714285714E7,
+                    3.5655710344827585E7,
+                    3.568324827586207E7,
+                    3.509381724137931E7,
+                    3.520256551724138E7,
+                    3.4185816666666664E7,
+                    3.338229E7,
+                    3.4178926666666664E7,
+                    3.360148E7,
+                    3.4318826666666664E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.lazyReadAfterEvidenceHit",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 4.9800435317953974E7,
+            "scoreError" : 1346352.4542038,
+            "scoreConfidence" : [
+                4.8454082863750175E7,
+                5.114678777215777E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.739606363636363E7,
+                "50.0" : 4.9433626190476194E7,
+                "90.0" : 5.2495751E7,
+                "95.0" : 5.497655421052631E7,
+                "99.0" : 5.7647066666666664E7,
+                "99.9" : 5.7647066666666664E7,
+                "99.99" : 5.7647066666666664E7,
+                "99.999" : 5.7647066666666664E7,
+                "99.9999" : 5.7647066666666664E7,
+                "100.0" : 5.7647066666666664E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.96174380952381E7,
+                    5.07729E7,
+                    4.8143880952380955E7,
+                    4.739606363636363E7,
+                    4.927749047619048E7,
+                    4.9196080952380955E7,
+                    5.2791589473684214E7,
+                    4.893541428571428E7,
+                    4.961911428571428E7,
+                    4.958091428571428E7
+                ],
+                [
+                    4.927321428571428E7,
+                    4.998361428571428E7,
+                    4.84943380952381E7,
+                    4.772525238095238E7,
+                    5.028226E7,
+                    4.870071428571428E7,
+                    4.815805714285714E7,
+                    4.793035238095238E7,
+                    4.9741E7,
+                    5.063608E7
+                ],
+                [
+                    4.992424285714286E7,
+                    5.2509425E7,
+                    4.913114761904762E7,
+                    5.0979185E7,
+                    5.7647066666666664E7,
+                    4.9615728571428575E7,
+                    5.2372685E7,
+                    4.827181428571428E7,
+                    4.801965714285714E7,
+                    4.92863380952381E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readAndReplayFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 9314814.374632867,
+            "scoreError" : 429905.11650787515,
+            "scoreConfidence" : [
+                8884909.258124992,
+                9744719.491140742
+            ],
+            "scorePercentiles" : {
+                "0.0" : 8643766.379310345,
+                "50.0" : 9097395.999180999,
+                "90.0" : 9867634.451741863,
+                "95.0" : 1.1278883386363637E7,
+                "99.0" : 1.1462538636363637E7,
+                "99.9" : 1.1462538636363637E7,
+                "99.99" : 1.1462538636363637E7,
+                "99.999" : 1.1462538636363637E7,
+                "99.9999" : 1.1462538636363637E7,
+                "100.0" : 1.1462538636363637E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    9294746.296296297,
+                    9236019.266055046,
+                    9021514.414414415,
+                    8831895.614035089,
+                    8766014.782608695,
+                    9045832.432432432,
+                    8643766.379310345,
+                    9015142.857142856,
+                    9048080.18018018,
+                    8949703.57142857
+                ],
+                [
+                    9723770.192307692,
+                    9772535.922330096,
+                    9876020.588235294,
+                    1.1462538636363637E7,
+                    1.112862E7,
+                    9792159.223300971,
+                    9749762.13592233,
+                    8950407.142857144,
+                    9159375.454545455,
+                    8813095.614035089
+                ],
+                [
+                    9396037.383177571,
+                    9159246.363636363,
+                    9146711.818181818,
+                    9009134.82142857,
+                    8790188.596491229,
+                    8748100.0,
+                    9207701.834862385,
+                    9727032.038834952,
+                    9017111.607142856,
+                    8962166.07142857
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readAndReplayFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "500"
+        },
+        "primaryMetric" : {
+            "score" : 1.1555378450127842E7,
+            "scoreError" : 710622.2346522455,
+            "scoreConfidence" : [
+                1.0844756215475596E7,
+                1.2266000684780087E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.0304345918367347E7,
+                "50.0" : 1.1162383888888888E7,
+                "90.0" : 1.3626855403603606E7,
+                "95.0" : 1.3910367037671233E7,
+                "99.0" : 1.4019819444444444E7,
+                "99.9" : 1.4019819444444444E7,
+                "99.99" : 1.4019819444444444E7,
+                "99.999" : 1.4019819444444444E7,
+                "99.9999" : 1.4019819444444444E7,
+                "100.0" : 1.4019819444444444E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.2120938554216867E7,
+                    1.1510349425287357E7,
+                    1.1140805555555556E7,
+                    1.1440455681818182E7,
+                    1.1238843333333334E7,
+                    1.1183962222222222E7,
+                    1.0520978125E7,
+                    1.0375490721649485E7,
+                    1.0304345918367347E7,
+                    1.0601005263157895E7
+                ],
+                [
+                    1.2078881927710844E7,
+                    1.231806707317073E7,
+                    1.3177556578947369E7,
+                    1.365713918918919E7,
+                    1.4019819444444444E7,
+                    1.3354301333333334E7,
+                    1.382081506849315E7,
+                    1.1465309090909092E7,
+                    1.1775731764705881E7,
+                    1.1607232183908045E7
+                ],
+                [
+                    1.090440652173913E7,
+                    1.1068048351648351E7,
+                    1.0887739130434783E7,
+                    1.042741443298969E7,
+                    1.1052695604395604E7,
+                    1.101067142857143E7,
+                    1.0880222826086957E7,
+                    1.1010679347826088E7,
+                    1.1016418681318682E7,
+                    1.0691028723404255E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readAndReplayFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 1.2507559825495683E7,
+            "scoreError" : 368268.66490127007,
+            "scoreConfidence" : [
+                1.2139291160594413E7,
+                1.2875828490396952E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.1526333333333334E7,
+                "50.0" : 1.2494964444444444E7,
+                "90.0" : 1.3264675236167341E7,
+                "95.0" : 1.3929507086956521E7,
+                "99.0" : 1.4565291304347826E7,
+                "99.9" : 1.4565291304347826E7,
+                "99.99" : 1.4565291304347826E7,
+                "99.999" : 1.4565291304347826E7,
+                "99.9999" : 1.4565291304347826E7,
+                "100.0" : 1.4565291304347826E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.2387902469135802E7,
+                    1.340932E7,
+                    1.2741935443037976E7,
+                    1.2692056962025316E7,
+                    1.2189218072289156E7,
+                    1.2227823170731707E7,
+                    1.215240361445783E7,
+                    1.179656705882353E7,
+                    1.2304741463414634E7,
+                    1.2484988888888888E7
+                ],
+                [
+                    1.3299865789473685E7,
+                    1.256034375E7,
+                    1.2767703797468355E7,
+                    1.223814756097561E7,
+                    1.2270551219512194E7,
+                    1.252154875E7,
+                    1.2510802469135802E7,
+                    1.25871625E7,
+                    1.250816875E7,
+                    1.4565291304347826E7
+                ],
+                [
+                    1.2947960256410256E7,
+                    1.255853625E7,
+                    1.2694415189873418E7,
+                    1.2363001234567901E7,
+                    1.2236168292682927E7,
+                    1.250494E7,
+                    1.2287320731707318E7,
+                    1.199789761904762E7,
+                    1.1526333333333334E7,
+                    1.1893678823529411E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readAndReplayFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "5000"
+        },
+        "primaryMetric" : {
+            "score" : 2.6100558308248527E7,
+            "scoreError" : 434852.1637003136,
+            "scoreConfidence" : [
+                2.5665706144548215E7,
+                2.653541047194884E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.50975625E7,
+                "50.0" : 2.6061269230769232E7,
+                "90.0" : 2.6841000789473683E7,
+                "95.0" : 2.754317243243243E7,
+                "99.0" : 2.768573243243243E7,
+                "99.9" : 2.768573243243243E7,
+                "99.99" : 2.768573243243243E7,
+                "99.999" : 2.768573243243243E7,
+                "99.9999" : 2.768573243243243E7,
+                "100.0" : 2.768573243243243E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.5233905E7,
+                    2.67127E7,
+                    2.742653243243243E7,
+                    2.768573243243243E7,
+                    2.666138157894737E7,
+                    2.55744825E7,
+                    2.54540125E7,
+                    2.6220397435897436E7,
+                    2.5531955E7,
+                    2.5980510256410256E7
+                ],
+                [
+                    2.6060358974358976E7,
+                    2.6062179487179488E7,
+                    2.615447435897436E7,
+                    2.5929315384615384E7,
+                    2.5307935E7,
+                    2.6394805263157893E7,
+                    2.620328717948718E7,
+                    2.50975625E7,
+                    2.5862146153846152E7,
+                    2.54016325E7
+                ],
+                [
+                    2.639730263157895E7,
+                    2.5946458974358976E7,
+                    2.681384210526316E7,
+                    2.55888275E7,
+                    2.684401842105263E7,
+                    2.6675655263157893E7,
+                    2.6133110256410256E7,
+                    2.52905225E7,
+                    2.55624425E7,
+                    2.6809263157894738E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readAndReplayFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 4.229130225917874E7,
+            "scoreError" : 739649.058799079,
+            "scoreConfidence" : [
+                4.155165320037966E7,
+                4.303095131797782E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.045184E7,
+                "50.0" : 4.20000115E7,
+                "90.0" : 4.3804405652173914E7,
+                "95.0" : 4.453154717391305E7,
+                "99.0" : 4.463521739130435E7,
+                "99.9" : 4.463521739130435E7,
+                "99.99" : 4.463521739130435E7,
+                "99.999" : 4.463521739130435E7,
+                "99.9999" : 4.463521739130435E7,
+                "100.0" : 4.463521739130435E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.2900729166666664E7,
+                    4.463521739130435E7,
+                    4.30286125E7,
+                    4.3706434782608695E7,
+                    4.1703636E7,
+                    4.1760766666666664E7,
+                    4.1867996E7,
+                    4.1933675E7,
+                    4.1865041666666664E7,
+                    4.1360524E7
+                ],
+                [
+                    4.3084683333333336E7,
+                    4.045184E7,
+                    4.2066348E7,
+                    4.444672608695652E7,
+                    4.26814375E7,
+                    4.099468E7,
+                    4.1292592E7,
+                    4.1246132E7,
+                    4.2257133333333336E7,
+                    4.3316475E7
+                ],
+                [
+                    4.3092720833333336E7,
+                    4.2273841666666664E7,
+                    4.1907279166666664E7,
+                    4.381529130434783E7,
+                    4.1176808E7,
+                    4.2955133333333336E7,
+                    4.368821304347826E7,
+                    4.1303916E7,
+                    4.1287872E7,
+                    4.0637312E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readStreamFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 9306666.751582945,
+            "scoreError" : 240147.2575737712,
+            "scoreConfidence" : [
+                9066519.494009174,
+                9546814.009156715
+            ],
+            "scorePercentiles" : {
+                "0.0" : 8723144.347826088,
+                "50.0" : 9322083.333333334,
+                "90.0" : 9607752.952380953,
+                "95.0" : 1.0154283721338566E7,
+                "99.0" : 1.0655987234042553E7,
+                "99.9" : 1.0655987234042553E7,
+                "99.99" : 1.0655987234042553E7,
+                "99.999" : 1.0655987234042553E7,
+                "99.9999" : 1.0655987234042553E7,
+                "100.0" : 1.0655987234042553E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.0655987234042553E7,
+                    9594369.523809524,
+                    9454302.830188679,
+                    9201890.825688073,
+                    9302397.222222222,
+                    9421871.962616822,
+                    9119669.090909092,
+                    8889784.07079646,
+                    8943153.57142857,
+                    9494788.679245284
+                ],
+                [
+                    9400189.719626168,
+                    9275300.0,
+                    9272086.23853211,
+                    9324449.074074075,
+                    9205921.818181818,
+                    9319717.592592593,
+                    9028145.045045044,
+                    8911940.707964601,
+                    8828036.842105264,
+                    9743799.029126214
+                ],
+                [
+                    9488444.339622641,
+                    9378922.429906541,
+                    9124193.636363637,
+                    9344991.666666666,
+                    9343497.222222222,
+                    8871459.292035399,
+                    8723144.347826088,
+                    9609240.0,
+                    9450295.327102805,
+                    9478013.20754717
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readStreamFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "500"
+        },
+        "primaryMetric" : {
+            "score" : 1.0612251152447939E7,
+            "scoreError" : 196343.84321792008,
+            "scoreConfidence" : [
+                1.0415907309230018E7,
+                1.080859499566586E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.023618775510204E7,
+                "50.0" : 1.0513228125E7,
+                "90.0" : 1.1051588021978023E7,
+                "95.0" : 1.1322937973484848E7,
+                "99.0" : 1.1455880681818182E7,
+                "99.9" : 1.1455880681818182E7,
+                "99.99" : 1.1455880681818182E7,
+                "99.999" : 1.1455880681818182E7,
+                "99.9999" : 1.1455880681818182E7,
+                "100.0" : 1.1455880681818182E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.04509E7,
+                    1.035812268041237E7,
+                    1.0747618085106382E7,
+                    1.0742265957446808E7,
+                    1.0665404255319148E7,
+                    1.0799041935483871E7,
+                    1.0268739795918368E7,
+                    1.040057731958763E7,
+                    1.0661917021276595E7,
+                    1.0581104210526315E7
+                ],
+                [
+                    1.057623894736842E7,
+                    1.0709591489361702E7,
+                    1.1038712087912088E7,
+                    1.1053018681318682E7,
+                    1.0379350515463918E7,
+                    1.0422745833333334E7,
+                    1.0731358510638298E7,
+                    1.0467407291666666E7,
+                    1.0518754166666666E7,
+                    1.039050412371134E7
+                ],
+                [
+                    1.0984061956521738E7,
+                    1.1214166666666666E7,
+                    1.1455880681818182E7,
+                    1.0481404166666666E7,
+                    1.0386267010309279E7,
+                    1.0457860416666666E7,
+                    1.0507702083333334E7,
+                    1.023618775510204E7,
+                    1.034661855670103E7,
+                    1.033401237113402E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readStreamFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 1.2352337252506118E7,
+            "scoreError" : 228722.34829340724,
+            "scoreConfidence" : [
+                1.2123614904212711E7,
+                1.2581059600799525E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.1815524705882354E7,
+                "50.0" : 1.2291680487804879E7,
+                "90.0" : 1.2797472025316456E7,
+                "95.0" : 1.3136094295112783E7,
+                "99.0" : 1.327434605263158E7,
+                "99.9" : 1.327434605263158E7,
+                "99.99" : 1.327434605263158E7,
+                "99.999" : 1.327434605263158E7,
+                "99.9999" : 1.327434605263158E7,
+                "100.0" : 1.327434605263158E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.2801960759493671E7,
+                    1.2579875E7,
+                    1.2279031707317073E7,
+                    1.2103001204819277E7,
+                    1.254146875E7,
+                    1.2074409638554217E7,
+                    1.256888875E7,
+                    1.2366704938271604E7,
+                    1.2086216867469879E7,
+                    1.2018144047619049E7
+                ],
+                [
+                    1.2096732530120483E7,
+                    1.2066154761904761E7,
+                    1.1849491764705881E7,
+                    1.1853389411764706E7,
+                    1.2703854430379746E7,
+                    1.2229120481927712E7,
+                    1.226629268292683E7,
+                    1.2166942168674698E7,
+                    1.222175E7,
+                    1.2227029268292682E7
+                ],
+                [
+                    1.2427228395061728E7,
+                    1.2304329268292682E7,
+                    1.327434605263158E7,
+                    1.262212375E7,
+                    1.2317965853658536E7,
+                    1.3022979220779222E7,
+                    1.25466075E7,
+                    1.1815524705882354E7,
+                    1.275707341772152E7,
+                    1.238148024691358E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readStreamFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "5000"
+        },
+        "primaryMetric" : {
+            "score" : 2.550718557347419E7,
+            "scoreError" : 635204.3189402607,
+            "scoreConfidence" : [
+                2.487198125453393E7,
+                2.614238989241445E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.388792142857143E7,
+                "50.0" : 2.54719925E7,
+                "90.0" : 2.6717809939271256E7,
+                "95.0" : 2.8100680949806947E7,
+                "99.0" : 2.8855105714285713E7,
+                "99.9" : 2.8855105714285713E7,
+                "99.99" : 2.8855105714285713E7,
+                "99.999" : 2.8855105714285713E7,
+                "99.9999" : 2.8855105714285713E7,
+                "100.0" : 2.8855105714285713E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.5462165E7,
+                    2.5919230769230768E7,
+                    2.4677629268292684E7,
+                    2.53868575E7,
+                    2.50611E7,
+                    2.5573775E7,
+                    2.5987471794871796E7,
+                    2.5318205E7,
+                    2.468721219512195E7,
+                    2.388792142857143E7
+                ],
+                [
+                    2.53726175E7,
+                    2.6210323076923076E7,
+                    2.585172564102564E7,
+                    2.4754578048780486E7,
+                    2.556321E7,
+                    2.436560714285714E7,
+                    2.472211951219512E7,
+                    2.4844690243902437E7,
+                    2.5549395E7,
+                    2.548182E7
+                ],
+                [
+                    2.5622305E7,
+                    2.677419736842105E7,
+                    2.56115E7,
+                    2.4761141463414636E7,
+                    2.5090421951219514E7,
+                    2.5727241025641024E7,
+                    2.4853363414634146E7,
+                    2.8855105714285713E7,
+                    2.7483424324324325E7,
+                    2.575921282051282E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.readStreamFromPostgres",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 4.296146273318131E7,
+            "scoreError" : 2523812.452348209,
+            "scoreConfidence" : [
+                4.04376502808331E7,
+                4.548527518552952E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.912585384615385E7,
+                "50.0" : 4.1913522916666664E7,
+                "90.0" : 4.7199219723320164E7,
+                "95.0" : 5.351520499999999E7,
+                "99.0" : 5.94601E7,
+                "99.9" : 5.94601E7,
+                "99.99" : 5.94601E7,
+                "99.999" : 5.94601E7,
+                "99.9999" : 5.94601E7,
+                "100.0" : 5.94601E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.1309092E7,
+                    4.20453625E7,
+                    4.1666296E7,
+                    4.381517391304348E7,
+                    4.426872173913044E7,
+                    4.743908181818182E7,
+                    4.4500134782608695E7,
+                    4.86512E7,
+                    4.33806875E7,
+                    4.504046086956522E7
+                ],
+                [
+                    4.1317628E7,
+                    4.0462116E7,
+                    4.0205932E7,
+                    4.1356396E7,
+                    4.25917875E7,
+                    4.2565608333333336E7,
+                    4.2840004166666664E7,
+                    4.1876483333333336E7,
+                    3.912585384615385E7,
+                    4.0056534615384616E7
+                ],
+                [
+                    4.441406956521739E7,
+                    4.1902329166666664E7,
+                    4.1924716666666664E7,
+                    5.94601E7,
+                    3.975015384615385E7,
+                    4.1897141666666664E7,
+                    4.1244548E7,
+                    4.1047368E7,
+                    4.2628304166666664E7,
+                    4.0060596E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.upcastT1",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 5333.73856420814,
+            "scoreError" : 229.03010564371567,
+            "scoreConfidence" : [
+                5104.708458564424,
+                5562.7686698518555
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4695.459427515466,
+                "50.0" : 5278.95272235712,
+                "90.0" : 5942.555372257854,
+                "95.0" : 6093.612968698513,
+                "99.0" : 6121.393509264183,
+                "99.9" : 6121.393509264183,
+                "99.99" : 6121.393509264183,
+                "99.999" : 6121.393509264183,
+                "99.9999" : 6121.393509264183,
+                "100.0" : 6121.393509264183
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4972.8414076123945,
+                    5533.125856808031,
+                    5198.170649385716,
+                    5208.479296254847,
+                    5382.429252884677,
+                    5449.467497483061,
+                    5187.808165211802,
+                    4695.459427515466,
+                    4718.876155442369,
+                    4731.123599222985
+                ],
+                [
+                    6070.88343550842,
+                    5834.501420015512,
+                    5580.109502277581,
+                    5216.147689614206,
+                    5288.163813289216,
+                    5269.741631425025,
+                    5379.706522615496,
+                    5336.778992268728,
+                    5417.181438982033,
+                    5236.20415424057
+                ],
+                [
+                    5954.561366951448,
+                    6121.393509264183,
+                    5493.341422970911,
+                    5216.176746415472,
+                    5223.824511953231,
+                    5259.348623563913,
+                    5335.079596794817,
+                    5378.550755765565,
+                    5177.4176025990555,
+                    5145.262881907494
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.upcastT1",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "500"
+        },
+        "primaryMetric" : {
+            "score" : 30343.21943090845,
+            "scoreError" : 1051.4922885369915,
+            "scoreConfidence" : [
+                29291.72714237146,
+                31394.711719445444
+            ],
+            "scorePercentiles" : {
+                "0.0" : 28544.700211078783,
+                "50.0" : 29756.500423273785,
+                "90.0" : 33130.00222221042,
+                "95.0" : 33628.99293172326,
+                "99.0" : 34057.14868725344,
+                "99.9" : 34057.14868725344,
+                "99.99" : 34057.14868725344,
+                "99.999" : 34057.14868725344,
+                "99.9999" : 34057.14868725344,
+                "100.0" : 34057.14868725344
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    32303.966563387556,
+                    33278.683677198576,
+                    32020.2144,
+                    29108.23543096429,
+                    28729.25757923748,
+                    30851.973237960166,
+                    30012.79320895075,
+                    29093.549606116103,
+                    28948.99890052659,
+                    28825.817783920756
+                ],
+                [
+                    33168.673023440606,
+                    34057.14868725344,
+                    32781.965011138775,
+                    29550.622859841777,
+                    29219.15185477045,
+                    29962.37798670579,
+                    30346.767738023045,
+                    31406.352941176472,
+                    30893.461490989877,
+                    29465.48688201172
+                ],
+                [
+                    31837.975569410868,
+                    30579.483654139935,
+                    29475.089114744438,
+                    28860.02191212086,
+                    29539.82928198009,
+                    29461.426890261842,
+                    28917.80956509175,
+                    28544.700211078783,
+                    28812.39243675713,
+                    30242.355428053754
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.upcastT1",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 66484.16612455017,
+            "scoreError" : 2494.7971130943147,
+            "scoreConfidence" : [
+                63989.36901145586,
+                68978.9632376445
+            ],
+            "scorePercentiles" : {
+                "0.0" : 62858.01181349755,
+                "50.0" : 64977.376739191386,
+                "90.0" : 73331.73430948572,
+                "95.0" : 75661.65713920599,
+                "99.0" : 77220.54108216433,
+                "99.9" : 77220.54108216433,
+                "99.99" : 77220.54108216433,
+                "99.999" : 77220.54108216433,
+                "99.9999" : 77220.54108216433,
+                "100.0" : 77220.54108216433
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    70124.16112084062,
+                    77220.54108216433,
+                    67822.66413713666,
+                    64141.519230769234,
+                    65071.002992064525,
+                    64171.057692307695,
+                    62994.55003146633,
+                    62858.01181349755,
+                    63452.13312202853,
+                    63769.54583094465
+                ],
+                [
+                    70133.93582737845,
+                    67256.93847393875,
+                    65955.44933078394,
+                    64883.75048631825,
+                    65277.288732394365,
+                    63823.27657674893,
+                    64764.41237380274,
+                    63010.52830426295,
+                    63060.05796005796,
+                    64048.220913861514
+                ],
+                [
+                    74386.2066404219,
+                    73685.49657660311,
+                    68168.27191608201,
+                    70147.87390542908,
+                    67444.754396604,
+                    69595.73832035594,
+                    65131.95139385275,
+                    64497.64068845484,
+                    64086.24199743918,
+                    63541.76186849454
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.upcastT1",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "5000"
+        },
+        "primaryMetric" : {
+            "score" : 335134.75881091756,
+            "scoreError" : 20222.878350481595,
+            "scoreConfidence" : [
+                314911.880460436,
+                355357.6371613991
+            ],
+            "scorePercentiles" : {
+                "0.0" : 299978.22049131215,
+                "50.0" : 329369.5859944266,
+                "90.0" : 366990.36900686985,
+                "95.0" : 410413.95069675875,
+                "99.0" : 447467.8587393831,
+                "99.9" : 447467.8587393831,
+                "99.99" : 447467.8587393831,
+                "99.999" : 447467.8587393831,
+                "99.9999" : 447467.8587393831,
+                "100.0" : 447467.8587393831
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    347180.53435114503,
+                    345452.29389444634,
+                    336131.4870762001,
+                    318744.45859872614,
+                    314076.50564617314,
+                    308097.25985221675,
+                    304318.91152325936,
+                    311579.75746268657,
+                    329079.09957279003,
+                    320749.0862455915
+                ],
+                [
+                    447467.8587393831,
+                    380097.11684370256,
+                    358413.99427344307,
+                    340968.6307901907,
+                    349781.66608574416,
+                    355145.0,
+                    363960.0363636364,
+                    367327.0726338958,
+                    352235.02287926787,
+                    340269.3351424695
+                ],
+                [
+                    318168.40432294976,
+                    329660.0724160632,
+                    337999.6287546406,
+                    306902.1459227468,
+                    326223.6713400717,
+                    324958.5254952907,
+                    301495.6940680518,
+                    313632.01754385966,
+                    303949.2559975706,
+                    299978.22049131215
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.eventstore.benchmark.H1ComponentJmhBenchmarks.upcastT1",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 3,
+        "jvm" : "C:\\Program Files\\Java\\jdk-26.0.1\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "26.0.1",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "26.0.1+8-34",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 10,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "eventsPerStream" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 976805.6925188162,
+            "scoreError" : 62715.03593555783,
+            "scoreConfidence" : [
+                914090.6565832584,
+                1039520.728454374
+            ],
+            "scorePercentiles" : {
+                "0.0" : 812426.196269262,
+                "50.0" : 981868.2303262143,
+                "90.0" : 1129419.3782398202,
+                "95.0" : 1167525.5859430314,
+                "99.0" : 1171955.1522248243,
+                "99.9" : 1171955.1522248243,
+                "99.99" : 1171955.1522248243,
+                "99.999" : 1171955.1522248243,
+                "99.9999" : 1171955.1522248243,
+                "100.0" : 1171955.1522248243
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1045798.7473903967,
+                    1132977.1234428086,
+                    1163901.3953488371,
+                    988573.2477788746,
+                    982975.442043222,
+                    984312.6346718903,
+                    1010238.8104838709,
+                    946082.0415879017,
+                    886723.9149689991,
+                    891847.3731077471
+                ],
+                [
+                    1043803.9542143601,
+                    1075673.8990332976,
+                    989496.1462450593,
+                    825352.8877887789,
+                    812426.196269262,
+                    837608.0066722268,
+                    867913.431542461,
+                    880688.9182058048,
+                    875284.8776223776,
+                    1015802.7411167512
+                ],
+                [
+                    1097399.6714129245,
+                    972072.2599418041,
+                    993273.9087301587,
+                    980761.0186092067,
+                    1015588.0203045686,
+                    1171955.1522248243,
+                    966316.4092664092,
+                    937622.65917603,
+                    948688.6363636364,
+                    963011.25
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

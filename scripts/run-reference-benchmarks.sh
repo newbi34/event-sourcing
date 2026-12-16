@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+profile_args=()
 case "${1:-}" in
     pilot) pattern='.*\.H1JmhBenchmarks\..*'; expected_cases=45 ;;
+    gc)
+        pattern='.*\.H1JmhBenchmarks\.upcastEvents$'
+        expected_cases=25
+        profile_args=(-prof gc -jvmArgs '-Xms512m -Xmx512m')
+        ;;
     components) pattern='.*\.H1ComponentJmhBenchmarks\..*'; expected_cases=43 ;;
     projections) pattern='.*\.SchemaEvolutionJmhBenchmarks\.h7RebuildProjections$'; expected_cases=6 ;;
-    *) echo "Usage: bash scripts/run-reference-benchmarks.sh {pilot|components|projections}" >&2; exit 2 ;;
+    *) echo "Usage: bash scripts/run-reference-benchmarks.sh {pilot|gc|components|projections}" >&2; exit 2 ;;
 esac
 suite=$1
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
@@ -96,14 +102,16 @@ metadata = {
     "jmhSettings": {"forks": 3, "warmupIterations": 5, "measurementIterations": 10,
                     "warmupDuration": "1s", "measurementDuration": "1s"},
 }
+if suite == "gc":
+    metadata["jmhSettings"].update(profiler="gc", jvmArgs=["-Xms512m", "-Xmx512m"])
 Path(output, "environment.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 PY
 
 mvn -B -Pbenchmarks -DskipTests clean package 2>&1 | tee "$output/build.log"
-"$java" -jar target/benchmarks.jar "$pattern" -f 3 -wi 5 -i 10 -w 1s -r 1s \
+"$java" -jar target/benchmarks.jar "$pattern" -f 3 -wi 5 -i 10 -w 1s -r 1s "${profile_args[@]}" \
     -foe true -rf json -rff "$output/jmh-results.json" 2>&1 | tee "$output/jmh-console.log"
 
-python3 - "$output/jmh-results.json" "$expected_cases" <<'PY'
+python3 - "$output/jmh-results.json" "$expected_cases" "$suite" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -111,6 +119,15 @@ from pathlib import Path
 results = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 if len(results) != int(sys.argv[2]):
     raise SystemExit(f"Expected {sys.argv[2]} JMH results, got {len(results)}")
+if sys.argv[3] == "gc":
+    required = {"gc.alloc.rate.norm", "gc.count"}
+    for row in results:
+        if not required.issubset(row.get("secondaryMetrics", {})):
+            raise SystemExit(f"Missing GC metrics for {row['benchmark']} {row['params']}")
 PY
+if [[ $suite == gc ]]; then
+    python3 scripts/cost-model.py --upcast-only --upcast-results "$output/jmh-results.json" \
+        --output "$output/analysis.txt" --residual-plot "$output/residuals.svg"
+fi
 touch "$output/complete"
 echo "Reference results saved to $output"

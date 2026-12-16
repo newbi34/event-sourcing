@@ -1,0 +1,30 @@
+﻿{
+    "runIdUtc":  "20261202T142652933Z",
+    "gitCommit":  "63cbf9bc4054166af4f8b984a610bad4ea9ad702",
+    "javaVersion":  "java version \"26.0.1\" 2026-04-21\r\nJava(TM) SE Runtime Environment (build 26.0.1+8-34)\r\nJava HotSpot(TM) 64-Bit Server VM (build 26.0.1+8-34, mixed mode, sharing)",
+    "mavenVersion":  "WARNING: A restricted method in java.lang.System has been called\r\nWARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/C:/Users/matej/.m2/wrapper/dists/apache-maven-3.9.9/8e74001100ff70d6af083c5511fcc5ec49282d7017cde82c3698eee8fdf86698/lib/jansi-2.4.1.jar)\r\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\r\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\r\n\r\nApache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)\r\nMaven home: C:\\Users\\matej\\.m2\\wrapper\\dists\\apache-maven-3.9.9\\8e74001100ff70d6af083c5511fcc5ec49282d7017cde82c3698eee8fdf86698\r\nJava version: 26.0.1, vendor: Oracle Corporation, runtime: C:\\Program Files\\Java\\jdk-26.0.1\r\nDefault locale: en_GB, platform encoding: UTF-8\r\nOS name: \"windows 10\", version: \"10.0\", arch: \"amd64\", family: \"windows\"",
+    "operatingSystem":  "Microsoft Windows 10 Pro",
+    "architecture":  "AMD64",
+    "logicalProcessorCount":  12,
+    "processorModel":  "AMD Ryzen 5 5600G with Radeon Graphics",
+    "jmhVersion":  "1.37",
+    "dataSeed":  12345,
+    "eventsPerStream":  [
+                            100,
+                            500,
+                            1000,
+                            5000,
+                            10000
+                        ],
+    "jmhSettings":  {
+                        "forks":  3,
+                        "warmupIterations":  5,
+                        "measurementIterations":  10,
+                        "warmupDuration":  "1s",
+                        "measurementDuration":  "1s",
+                        "mode":  "AverageTime",
+                        "unit":  "ns/op"
+                    },
+    "scope":  "PostgreSQL stream read/replay, individual and batch inserts, lazy-evidence lookups and first/repeated T1 reads, and in-memory T1 upcasting.",
+    "databaseNote":  "Credentials are read from .env and are not written to this file."
+}
