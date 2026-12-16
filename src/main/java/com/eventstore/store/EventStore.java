@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import javax.sql.DataSource;
@@ -204,6 +205,11 @@ public final class EventStore implements AutoCloseable {
         }
 
         try (Connection connection = dataSource.getConnection()) {
+            var cached = readCurrentLazyStream(connection, aggregateId, afterSequenceNumber, migrationId, version);
+            if (cached.isPresent()) {
+                return cached.get();
+            }
+
             connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
             connection.setAutoCommit(false);
             try {
@@ -225,6 +231,43 @@ public final class EventStore implements AutoCloseable {
             } catch (SQLException | RuntimeException exception) {
                 rollback(connection, exception);
                 throw exception;
+            }
+        }
+    }
+
+    private Optional<List<StoredEvent>> readCurrentLazyStream(
+            Connection connection, UUID aggregateId, long afterSequenceNumber, String migrationId,
+            int version) throws SQLException {
+        // A left join keeps a valid cache hit visible even when the requested tail is empty.
+        String sql = """
+                SELECT e.event_id, e.aggregate_id, e.sequence_number, e.event_type, e.version, e.timestamp, e.data
+                FROM lazy_transform_evidence v
+                LEFT JOIN lazy_transformed_events e
+                    ON e.migration_id = v.migration_id AND e.aggregate_id = v.aggregate_id
+                    AND e.sequence_number > ?
+                WHERE v.migration_id = ? AND v.aggregate_id = ? AND v.version = ?
+                    AND v.source_sequence_number = (
+                        SELECT MAX(sequence_number) FROM events WHERE aggregate_id = v.aggregate_id
+                    )
+                ORDER BY e.sequence_number
+                """;
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setLong(1, afterSequenceNumber);
+            statement.setString(2, migrationId);
+            statement.setObject(3, aggregateId);
+            statement.setInt(4, version);
+            try (ResultSet rows = statement.executeQuery()) {
+                if (!rows.next()) {
+                    return Optional.empty();
+                }
+                if (rows.getObject("event_id") == null) {
+                    return Optional.of(List.of());
+                }
+                List<StoredEvent> events = new ArrayList<>();
+                do {
+                    events.add(readEvent(rows));
+                } while (rows.next());
+                return Optional.of(List.copyOf(events));
             }
         }
     }

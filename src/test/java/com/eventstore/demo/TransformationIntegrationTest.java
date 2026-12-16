@@ -124,6 +124,45 @@ class TransformationIntegrationTest {
     }
 
     @Test
+    void currentLazyReadsReturnWhileTheAggregateLockIsHeld() throws SQLException {
+        TransformationDemo.withIsolatedStore(DatabaseConfig.load(), (store, sql) -> {
+            UUID account = UUID.randomUUID();
+            store.append(account, 0, TransformationDemo.sampleEvents("customer-123", "ana@example.test"));
+            List<StoredEvent> cached = store.readStreamLazily(account, 0, MIGRATION, 2, SPLIT_CONTACTS);
+            assertEquals(3, cached.size());
+            assertEquals(List.of(), store.readStreamLazily(account, 0, "filter-all", 2, stream -> List.of()));
+
+            EventStreamUpcaster unexpectedTransform = stream -> {
+                throw new AssertionError("A current cache entry must not be transformed again");
+            };
+            try (var threads = Executors.newSingleThreadExecutor()) {
+                var connection = sql.getConnection();
+                connection.setAutoCommit(false);
+                try {
+                    try (var lock = connection.prepareStatement(
+                            "SELECT pg_advisory_xact_lock(hashtextextended(?, 0))")) {
+                        lock.setString(1, account.toString());
+                        lock.execute();
+                    }
+                    var reads = threads.submit(() -> {
+                        assertEquals(cached, store.readStreamLazily(account, 0, MIGRATION, 2, unexpectedTransform));
+                        assertEquals(List.of(), store.readStreamLazily(account, 3, MIGRATION, 2, unexpectedTransform));
+                        assertEquals(List.of(),
+                                store.readStreamLazily(account, 0, "filter-all", 2, unexpectedTransform));
+                        return null;
+                    });
+                    reads.get(5, TimeUnit.SECONDS);
+                } catch (Exception exception) {
+                    throw new AssertionError("Current lazy reads did not finish while the lock was held", exception);
+                } finally {
+                    connection.rollback();
+                    connection.setAutoCommit(true);
+                }
+            }
+        });
+    }
+
+    @Test
     void concurrentFirstReadsRunTheTransformationOnce() throws SQLException {
         TransformationDemo.withIsolatedStore(DatabaseConfig.load(), (store, sql) -> {
             UUID account = UUID.randomUUID();

@@ -141,10 +141,10 @@ List<StoredEvent> migrated = store.readCopiedStream("copied_events", accountId, 
 ### Lazy transformation
 
 `readStreamLazily` transforms the full aggregate on its first read. It commits
-the transformed events and the evidence row together. Later reads use the stored
-result while the migration version and source sequence still match. An append
-to the source or a change to the requested version causes a rebuild on the next
-read. Concurrent reads share the aggregate lock used by `append`.
+the transformed events and the evidence row together. Later reads check the
+migration version and source sequence and fetch the stored result in one
+statement. A cache miss takes the same aggregate lock as `append` and rechecks
+the evidence before rebuilding.
 
 ```java
 List<StoredEvent> migrated = store.readStreamLazily(
@@ -426,10 +426,12 @@ length. They interpolate per-event rates between measured lengths. The checked-i
 
 H2, H3, and H7 estimate one bulk migration by scaling the PostgreSQL stream-read
 and batch-write fits to the full table. Table-sized migrations exceed the
-calibration range. H3 uses `lazyFirstReadAndReplay` and `lazyCachedReadAndReplay`
-from the component suite. These run the same three-step lazy read and replay
-path as the PostgreSQL experiment. Older development scores lack those timings,
-so the report leaves H3 pending. H4 averages the fitted cost over the eligible
+calibration range. H3 uses `copiedReadAndReplay`, `lazyFirstReadAndReplay`, and
+`lazyCachedReadAndReplay` from the component suite. Copied and lazy reads replay
+events produced by the same three-step migration. The H3 section in the archived
+`results/reference/cost-model.txt` describes the earlier lock-based cached read.
+The script leaves H3 pending until the updated component suite has been run.
+H4 averages the fitted cost over the eligible
 full stream and snapshot-tail lengths and reports the specification's
 `F = 2E/S` alongside the component estimate.
 

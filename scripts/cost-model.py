@@ -28,6 +28,7 @@ H2_H3_AGGREGATE_COUNT = 10_000
 H7_AGGREGATE_COUNT = 1_000
 H3_LAZY_FIRST = "lazyFirstReadAndReplay"
 H3_LAZY_CACHED = "lazyCachedReadAndReplay"
+H3_COPIED_READ = "copiedReadAndReplay"
 
 
 def latest_results(
@@ -301,23 +302,24 @@ def h3_accesses_to_match_upcasting(
 
 
 def print_h3_forecast(
-    count: int, events: int, upcast_premium: float, base_per_read: float, copy_migration: float,
-    lazy_first: float, lazy_repeat: float,
+    count: int, events: int, upcast_premium: float, upcast_base: float, copy_migration: float,
+    copied_repeat: float, lazy_first: float, lazy_repeat: float,
 ) -> None:
     print(f"H3 forecast: {count:,} aggregates, {events} events each, 3 upcast steps.")
-    print("    Lazy component timings include replay on the first read and on cache hits.")
+    print(f"    Read+replay: copied {copied_repeat:,.0f} ns, lazy cache hit {lazy_repeat:,.0f} ns, "
+          f"lazy first read {lazy_first:,.0f} ns.")
     print("    Access counts use the expected occupancy for uniform and Zipf(s=1) sampling.")
     h3_levels = {
         "uniform": (0.1, 0.25, 0.5, 1, 2, 5, 10),
         "zipf": (0.1, 1, 10, 100),
     }
-    upcast_per_read = base_per_read + upcast_premium
+    upcast_per_read = upcast_base + upcast_premium
     lazy_premium = lazy_first - lazy_repeat
     bulk_per_aggregate = copy_migration / count
     crossing = uniform_h3_crossing(lazy_premium, bulk_per_aggregate)
     crossing_text = f"{crossing:.3f}" if crossing is not None else "no positive finite crossing"
     print(f"    Uniform H3.3: M_L={lazy_premium:,.0f}, M_B={bulk_per_aggregate:,.0f}, "
-          f"c={base_per_read:,.0f} ns, R*={crossing_text}.")
+          f"c={copied_repeat:,.0f} ns, R*={crossing_text}.")
     print("    R* = -ln(1 - M_B/M_L) assumes a common recurring read cost.")
     equal_base_accesses = h3_accesses_to_match_upcasting(lazy_premium, 0, upcast_premium)
     fitted_accesses = h3_accesses_to_match_upcasting(lazy_first, lazy_repeat, upcast_per_read)
@@ -325,7 +327,7 @@ def print_h3_forecast(
           f"{equal_base_accesses if equal_base_accesses is not None else 'no finite crossing'} "
           "with a common recurring cost, "
           f"{fitted_accesses if fitted_accesses is not None else 'no finite crossing'} "
-          f"with separate read costs (lazy cache hit {lazy_repeat:,.0f} ns).")
+          "with separate read costs.")
     print("  distribution R   distinct %  upcast(s)  copy-and-transform(s)  lazy(s)   predicted winner")
     uniform_comparisons = []
     for distribution, levels in h3_levels.items():
@@ -334,7 +336,7 @@ def print_h3_forecast(
             unique = expected_distinct(count, access_count, distribution)
             totals = {
                 "upcasting": access_count * upcast_per_read,
-                "copy": copy_migration + access_count * base_per_read,
+                "copy": copy_migration + access_count * copied_repeat,
                 "lazy": unique * lazy_first + (access_count - unique) * lazy_repeat,
             }
             if distribution == "uniform":
@@ -552,16 +554,18 @@ def generate_report(
     print()
 
     component_methods = {row.get("benchmark", "").rsplit(".", 1)[-1] for row in components}
-    if development and component_methods.isdisjoint({H3_LAZY_FIRST, H3_LAZY_CACHED}):
-        print("H3 forecast requires lazy first-read and cache-hit replay timings from the updated component suite.")
+    if not {H3_COPIED_READ, H3_LAZY_FIRST, H3_LAZY_CACHED}.issubset(component_methods):
+        print("H3 forecast pending until the updated component suite measures copied reads, lazy first reads, "
+              "and one-statement cache hits.")
     else:
         events = 100
         upcast_premium = transform(events, 3)
+        copied_repeat = by_events(parameter_rows(components, H3_COPIED_READ, component_path), events, H3_COPIED_READ)
         lazy_first = by_events(parameter_rows(components, H3_LAZY_FIRST, component_path), events, H3_LAZY_FIRST)
         lazy_repeat = by_events(parameter_rows(components, H3_LAZY_CACHED, component_path), events, H3_LAZY_CACHED)
         print_h3_forecast(
             H2_H3_AGGREGATE_COUNT, events, upcast_premium, db_replay(events),
-            bulk_migration(H2_H3_AGGREGATE_COUNT, events, upcast_premium), lazy_first, lazy_repeat,
+            bulk_migration(H2_H3_AGGREGATE_COUNT, events, upcast_premium), copied_repeat, lazy_first, lazy_repeat,
         )
     print()
 

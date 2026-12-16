@@ -3,7 +3,7 @@ set -euo pipefail
 
 case "${1:-}" in
     pilot) pattern='.*\.H1JmhBenchmarks\..*'; expected_cases=45 ;;
-    components) pattern='.*\.H1ComponentJmhBenchmarks\..*'; expected_cases=38 ;;
+    components) pattern='.*\.H1ComponentJmhBenchmarks\..*'; expected_cases=43 ;;
     projections) pattern='.*\.SchemaEvolutionJmhBenchmarks\.h7RebuildProjections$'; expected_cases=6 ;;
     *) echo "Usage: bash scripts/run-reference-benchmarks.sh {pilot|components|projections}" >&2; exit 2 ;;
 esac

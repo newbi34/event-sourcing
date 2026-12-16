@@ -64,6 +64,13 @@ public class H1ComponentJmhBenchmarks {
     }
 
     @Benchmark
+    public void copiedReadAndReplay(CopiedReadState state, Blackhole blackhole)
+            throws SQLException {
+        blackhole.consume(BankAccount.replay(state.aggregateId,
+                state.fixture.eventStore.readCopiedStream("copied_events", state.aggregateId, 0)).state());
+    }
+
+    @Benchmark
     public void appendStreamWithBatchedAppend(WriteState state, Blackhole blackhole)
             throws SQLException {
         blackhole.consume(state.eventStore.append(
@@ -135,6 +142,33 @@ public class H1ComponentJmhBenchmarks {
             GeneratedAggregate aggregate = generateAggregate(eventsPerStream);
             aggregateId = aggregate.aggregateId();
             eventStore.appendNewStreams(List.of(aggregate));
+        }
+
+        @TearDown(Level.Trial)
+        public void tearDown() throws SQLException {
+            fixture.close();
+        }
+    }
+
+    @State(Scope.Thread)
+    public static class CopiedReadState {
+        @Param({"100", "500", "1000", "5000", "10000"})
+        public int eventsPerStream;
+
+        private DatabaseFixture fixture;
+        private UUID aggregateId;
+
+        @Setup(Level.Trial)
+        public void setUp() throws SQLException {
+            fixture = DatabaseFixture.create();
+            GeneratedAggregate source = generateAggregate(eventsPerStream);
+            aggregateId = source.aggregateId();
+            fixture.eventStore.appendNewStreams(List.of(source));
+            try (Connection connection = fixture.openConnection();
+                 Statement statement = connection.createStatement()) {
+                statement.execute("CREATE TABLE copied_events (LIKE events INCLUDING ALL)");
+            }
+            fixture.eventStore.copyAndTransform("copied_events", OptionalAttributeUpcasting.toVersion(H3_VERSION));
         }
 
         @TearDown(Level.Trial)
