@@ -558,6 +558,7 @@ Naslednja konfiguracija je predlagana referenčna konfiguracija. Pred začetkom 
 |---|---|
 | Operacijski sistem | Ubuntu Server 26.04 LTS, 64-bit |
 | Java | OpenJDK 21 LTS (zabeležiti natančno izdajo in build) |
+| Heap JVM | `-Xms4g -Xmx4g` za referenčne zagone JMH in celovite eksperimente |
 | Gradilno orodje | Maven 3.9.x |
 | JSON knjižnica | Jackson Databind 2.18.x (zabeležiti natančno različico vseh Jackson modulov) |
 | Mikrobenčmarki | JMH 1.37 |
@@ -565,13 +566,15 @@ Naslednja konfiguracija je predlagana referenčna konfiguracija. Pred začetkom 
 | JDBC | PostgreSQL JDBC Driver 42.7.x |
 | Nastavitve PostgreSQL | `shared_buffers` 4 GB. Zabeležiti tudi `io_method`, `io_workers` in `effective_io_concurrency`. |
 | VM | Google Compute Engine `n2-standard-4`: 4 vCPU, 16 GiB RAM |
-| Disk | najmanj 64 GB SSD, zabeležiti prepustnost |
+| Disk | najmanj 64 GB SSD, zabeležiti dejanski tip diska za WAL in nastavljeno zmogljivost diska |
 
 Največja konfiguracija je omejena na 10^7 dogodkov. Ob grobi oceni 400–500 B na dogodek skupaj z indeksi to pomeni približno 4–5 GB za podatke in indekse. Med copy-and-transform, ko sočasno obstajata izvorni in ciljni zapis, je pričakovana zasedenost približno 8–10 GB. Po tej oceni 64-GB disk zadošča. Dejansko porabo je treba zabeležiti pri največji konfiguraciji.
 
 Različice v tabeli so ciljna izbira in ne nadomeščajo zapisa dejansko uporabljenih različic. Med vsemi primerjanimi strategijami morajo biti strojna oprema, JVM, konfiguracija podatkovne baze in način dostopa do podatkov enaki.
 
 Kalibracijske meritve JMH in PostgreSQL 18 tečejo neposredno v istem gostujočem Ubuntu sistemu na referenčni VM. JDBC se poveže prek zanke na VM, podatki PostgreSQL pa so na priklopljenem SSD Persistent Disk. Pilotni zagoni na Windows, v Docker Desktop ali WSL2 so razvojni rezultati. Kalibracija uporabi ločeno zbrane Linux meritve z JDK 21.
+
+Zabeležijo se dejanski tip VM, cona in regija. Sinhronizacija WAL se izmeri ločeno z `pg_test_fsync` na istem datotečnem sistemu kot `pg_wal`. Med časovnimi meritvami na VM ne tečejo druge merilne naloge, JFR pa se vklopi v ločenem profilirnem zagonu.
 
 ## 9. Način merjenja
 

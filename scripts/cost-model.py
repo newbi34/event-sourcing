@@ -63,7 +63,8 @@ def reference_metadata(path: Path) -> tuple[str, ...]:
     metadata = json.loads(environment.read_text(encoding="utf-8"))
     if metadata.get("environment") != "reference-linux":
         raise ValueError(f"{path}: calibration requires the reference Linux runner")
-    return tuple(metadata[key] for key in ("hostname", "gitCommit", "kernel", "javaVersion"))
+    heap_arguments = metadata.get("jmhSettings", {}).get("jvmArgs", [])
+    return tuple(metadata[key] for key in ("hostname", "gitCommit", "kernel", "javaVersion")) + tuple(heap_arguments)
 
 
 def validate_jmh_result(result: dict[str, Any], source: Path) -> float:
@@ -432,7 +433,7 @@ def generate_report(
         reference = reference_metadata(pilot_path)
         for path in (component_path, upcast_path, projection_path):
             if path is not None and reference_metadata(path) != reference:
-                raise ValueError(f"{path}: reference VM, commit, kernel and Java must match {pilot_path}")
+                raise ValueError(f"{path}: reference VM, commit, kernel, Java and heap must match {pilot_path}")
     upcast_fits = fit_upcast_by_length(parameter_rows(upcast_results, "upcastEvents", upcast_path))
     if residual_plot is not None:
         write_residual_plot(residual_plot, upcast_fits)

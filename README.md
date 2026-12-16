@@ -314,8 +314,8 @@ Results and environment metadata are stored under
 Use Ubuntu Server 26.04 LTS x64 on Google Compute Engine with 4 vCPUs, 16 GiB RAM,
 and an SSD Persistent Disk of at least 64 GiB. The `n2-standard-4` machine type
 matches those CPU and memory settings. Keep the project and PostgreSQL data on
-the VM's Linux filesystem. Record the actual machine type, disk type, IOPS, and
-throughput alongside the runner logs. Connect over SSH and use loopback for
+the VM's Linux filesystem. The runner reads the actual machine type, zone,
+and region from Compute Engine metadata. Connect over SSH and use loopback for
 PostgreSQL. [Compute Engine VM setup](https://docs.cloud.google.com/compute/docs/create-linux-vm-instance) · [N2 machine specifications](https://docs.cloud.google.com/compute/docs/general-purpose-machines#n2_machine_types)
 
 Install OpenJDK 21, native PostgreSQL 18, and Maven 3.9.x from Ubuntu's package
@@ -336,10 +336,33 @@ sudo -u postgres psql -c "ALTER SYSTEM SET shared_buffers = '4GB'"
 sudo systemctl restart postgresql
 ```
 
-In the project checkout, export the database settings in the current shell.
-These settings are sufficient for both the reference suites and the end-to-end
-experiments. Run the three suites sequentially on the same VM and with the
-same revision and JDK:
+Identify the Compute Engine disk that holds PostgreSQL's WAL and export its
+actual type. Use the disk's provisioned IOPS and throughput if those settings
+are available. The runner records absent values as unknown.
+
+```bash
+export REFERENCE_WAL_DISK_TYPE='<actual GCE disk type>'
+# Optional for disks with provisioned performance
+# export REFERENCE_WAL_IOPS=...
+# export REFERENCE_WAL_THROUGHPUT_MIBPS=...
+```
+
+Run the filesystem sync test separately on an idle VM. The script confirms
+the scratch directory is on the WAL filesystem. If `/var/tmp` is on another
+filesystem, pass a writable scratch directory on the WAL filesystem outside
+the PostgreSQL cluster directories. Use `DB_PORT` when PostgreSQL listens on
+a port other than 5432. The test records the PostgreSQL sync method and writes
+`pg_test_fsync.txt` under `results/reference/fsync/`.
+[PostgreSQL pg_test_fsync documentation](https://www.postgresql.org/docs/18/pgtestfsync.html)
+
+```bash
+sudo -v
+bash scripts/run-reference-fsync.sh /var/tmp
+```
+
+Run the calibration suites sequentially on the same idle VM, revision, and
+JDK. Each reference JMH fork and end-to-end JVM uses `-Xms4g -Xmx4g`.
+The reference scripts prevent overlapping runs under the same VM account.
 
 ```bash
 export DB_HOST=127.0.0.1 DB_PORT=5432 DB_NAME=eventstore DB_USER=benchmark
@@ -361,9 +384,9 @@ bash scripts/run-reference-benchmarks.sh gc
 ```
 
 The GC suite uses OpenJDK 21, `-prof gc`, and three forks for each of the 25
-upcasting cases. It uses the original pilot's fixed 512 MiB heap and the
-reference suite's five warmup and ten measurement iterations of one second
-each. Results and the allocation analysis are saved under
+upcasting cases. It uses the reference 4 GiB heap, five warmup iterations
+and ten measurement iterations of one second each. The archived GC runs used
+a 512 MiB heap. Results and the allocation analysis are saved under
 `results/reference/gc/`.
 
 The runner saves JMH JSON, build and console logs, system and JVM metadata,
@@ -411,8 +434,16 @@ invalidation, rebuilding, and replay from the latest snapshot. H7 measures
 PostgreSQL projection reads and writes for the whole sample, including the
 initial rebuild for copy-and-transform.
 
-Use the reference VM and keep JMH microbenchmarks separate from the end-to-end
-results. Add `--jfr` to a separate profiling run to save `profile.jfr`.
+Use the reference launcher for end-to-end timings and a separate launch for JFR
+profiling. Export the same database settings used for the component benchmarks.
+
+```bash
+bash scripts/run-reference-benchmarks.sh experiment h2 --cycles 50
+bash scripts/run-reference-benchmarks.sh profile h5
+```
+
+Timing results go under `results/reference/experiment/`. The `profile` command
+adds `--jfr` and saves the recording under `results/reference/profile/`.
 Storage metrics report relation sizes at phase boundaries, and heap metrics
 report the sum of individual JVM heap-pool peaks. Use dedicated profiling for
 transient disk peaks, PostgreSQL process memory, and allocation attribution.
@@ -423,7 +454,7 @@ hypothesis decisions remain part of the analysis.
 
 Use the standard-library Python script to fit costs to completed reference VM
 runs and print forecasts for H2, H3, H4, and H7. It checks that inputs share the
-same reference host, Git revision, Linux kernel, and Java build. Rerun all three
+same reference host, Git revision, Linux kernel, Java build, and heap settings. Rerun all three
 reference suites on Ubuntu 26.04 and PostgreSQL 18 to generate updated forecasts. Use
 `--development-results` only for exploratory analysis of older runs.
 
