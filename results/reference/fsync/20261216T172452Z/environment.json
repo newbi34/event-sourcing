@@ -1,0 +1,25 @@
+{
+  "environment": "reference-linux",
+  "suite": "fsync",
+  "runIdUtc": "20261216T172452Z",
+  "hostname": "ubuntu-vm-event-scourcing",
+  "gitCommit": "4244ff2e0182cfd134b84d0cf3a3a75431240e95",
+  "walDirectory": "/var/lib/postgresql/18/main/pg_wal",
+  "walMount": "/ /dev/sda1 ext4 rw,relatime,discard,errors=remount-ro,commit=30",
+  "scratchDirectory": "/var/tmp",
+  "postgresql": {
+    "server_version_num": "180007",
+    "wal_sync_method": "fdatasync",
+    "synchronous_commit": "on",
+    "fsync": "on"
+  },
+  "secondsPerTest": 5,
+  "hardware": {
+    "machineType": "n2-standard-4",
+    "zone": "europe-west3-c",
+    "region": "europe-west3",
+    "postgresqlWalDiskType": "pd-ssd",
+    "postgresqlWalProvisionedIops": null,
+    "postgresqlWalProvisionedThroughputMiBps": null
+  }
+}

@@ -1,0 +1,38 @@
+pg_test_fsync (PostgreSQL) 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
+PostgreSQL wal_sync_method=fdatasync, synchronous_commit=on, fsync=on
+5 seconds per test
+O_DIRECT supported on this platform for open_datasync and open_sync.
+
+Compare file sync methods using one 8kB write:
+(in "wal_sync_method" preference order, except fdatasync is Linux's default)
+        open_datasync                      3895.425 ops/sec     257 usecs/op
+        fdatasync                          2948.491 ops/sec     339 usecs/op
+        fsync                              1438.278 ops/sec     695 usecs/op
+        fsync_writethrough                              n/a
+        open_sync                          1603.516 ops/sec     624 usecs/op
+
+Compare file sync methods using two 8kB writes:
+(in "wal_sync_method" preference order, except fdatasync is Linux's default)
+        open_datasync                      1985.393 ops/sec     504 usecs/op
+        fdatasync                          3203.949 ops/sec     312 usecs/op
+        fsync                              1626.604 ops/sec     615 usecs/op
+        fsync_writethrough                              n/a
+        open_sync                           835.479 ops/sec    1197 usecs/op
+
+Compare open_sync with different write sizes:
+(This is designed to compare the cost of writing 16kB in different write
+open_sync sizes.)
+         1 * 16kB open_sync write          1581.356 ops/sec     632 usecs/op
+         2 *  8kB open_sync writes          860.777 ops/sec    1162 usecs/op
+         4 *  4kB open_sync writes          485.135 ops/sec    2061 usecs/op
+         8 *  2kB open_sync writes          146.045 ops/sec    6847 usecs/op
+        16 *  1kB open_sync writes           71.300 ops/sec   14025 usecs/op
+
+Test if fsync on non-write file descriptor is honored:
+(If the times are similar, fsync() can sync data written on a different
+descriptor.)
+        write, fsync, close                1601.810 ops/sec     624 usecs/op
+        write, close, fsync                1616.117 ops/sec     619 usecs/op
+
+Non-sync'ed 8kB writes:
+        write                           2337445.375 ops/sec       0 usecs/op
