@@ -1,0 +1,34 @@
+JMH source: results/reference/gc/20261216T164545Z/jmh-results.json
+Upcasting by stream length (OLS over chain depth, including depth 0):
+  E=  100: intercept     -7,175.4 ns/stream,     14,655.1 ns/step,   146.55 ns/event/step, R2=0.9821
+  E=  500: intercept    -34,448.2 ns/stream,     72,871.7 ns/step,   145.74 ns/event/step, R2=0.9839
+  E=1,000: intercept    -70,026.9 ns/stream,    148,148.4 ns/step,   148.15 ns/event/step, R2=0.9842
+  E=5,000: intercept   -520,616.6 ns/stream,    944,321.1 ns/step,   188.86 ns/event/step, R2=0.9709
+  E=10,000: intercept -1,083,744.7 ns/stream,  2,057,331.4 ns/step,   205.73 ns/event/step, R2=0.9764
+JMH GC profiler (GC count/time totals across measurement iterations):
+       E  depth        bytes/stream  collections     GC ms
+     100      0                   0            0         0
+     100      1              35,096          422       330
+     100      3             122,088          392       316
+     100      6             282,577          360       294
+     100      9             479,353          340       280
+     500      0                   0            0         0
+     500      1             175,336          417       342
+     500      3             610,009          387       345
+     500      6           1,412,019          357       337
+     500      9           2,394,317          343       338
+   1,000      0                   0            0         0
+   1,000      1             350,697          417       356
+   1,000      3           1,220,090          379       382
+   1,000      6           2,824,181          352       391
+   1,000      9           4,788,561          338       392
+   5,000      0                   0            0         0
+   5,000      1           1,751,779          335       350
+   5,000      3           6,095,350          320       678
+   5,000      6          14,110,714          302       744
+   5,000      9          23,926,363          264       733
+  10,000      0                   0            0         0
+  10,000      1           3,508,947          306       470
+  10,000      3          12,206,867          291       691
+  10,000      6          28,253,717          276      1645
+  10,000      9          47,900,872          249      1417

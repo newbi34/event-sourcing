@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="925" viewBox="0 0 660 925" role="img">
+<title>H1 upcasting residuals by stream length</title>
+<rect width="660" height="925" fill="white"/>
+<g font-family="sans-serif" font-size="12" fill="#19283c">
+<text x="20" y="24" font-size="18">Upcasting residuals by stream length</text>
+<text x="20" y="43">Observed − fitted time (µs per stream). Vertical scales vary.</text>
+<text x="95" y="68" font-weight="bold">E = 100</text>
+<line x1="95" y1="79" x2="95" y2="169" stroke="#60738a"/>
+<line x1="95" y1="124" x2="630" y2="124" stroke="#60738a"/>
+<text x="87" y="83" text-anchor="end">+7.58</text>
+<text x="87" y="128" text-anchor="end">0</text>
+<text x="87" y="173" text-anchor="end">−7.58</text>
+<text x="362.5" y="209" text-anchor="middle">Chain depth</text>
+<circle cx="95.00" cy="81.38" r="4" fill="#176da0"><title>Depth 0: +7.177 µs</title></circle>
+<text x="95.00" y="189" text-anchor="middle">0</text>
+<circle cx="154.44" cy="122.06" r="4" fill="#176da0"><title>Depth 1: +0.326 µs</title></circle>
+<text x="154.44" y="189" text-anchor="middle">1</text>
+<circle cx="273.33" cy="169.00" r="4" fill="#176da0"><title>Depth 3: -7.578 µs</title></circle>
+<text x="273.33" y="189" text-anchor="middle">3</text>
+<circle cx="451.67" cy="167.02" r="4" fill="#176da0"><title>Depth 6: -7.244 µs</title></circle>
+<text x="451.67" y="189" text-anchor="middle">6</text>
+<circle cx="630.00" cy="80.54" r="4" fill="#176da0"><title>Depth 9: +7.319 µs</title></circle>
+<text x="630.00" y="189" text-anchor="middle">9</text>
+<text x="95" y="243" font-weight="bold">E = 500</text>
+<line x1="95" y1="254" x2="95" y2="344" stroke="#60738a"/>
+<line x1="95" y1="299" x2="630" y2="299" stroke="#60738a"/>
+<text x="87" y="258" text-anchor="end">+36.7</text>
+<text x="87" y="303" text-anchor="end">0</text>
+<text x="87" y="348" text-anchor="end">−36.7</text>
+<text x="362.5" y="384" text-anchor="middle">Chain depth</text>
+<circle cx="95.00" cy="256.71" r="4" fill="#176da0"><title>Depth 0: +34.450 µs</title></circle>
+<text x="95.00" y="364" text-anchor="middle">0</text>
+<circle cx="154.44" cy="297.78" r="4" fill="#176da0"><title>Depth 1: +0.997 µs</title></circle>
+<text x="154.44" y="364" text-anchor="middle">1</text>
+<circle cx="273.33" cy="344.00" r="4" fill="#176da0"><title>Depth 3: -36.658 µs</title></circle>
+<text x="273.33" y="364" text-anchor="middle">3</text>
+<circle cx="451.67" cy="339.13" r="4" fill="#176da0"><title>Depth 6: -32.693 µs</title></circle>
+<text x="451.67" y="364" text-anchor="middle">6</text>
+<circle cx="630.00" cy="257.38" r="4" fill="#176da0"><title>Depth 9: +33.904 µs</title></circle>
+<text x="630.00" y="364" text-anchor="middle">9</text>
+<text x="95" y="418" font-weight="bold">E = 1,000</text>
+<line x1="95" y1="429" x2="95" y2="519" stroke="#60738a"/>
+<line x1="95" y1="474" x2="630" y2="474" stroke="#60738a"/>
+<text x="87" y="433" text-anchor="end">+72.9</text>
+<text x="87" y="478" text-anchor="end">0</text>
+<text x="87" y="523" text-anchor="end">−72.9</text>
+<text x="362.5" y="559" text-anchor="middle">Chain depth</text>
+<circle cx="95.00" cy="430.76" r="4" fill="#176da0"><title>Depth 0: +70.029 µs</title></circle>
+<text x="95.00" y="539" text-anchor="middle">0</text>
+<circle cx="154.44" cy="473.57" r="4" fill="#176da0"><title>Depth 1: +0.698 µs</title></circle>
+<text x="154.44" y="539" text-anchor="middle">1</text>
+<circle cx="273.33" cy="519.00" r="4" fill="#176da0"><title>Depth 3: -72.884 µs</title></circle>
+<text x="273.33" y="539" text-anchor="middle">3</text>
+<circle cx="451.67" cy="514.86" r="4" fill="#176da0"><title>Depth 6: -66.179 µs</title></circle>
+<text x="451.67" y="539" text-anchor="middle">6</text>
+<circle cx="630.00" cy="431.81" r="4" fill="#176da0"><title>Depth 9: +68.337 µs</title></circle>
+<text x="630.00" y="539" text-anchor="middle">9</text>
+<text x="95" y="593" font-weight="bold">E = 5,000</text>
+<line x1="95" y1="604" x2="95" y2="694" stroke="#60738a"/>
+<line x1="95" y1="649" x2="630" y2="649" stroke="#60738a"/>
+<text x="87" y="608" text-anchor="end">+718</text>
+<text x="87" y="653" text-anchor="end">0</text>
+<text x="87" y="698" text-anchor="end">−718</text>
+<text x="362.5" y="734" text-anchor="middle">Chain depth</text>
+<circle cx="95.00" cy="616.38" r="4" fill="#176da0"><title>Depth 0: +520.618 µs</title></circle>
+<text x="95.00" y="714" text-anchor="middle">0</text>
+<circle cx="154.44" cy="644.76" r="4" fill="#176da0"><title>Depth 1: +67.654 µs</title></circle>
+<text x="154.44" y="714" text-anchor="middle">1</text>
+<circle cx="273.33" cy="681.08" r="4" fill="#176da0"><title>Depth 3: -511.991 µs</title></circle>
+<text x="273.33" y="714" text-anchor="middle">3</text>
+<circle cx="451.67" cy="694.00" r="4" fill="#176da0"><title>Depth 6: -718.282 µs</title></circle>
+<text x="451.67" y="714" text-anchor="middle">6</text>
+<circle cx="630.00" cy="608.78" r="4" fill="#176da0"><title>Depth 9: +642.001 µs</title></circle>
+<text x="630.00" y="714" text-anchor="middle">9</text>
+<text x="95" y="768" font-weight="bold">E = 10,000</text>
+<line x1="95" y1="779" x2="95" y2="869" stroke="#60738a"/>
+<line x1="95" y1="824" x2="630" y2="824" stroke="#60738a"/>
+<text x="87" y="783" text-anchor="end">+1.29e+03</text>
+<text x="87" y="828" text-anchor="end">0</text>
+<text x="87" y="873" text-anchor="end">−1.29e+03</text>
+<text x="362.5" y="909" text-anchor="middle">Chain depth</text>
+<circle cx="95.00" cy="786.22" r="4" fill="#176da0"><title>Depth 0: +1083.747 µs</title></circle>
+<text x="95.00" y="889" text-anchor="middle">0</text>
+<circle cx="154.44" cy="820.23" r="4" fill="#176da0"><title>Depth 1: +108.067 µs</title></circle>
+<text x="154.44" y="889" text-anchor="middle">1</text>
+<circle cx="273.33" cy="863.20" r="4" fill="#176da0"><title>Depth 3: -1124.313 µs</title></circle>
+<text x="273.33" y="889" text-anchor="middle">3</text>
+<circle cx="451.67" cy="869.00" r="4" fill="#176da0"><title>Depth 6: -1290.794 µs</title></circle>
+<text x="451.67" y="889" text-anchor="middle">6</text>
+<circle cx="630.00" cy="781.35" r="4" fill="#176da0"><title>Depth 9: +1223.293 µs</title></circle>
+<text x="630.00" y="889" text-anchor="middle">9</text>
+</g>
+</svg>
