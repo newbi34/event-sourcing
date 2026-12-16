@@ -10,3 +10,11 @@ mvnw*
 .mvn*
 
 microsoft/
+
+.venv/
+
+article/article.aux
+article/article.log
+article/article.out
+article/article.synctex.gz
+article/template*

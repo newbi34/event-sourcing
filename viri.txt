@@ -79,7 +79,6 @@ Managing Schema Evolution in NoSQL Data Stores
 Self-adapting data migration in the context of schema evolution in NoSQL databases
 Developing a Performance Evaluation Benchmark for Event Sourcing Databases
 Mapping CRUD to Events - Towards an object to event-sourcing framework
-Evolution of Low-Code Platforms
 Efficiently handling data schema changes in an event sourced system
 Large Language Models for Schema Evolution in Event-Sourced Systems
 Development of a rule-based LLM prompting method for high-accuracy event-schema evolution
@@ -89,7 +88,8 @@ Automating the database schema evolution process
 Evolving NoSQL Databases Without Downtime
 Exploring CQRS and Event Sourcing: A journey into high scalability, availability, and maintainability with Windows Azure
 Understanding database schema evolution: A case study
+Evolution of Low-Code Platforms // nerelevantno za to nalogo
 
 
-Pojasnilo Malyi & Serdyuk
+Pojasnilo Malyi & Serdyuk - počasni rezultati baze zaradi povezave preko omrežja, stroge konsistentnosti in zaklepanja.
 Pregled citirajočih člankov: kdaj si iskal, s katerimi poizvedbami in koliko člankov si pregledal.
