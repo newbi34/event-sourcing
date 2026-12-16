@@ -1,0 +1,109 @@
+Cost model using saved JMH runs (nanoseconds unless stated):
+  Environment: reference Linux
+  H1 pilot:    results/reference/pilot/20261216T182633Z/jmh-results.json
+  Upcasting:  /home/mkristan03/event-sourcing/results/reference/pilot/20261216T182633Z/jmh-results.json
+  Components:  results/reference/components/20261216T174217Z/jmh-results.json
+  Accepted JMH mode/unit: avgt / ns/op (validated for every selected result).
+  Fits use ordinary least squares on JMH point estimates; no interval propagation.
+  Abbreviations: JMH=Java Microbenchmark Harness; avgt=average time; ns=nanoseconds; us=microseconds.
+    E=events per aggregate (H4 target mean); S=snapshot interval in events.
+    R=accesses per aggregate (H3); R2=coefficient of determination; F=snapshot overhead-reduction factor.
+    k=full replays per aggregate; k*=break-even replay count; versions=schema versions.
+    P_s=projection-rebuild cost for strategy s.
+    H7 base=read+replay cost; upcast premium=extra transform cost; copy migration=one-time copy cost.
+    Copy migration prices one whole-table scan and one bulk write using stream-level fits.
+    These fits were measured through 10,000 read and 10,000 written events per operation.
+    For larger tables, the migration estimate extrapolates those fits.
+    In H3 tables, copy=copy-and-transform and lazy=lazy transformation.
+
+Fitted rates:
+  In-memory base replay: 4,291.0 ns/aggregate + 901.63 ns/event (R2=1.0000)
+Upcasting by stream length (OLS over chain depth, including depth 0):
+  E=  100: intercept     -7,505.1 ns/stream,     15,174.4 ns/step,   151.74 ns/event/step, R2=0.9828
+  E=  500: intercept    -37,442.5 ns/stream,     75,381.6 ns/step,   150.76 ns/event/step, R2=0.9805
+  E=1,000: intercept    -82,016.7 ns/stream,    156,393.8 ns/step,   156.39 ns/event/step, R2=0.9772
+  E=5,000: intercept   -468,723.9 ns/stream,    928,809.1 ns/step,   185.76 ns/event/step, R2=0.9802
+  E=10,000: intercept   -974,841.1 ns/stream,  1,920,360.9 ns/step,   192.04 ns/event/step, R2=0.9800
+  PostgreSQL read: 49,246 ns/stream + 2,093.37 ns/event (R2=0.9999)
+  PostgreSQL read+replay: 144,125 ns/stream + 2,223.13 ns/event (R2=0.9996)
+  PostgreSQL batch write: 1,274,587 ns/stream + 9,396.89 ns/event (R2=0.9999)
+
+Upcasting forecasts use fitted differences from depth zero.
+Between measured lengths the per-event slopes are interpolated; outside the range the closest measured rate is used.
+
+H2 forecast: one bulk migration of 10,000 streams.
+    Break-even k = total copy migration / extra upcast cost per full replay cycle.
+  depth=3, events=100: migration=11.947 s total, upcast premium=45,523 ns/aggregate/replay, k*=26.24 cycles (copy first cheaper at 27)
+  depth=9, events=100: migration=12.857 s total, upcast premium=136,570 ns/aggregate/replay, k*=9.41 cycles (copy first cheaper at 10)
+
+H3 forecast: 10,000 aggregates, 100 events each, 3 upcast steps.
+    Read+replay: copied 344,721 ns, lazy cache hit 388,436 ns, lazy first read 4,609,226 ns.
+    Access counts use the expected occupancy for uniform and Zipf(s=1) sampling.
+    Uniform H3.3: M_L=4,220,790, M_B=1,194,681, c=344,721 ns, R*=0.333.
+    R* = -ln(1 - M_B/M_L) assumes a common recurring read cost.
+    Reads per aggregate for lazy to match or beat upcasting: 93 with a common recurring cost, 180 with separate read costs.
+  distribution R   distinct %  upcast(s)  copy-and-transform(s)  lazy(s)   predicted winner
+  uniform       0.1       9.52      0.412                12.292    4.405   upcasting
+  uniform      0.25      22.12      1.030                12.809   10.308   upcasting
+  uniform       0.5      39.35      2.060                13.670   18.550   upcasting
+  uniform         1      63.21      4.120                15.394   30.566   upcasting
+  uniform         2      86.47      8.239                18.841   44.265   upcasting
+  uniform         5      99.33     20.598                29.183   61.345   upcasting
+  uniform        10     100.00     41.196                46.419   81.050   upcasting
+  zipf          0.1       5.12      0.412                12.292    2.548   upcasting
+  zipf            1      28.13      4.120                15.394   15.760   upcasting
+  zipf           10      85.62     41.196                46.419   74.981   upcasting
+  zipf          100     100.00    411.962               356.668  430.644   copy
+    Uniform lazy-to-copy brackets using the table's separate read costs: 0.25–0.5
+
+H4 forecast: expected final-state snapshot tail over variable stream lengths.
+    E is the target mean; actual integer lengths are uniform from E/2 to 3E/2.
+    Tail for each stream is its actual length modulo S (or its full length if shorter than S).
+  E=100, aggregates=1,000:
+    S=    0: mean upcast overhead=136,533 ns/aggregate
+  E=1,000, aggregates=1,000:
+    S=    0: mean upcast overhead=1,410,121 ns/aggregate
+    S=  100: mean final tail=49.45 events, mean upcast overhead=67,535 ns/aggregate, component F=20.88, specification F=20
+    S=  500: mean final tail=249.25 events, mean upcast overhead=339,112 ns/aggregate, component F=4.16, specification F=4
+  E=10,000, aggregates=666:
+    S=    0: mean upcast overhead=17,189,129 ns/aggregate
+    S=  100: mean final tail=49.50 events, mean upcast overhead=67,595 ns/aggregate, component F=254.29, specification F=200
+    S=  500: mean final tail=249.48 events, mean upcast overhead=339,417 ns/aggregate, component F=50.64, specification F=40
+    S= 1000: mean final tail=499.45 events, mean upcast overhead=688,675 ns/aggregate, component F=24.96, specification F=20
+    The component factor covers recurring transformation overhead. Snapshot rebuilds are timed separately.
+
+H7 forecast: 1,000 aggregates; 3/10 versions with mixed-version histories.
+    Prediction to test: weak schema and versioned events follow the baseline read/replay and projection-rebuild costs.
+    Projection measurements: /home/mkristan03/event-sourcing/results/reference/projections/20261216T201230Z/jmh-results.json
+    A projection pass adds one fitted history read and one measured in-memory rebuild of both projections.
+    Upcasting and copy-and-transform rebuild from the same upgraded payloads. Upcasting also transforms once per projection pass.
+    Copy-and-transform pays for one migrated projection pass during startup.
+    Mixed-history transform estimates scale by the mean number of applicable steps per event. The cost of scanning events that skip a step is uncalibrated.
+    Projection writes and whole-sample scaling effects are unmeasured.
+  E=500, versions=3: base=1,255,690 ns/aggregate, mean applied depth=0.501, upcast premium=37,779 ns/pass, P_base=1,124,322, P_copy=1,123,366 ns/aggregate, copy migration=6,907,598 ns/aggregate, upcast/copy k*=91.42 cycles (copy first cheaper at 92)
+    Weak/versioned baseline proxy vs copy k*=7,228.61 cycles (copy first cheaper at 7,229)
+    k=   1: weak/versioned baseline proxy=2.380 s, upcasting=2.455 s, copy=9.287 s
+    k=  10: weak/versioned baseline proxy=23.800 s, upcasting=24.546 s, copy=30.698 s
+    k= 100: weak/versioned baseline proxy=238.001 s, upcasting=245.461 s, copy=244.813 s
+    k=1000: weak/versioned baseline proxy=2,380.012 s, upcasting=2,454.614 s, copy=2,385.964 s
+  E=500, versions=10: base=1,255,690 ns/aggregate, mean applied depth=2.252, upcast premium=169,790 ns/pass, P_base=1,124,322, P_copy=1,123,654 ns/aggregate, copy migration=7,039,896 ns/aggregate, upcast/copy k*=20.73 cycles (copy first cheaper at 21)
+    Weak/versioned baseline proxy vs copy k*=10,544.17 cycles (copy first cheaper at 10,545)
+    k=   1: weak/versioned baseline proxy=2.380 s, upcasting=2.719 s, copy=9.419 s
+    k=  10: weak/versioned baseline proxy=23.800 s, upcasting=27.189 s, copy=30.833 s
+    k= 100: weak/versioned baseline proxy=238.001 s, upcasting=271.892 s, copy=244.974 s
+    k=1000: weak/versioned baseline proxy=2,380.012 s, upcasting=2,718.924 s, copy=2,386.384 s
+  E=5000, versions=3: base=11,259,774 ns/aggregate, mean applied depth=0.501, upcast premium=464,931 ns/pass, P_base=10,905,800, P_copy=10,909,089 ns/aggregate, copy migration=68,826,632 ns/aggregate, upcast/copy k*=74.02 cycles (copy first cheaper at 75)
+    Weak/versioned baseline proxy vs copy k*=no finite crossing
+    k=   1: weak/versioned baseline proxy=22.166 s, upcasting=23.099 s, copy=90.995 s
+    k=  10: weak/versioned baseline proxy=221.656 s, upcasting=230.987 s, copy=290.515 s
+    k= 100: weak/versioned baseline proxy=2,216.557 s, upcasting=2,309.873 s, copy=2,285.713 s
+    k=1000: weak/versioned baseline proxy=22,165.574 s, upcasting=23,098.726 s, copy=22,237.690 s
+  E=5000, versions=10: base=11,259,774 ns/aggregate, mean applied depth=2.250, upcast premium=2,090,006 ns/pass, P_base=10,905,800, P_copy=10,932,147 ns/aggregate, copy migration=70,474,765 ns/aggregate, upcast/copy k*=16.86 cycles (copy first cheaper at 17)
+    Weak/versioned baseline proxy vs copy k*=no finite crossing
+    k=   1: weak/versioned baseline proxy=22.166 s, upcasting=26.372 s, copy=92.667 s
+    k=  10: weak/versioned baseline proxy=221.656 s, upcasting=263.719 s, copy=292.394 s
+    k= 100: weak/versioned baseline proxy=2,216.557 s, upcasting=2,637.193 s, copy=2,289.667 s
+    k=1000: weak/versioned baseline proxy=22,165.574 s, upcasting=26,371.934 s, copy=22,262.396 s
+  Forecast break-even counts depend on extrapolated bulk-operation costs and unmeasured baseline proxies.
+
+Limitations: forecasts combine existing component JMH scores, extrapolate linear fits beyond some measured sizes, and omit variance propagation. The H3 occupancy estimates assume independent accesses. H4 expected tails are averaged over the generated integer length range. H7 weak-schema/versioned-event costs are baseline proxies, not measured results. These forecasts are estimates, not experimental validation.

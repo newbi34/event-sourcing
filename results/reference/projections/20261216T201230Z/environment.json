@@ -1,0 +1,33 @@
+{
+  "environment": "reference-linux",
+  "suite": "projections",
+  "runIdUtc": "20261216T201230Z",
+  "gitCommit": "d59875815646948d132d69778991c5b3a8a00151",
+  "gitDirty": true,
+  "hostname": "ubuntu-vm-event-scourcing",
+  "operatingSystem": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-1021-gcp",
+  "architecture": "x86_64",
+  "javaVersion": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)",
+  "mavenVersion": "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)\nMaven home: /home/mkristan03/.local/opt/apache-maven-3.9.16\nJava version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.0.0-1021-gcp\", arch: \"amd64\", family: \"unix\"",
+  "jfr": false,
+  "jmhSettings": {
+    "forks": 3,
+    "warmupIterations": 5,
+    "measurementIterations": 10,
+    "warmupDuration": "1s",
+    "measurementDuration": "1s",
+    "jvmArgs": [
+      "-Xms4g",
+      "-Xmx4g"
+    ]
+  },
+  "hardware": {
+    "machineType": "n2-standard-4",
+    "zone": "europe-west3-c",
+    "region": "europe-west3",
+    "postgresqlWalDiskType": "pd-ssd",
+    "postgresqlWalProvisionedIops": null,
+    "postgresqlWalProvisionedThroughputMiBps": null
+  }
+}

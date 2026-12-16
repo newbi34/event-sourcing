@@ -1,0 +1,3662 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads
+# Parameters: (eventsPerStream = 100)
+
+# Run progress: 0.00% complete, ETA 00:33:45
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:26:40 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+74165.181 ns/op
+# Warmup Iteration   2: 78735.224 ns/op
+# Warmup Iteration   3: 46340.428 ns/op
+# Warmup Iteration   4: 41168.108 ns/op
+# Warmup Iteration   5: 40916.882 ns/op
+Iteration   1: 41515.725 ns/op
+Iteration   2: 40941.199 ns/op
+Iteration   3: 41197.628 ns/op
+Iteration   4: 41252.037 ns/op
+Iteration   5: 41085.428 ns/op
+Iteration   6: 40972.677 ns/op
+Iteration   7: 41048.590 ns/op
+Iteration   8: 40935.838 ns/op
+Iteration   9: 41361.823 ns/op
+Iteration  10: 41356.612 ns/op
+
+# Run progress: 0.74% complete, ETA 00:34:47
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:26:55 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+74593.710 ns/op
+# Warmup Iteration   2: 78462.290 ns/op
+# Warmup Iteration   3: 46335.225 ns/op
+# Warmup Iteration   4: 40892.329 ns/op
+# Warmup Iteration   5: 40748.558 ns/op
+Iteration   1: 41055.863 ns/op
+Iteration   2: 40789.702 ns/op
+Iteration   3: 41025.073 ns/op
+Iteration   4: 40852.190 ns/op
+Iteration   5: 40831.969 ns/op
+Iteration   6: 40891.425 ns/op
+Iteration   7: 40686.561 ns/op
+Iteration   8: 40923.608 ns/op
+Iteration   9: 40874.021 ns/op
+Iteration  10: 41045.933 ns/op
+
+# Run progress: 1.48% complete, ETA 00:34:31
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:27:11 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+74418.906 ns/op
+# Warmup Iteration   2: 78759.993 ns/op
+# Warmup Iteration   3: 46475.483 ns/op
+# Warmup Iteration   4: 41435.406 ns/op
+# Warmup Iteration   5: 41319.372 ns/op
+Iteration   1: 41508.034 ns/op
+Iteration   2: 41309.963 ns/op
+Iteration   3: 41186.151 ns/op
+Iteration   4: 41123.816 ns/op
+Iteration   5: 41276.908 ns/op
+Iteration   6: 41137.426 ns/op
+Iteration   7: 41283.746 ns/op
+Iteration   8: 41320.949 ns/op
+Iteration   9: 41133.887 ns/op
+Iteration  10: 41073.237 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads":
+  41099.934 ±(99.9%) 140.553 ns/op [Average]
+  (min, avg, max) = (40686.561, 41099.934, 41515.725), stdev = 210.373
+  CI (99.9%): [40959.381, 41240.487] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads
+# Parameters: (eventsPerStream = 500)
+
+# Run progress: 2.22% complete, ETA 00:34:14
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:27:26 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+382494.571 ns/op
+# Warmup Iteration   2: 398555.453 ns/op
+# Warmup Iteration   3: 237473.064 ns/op
+# Warmup Iteration   4: 205078.803 ns/op
+# Warmup Iteration   5: 205957.498 ns/op
+Iteration   1: 205574.229 ns/op
+Iteration   2: 204630.094 ns/op
+Iteration   3: 204552.912 ns/op
+Iteration   4: 204438.458 ns/op
+Iteration   5: 204926.265 ns/op
+Iteration   6: 203828.642 ns/op
+Iteration   7: 206523.163 ns/op
+Iteration   8: 204004.532 ns/op
+Iteration   9: 203782.661 ns/op
+Iteration  10: 203394.660 ns/op
+
+# Run progress: 2.96% complete, ETA 00:34:00
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:27:42 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+377731.025 ns/op
+# Warmup Iteration   2: 398063.353 ns/op
+# Warmup Iteration   3: 235598.230 ns/op
+# Warmup Iteration   4: 206094.178 ns/op
+# Warmup Iteration   5: 205208.486 ns/op
+Iteration   1: 204874.324 ns/op
+Iteration   2: 205013.221 ns/op
+Iteration   3: 204997.382 ns/op
+Iteration   4: 205564.588 ns/op
+Iteration   5: 204724.485 ns/op
+Iteration   6: 205236.486 ns/op
+Iteration   7: 205951.554 ns/op
+Iteration   8: 205159.203 ns/op
+Iteration   9: 206100.936 ns/op
+Iteration  10: 206334.805 ns/op
+
+# Run progress: 3.70% complete, ETA 00:33:45
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:27:57 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+376484.169 ns/op
+# Warmup Iteration   2: 398090.348 ns/op
+# Warmup Iteration   3: 236372.147 ns/op
+# Warmup Iteration   4: 205485.865 ns/op
+# Warmup Iteration   5: 206400.070 ns/op
+Iteration   1: 206102.505 ns/op
+Iteration   2: 206200.579 ns/op
+Iteration   3: 205940.758 ns/op
+Iteration   4: 205447.653 ns/op
+Iteration   5: 205711.538 ns/op
+Iteration   6: 205440.764 ns/op
+Iteration   7: 206009.814 ns/op
+Iteration   8: 206056.090 ns/op
+Iteration   9: 206509.270 ns/op
+Iteration  10: 206095.503 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads":
+  205304.236 ±(99.9%) 573.923 ns/op [Average]
+  (min, avg, max) = (203394.660, 205304.236, 206523.163), stdev = 859.022
+  CI (99.9%): [204730.312, 205878.159] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads
+# Parameters: (eventsPerStream = 1000)
+
+# Run progress: 4.44% complete, ETA 00:33:29
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:28:13 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+774863.869 ns/op
+# Warmup Iteration   2: 795490.776 ns/op
+# Warmup Iteration   3: 485245.242 ns/op
+# Warmup Iteration   4: 416009.714 ns/op
+# Warmup Iteration   5: 414304.154 ns/op
+Iteration   1: 412257.461 ns/op
+Iteration   2: 420688.096 ns/op
+Iteration   3: 424555.320 ns/op
+Iteration   4: 418235.604 ns/op
+Iteration   5: 418498.146 ns/op
+Iteration   6: 416022.945 ns/op
+Iteration   7: 416941.537 ns/op
+Iteration   8: 414520.128 ns/op
+Iteration   9: 415826.515 ns/op
+Iteration  10: 421962.525 ns/op
+
+# Run progress: 5.19% complete, ETA 00:33:15
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:28:29 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+767841.805 ns/op
+# Warmup Iteration   2: 801783.344 ns/op
+# Warmup Iteration   3: 491650.087 ns/op
+# Warmup Iteration   4: 425068.742 ns/op
+# Warmup Iteration   5: 420747.758 ns/op
+Iteration   1: 420679.507 ns/op
+Iteration   2: 421018.137 ns/op
+Iteration   3: 420793.216 ns/op
+Iteration   4: 422551.723 ns/op
+Iteration   5: 422264.379 ns/op
+Iteration   6: 420920.096 ns/op
+Iteration   7: 419499.769 ns/op
+Iteration   8: 419872.488 ns/op
+Iteration   9: 420505.420 ns/op
+Iteration  10: 424602.340 ns/op
+
+# Run progress: 5.93% complete, ETA 00:33:00
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:28:44 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+761693.722 ns/op
+# Warmup Iteration   2: 797759.089 ns/op
+# Warmup Iteration   3: 479143.860 ns/op
+# Warmup Iteration   4: 415040.110 ns/op
+# Warmup Iteration   5: 413204.915 ns/op
+Iteration   1: 415350.458 ns/op
+Iteration   2: 415167.985 ns/op
+Iteration   3: 415900.397 ns/op
+Iteration   4: 414456.396 ns/op
+Iteration   5: 414026.474 ns/op
+Iteration   6: 414935.881 ns/op
+Iteration   7: 417490.187 ns/op
+Iteration   8: 414555.138 ns/op
+Iteration   9: 413754.479 ns/op
+Iteration  10: 413466.684 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads":
+  418043.981 ±(99.9%) 2340.912 ns/op [Average]
+  (min, avg, max) = (412257.461, 418043.981, 424602.340), stdev = 3503.768
+  CI (99.9%): [415703.069, 420384.893] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads
+# Parameters: (eventsPerStream = 5000)
+
+# Run progress: 6.67% complete, ETA 00:32:45
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:29:00 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+3804143.985 ns/op
+# Warmup Iteration   2: 4023099.056 ns/op
+# Warmup Iteration   3: 2326905.202 ns/op
+# Warmup Iteration   4: 2089515.378 ns/op
+# Warmup Iteration   5: 2060136.609 ns/op
+Iteration   1: 2065780.732 ns/op
+Iteration   2: 2055038.162 ns/op
+Iteration   3: 2053210.402 ns/op
+Iteration   4: 2057621.953 ns/op
+Iteration   5: 2052068.672 ns/op
+Iteration   6: 2049890.590 ns/op
+Iteration   7: 2052949.141 ns/op
+Iteration   8: 2053680.412 ns/op
+Iteration   9: 2056596.335 ns/op
+Iteration  10: 2051625.512 ns/op
+
+# Run progress: 7.41% complete, ETA 00:32:31
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:29:16 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+3784241.502 ns/op
+# Warmup Iteration   2: 3950122.059 ns/op
+# Warmup Iteration   3: 2232990.217 ns/op
+# Warmup Iteration   4: 2068347.149 ns/op
+# Warmup Iteration   5: 2025771.530 ns/op
+Iteration   1: 2030064.515 ns/op
+Iteration   2: 2034496.766 ns/op
+Iteration   3: 2029100.497 ns/op
+Iteration   4: 2022858.519 ns/op
+Iteration   5: 2031961.544 ns/op
+Iteration   6: 2021042.624 ns/op
+Iteration   7: 2022876.974 ns/op
+Iteration   8: 2028848.773 ns/op
+Iteration   9: 2030714.919 ns/op
+Iteration  10: 2018030.359 ns/op
+
+# Run progress: 8.15% complete, ETA 00:32:16
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:29:31 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+3800763.261 ns/op
+# Warmup Iteration   2: 3965879.846 ns/op
+# Warmup Iteration   3: 2292314.229 ns/op
+# Warmup Iteration   4: 2114552.869 ns/op
+# Warmup Iteration   5: 2068394.120 ns/op
+Iteration   1: 2077922.929 ns/op
+Iteration   2: 2068760.787 ns/op
+Iteration   3: 2070696.479 ns/op
+Iteration   4: 2063759.629 ns/op
+Iteration   5: 2069565.612 ns/op
+Iteration   6: 2060488.669 ns/op
+Iteration   7: 2066514.126 ns/op
+Iteration   8: 2061949.181 ns/op
+Iteration   9: 2084358.260 ns/op
+Iteration  10: 2061265.115 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads":
+  2050124.606 ±(99.9%) 12364.433 ns/op [Average]
+  (min, avg, max) = (2018030.359, 2050124.606, 2084358.260), stdev = 18506.502
+  CI (99.9%): [2037760.174, 2062489.039] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads
+# Parameters: (eventsPerStream = 10000)
+
+# Run progress: 8.89% complete, ETA 00:32:02
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:29:47 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+7290399.681 ns/op
+# Warmup Iteration   2: 8009230.264 ns/op
+# Warmup Iteration   3: 5139598.021 ns/op
+# Warmup Iteration   4: 4219814.437 ns/op
+# Warmup Iteration   5: 4203771.378 ns/op
+Iteration   1: 4222588.962 ns/op
+Iteration   2: 4213363.298 ns/op
+Iteration   3: 4208571.508 ns/op
+Iteration   4: 4223371.468 ns/op
+Iteration   5: 4223777.029 ns/op
+Iteration   6: 4222679.333 ns/op
+Iteration   7: 4198584.008 ns/op
+Iteration   8: 4235787.241 ns/op
+Iteration   9: 4242324.208 ns/op
+Iteration  10: 4266586.838 ns/op
+
+# Run progress: 9.63% complete, ETA 00:31:48
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:30:03 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+7185556.893 ns/op
+# Warmup Iteration   2: 7947290.786 ns/op
+# Warmup Iteration   3: 4898447.937 ns/op
+# Warmup Iteration   4: 4127558.074 ns/op
+# Warmup Iteration   5: 4161456.270 ns/op
+Iteration   1: 4092059.980 ns/op
+Iteration   2: 4092195.318 ns/op
+Iteration   3: 4107084.107 ns/op
+Iteration   4: 4080337.821 ns/op
+Iteration   5: 4091838.228 ns/op
+Iteration   6: 4098146.384 ns/op
+Iteration   7: 4125734.070 ns/op
+Iteration   8: 4074174.333 ns/op
+Iteration   9: 4076670.931 ns/op
+Iteration  10: 4065787.622 ns/op
+
+# Run progress: 10.37% complete, ETA 00:31:33
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:30:19 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+7187478.257 ns/op
+# Warmup Iteration   2: 7864966.633 ns/op
+# Warmup Iteration   3: 4810047.870 ns/op
+# Warmup Iteration   4: 4067484.033 ns/op
+# Warmup Iteration   5: 4065552.457 ns/op
+Iteration   1: 4034603.371 ns/op
+Iteration   2: 4038862.270 ns/op
+Iteration   3: 4050022.462 ns/op
+Iteration   4: 4086573.318 ns/op
+Iteration   5: 4059452.223 ns/op
+Iteration   6: 4030792.671 ns/op
+Iteration   7: 4039647.786 ns/op
+Iteration   8: 4065183.737 ns/op
+Iteration   9: 4022447.952 ns/op
+Iteration  10: 4028992.719 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.deserializePayloads":
+  4120608.040 ±(99.9%) 53419.383 ns/op [Average]
+  (min, avg, max) = (4022447.952, 4120608.040, 4266586.838), stdev = 79955.623
+  CI (99.9%): [4067188.657, 4174027.422] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 0, eventsPerStream = 100)
+
+# Run progress: 11.11% complete, ETA 00:31:19
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:30:35 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+205116.343 ns/op
+# Warmup Iteration   2: 173668.718 ns/op
+# Warmup Iteration   3: 161170.194 ns/op
+# Warmup Iteration   4: 91981.181 ns/op
+# Warmup Iteration   5: 92483.216 ns/op
+Iteration   1: 91852.146 ns/op
+Iteration   2: 92187.283 ns/op
+Iteration   3: 91313.154 ns/op
+Iteration   4: 92221.256 ns/op
+Iteration   5: 91917.961 ns/op
+Iteration   6: 92532.553 ns/op
+Iteration   7: 92648.373 ns/op
+Iteration   8: 91008.948 ns/op
+Iteration   9: 91493.380 ns/op
+Iteration  10: 92125.348 ns/op
+
+# Run progress: 11.85% complete, ETA 00:31:09
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:30:52 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+185096.672 ns/op
+# Warmup Iteration   2: 162802.125 ns/op
+# Warmup Iteration   3: 133465.748 ns/op
+# Warmup Iteration   4: 90885.080 ns/op
+# Warmup Iteration   5: 90725.435 ns/op
+Iteration   1: 91143.559 ns/op
+Iteration   2: 90268.053 ns/op
+Iteration   3: 90584.769 ns/op
+Iteration   4: 90418.688 ns/op
+Iteration   5: 89745.501 ns/op
+Iteration   6: 90710.421 ns/op
+Iteration   7: 90722.484 ns/op
+Iteration   8: 91126.541 ns/op
+Iteration   9: 91050.724 ns/op
+Iteration  10: 89915.652 ns/op
+
+# Run progress: 12.59% complete, ETA 00:31:04
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:31:09 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+168062.333 ns/op
+# Warmup Iteration   2: 167059.500 ns/op
+# Warmup Iteration   3: 150529.698 ns/op
+# Warmup Iteration   4: 88752.102 ns/op
+# Warmup Iteration   5: 88183.094 ns/op
+Iteration   1: 88384.365 ns/op
+Iteration   2: 88466.411 ns/op
+Iteration   3: 86960.889 ns/op
+Iteration   4: 88931.035 ns/op
+Iteration   5: 87701.607 ns/op
+Iteration   6: 88351.701 ns/op
+Iteration   7: 88038.282 ns/op
+Iteration   8: 87451.975 ns/op
+Iteration   9: 88033.920 ns/op
+Iteration  10: 87510.709 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  90160.590 ±(99.9%) 1164.384 ns/op [Average]
+  (min, avg, max) = (86960.889, 90160.590, 92648.373), stdev = 1742.796
+  CI (99.9%): [88996.205, 91324.974] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 0, eventsPerStream = 500)
+
+# Run progress: 13.33% complete, ETA 00:30:55
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:31:26 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+846749.794 ns/op
+# Warmup Iteration   2: 649614.238 ns/op
+# Warmup Iteration   3: 450635.236 ns/op
+# Warmup Iteration   4: 446425.144 ns/op
+# Warmup Iteration   5: 438790.343 ns/op
+Iteration   1: 434911.793 ns/op
+Iteration   2: 434068.599 ns/op
+Iteration   3: 435218.821 ns/op
+Iteration   4: 434500.057 ns/op
+Iteration   5: 435082.002 ns/op
+Iteration   6: 437934.378 ns/op
+Iteration   7: 434954.931 ns/op
+Iteration   8: 433183.426 ns/op
+Iteration   9: 439248.728 ns/op
+Iteration  10: 439781.939 ns/op
+
+# Run progress: 14.07% complete, ETA 00:31:14
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:31:48 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+840419.650 ns/op
+# Warmup Iteration   2: 629412.908 ns/op
+# Warmup Iteration   3: 434242.354 ns/op
+# Warmup Iteration   4: 420611.428 ns/op
+# Warmup Iteration   5: 420934.054 ns/op
+Iteration   1: 425316.607 ns/op
+Iteration   2: 424532.949 ns/op
+Iteration   3: 420753.054 ns/op
+Iteration   4: 422440.205 ns/op
+Iteration   5: 418849.114 ns/op
+Iteration   6: 421238.546 ns/op
+Iteration   7: 418123.331 ns/op
+Iteration   8: 421636.061 ns/op
+Iteration   9: 423833.709 ns/op
+Iteration  10: 418821.143 ns/op
+
+# Run progress: 14.81% complete, ETA 00:31:27
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:32:09 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+896737.671 ns/op
+# Warmup Iteration   2: 701912.131 ns/op
+# Warmup Iteration   3: 439555.837 ns/op
+# Warmup Iteration   4: 433822.851 ns/op
+# Warmup Iteration   5: 429901.175 ns/op
+Iteration   1: 431839.663 ns/op
+Iteration   2: 441711.926 ns/op
+Iteration   3: 427436.953 ns/op
+Iteration   4: 432533.306 ns/op
+Iteration   5: 424451.893 ns/op
+Iteration   6: 423171.557 ns/op
+Iteration   7: 423694.135 ns/op
+Iteration   8: 428600.647 ns/op
+Iteration   9: 450096.843 ns/op
+Iteration  10: 443520.983 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  430049.577 ±(99.9%) 5578.451 ns/op [Average]
+  (min, avg, max) = (418123.331, 430049.577, 450096.843), stdev = 8349.564
+  CI (99.9%): [424471.126, 435628.028] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 0, eventsPerStream = 1000)
+
+# Run progress: 15.56% complete, ETA 00:31:40
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:32:31 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+1594033.101 ns/op
+# Warmup Iteration   2: 1340484.506 ns/op
+# Warmup Iteration   3: 934213.160 ns/op
+# Warmup Iteration   4: 939607.181 ns/op
+# Warmup Iteration   5: 925225.710 ns/op
+Iteration   1: 915241.605 ns/op
+Iteration   2: 907074.728 ns/op
+Iteration   3: 911787.368 ns/op
+Iteration   4: 916207.400 ns/op
+Iteration   5: 915821.367 ns/op
+Iteration   6: 915096.915 ns/op
+Iteration   7: 905604.346 ns/op
+Iteration   8: 907327.928 ns/op
+Iteration   9: 918664.168 ns/op
+Iteration  10: 911017.497 ns/op
+
+# Run progress: 16.30% complete, ETA 00:32:26
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:33:00 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+1579988.183 ns/op
+# Warmup Iteration   2: 1383658.361 ns/op
+# Warmup Iteration   3: 965982.283 ns/op
+# Warmup Iteration   4: 963699.124 ns/op
+# Warmup Iteration   5: 969242.824 ns/op
+Iteration   1: 956303.475 ns/op
+Iteration   2: 948966.502 ns/op
+Iteration   3: 949462.320 ns/op
+Iteration   4: 958175.897 ns/op
+Iteration   5: 952144.460 ns/op
+Iteration   6: 952211.167 ns/op
+Iteration   7: 953592.485 ns/op
+Iteration   8: 947806.684 ns/op
+Iteration   9: 946131.177 ns/op
+Iteration  10: 943638.402 ns/op
+
+# Run progress: 17.04% complete, ETA 00:33:10
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:33:30 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+1601501.589 ns/op
+# Warmup Iteration   2: 1421319.735 ns/op
+# Warmup Iteration   3: 927207.203 ns/op
+# Warmup Iteration   4: 949895.508 ns/op
+# Warmup Iteration   5: 926934.921 ns/op
+Iteration   1: 906190.544 ns/op
+Iteration   2: 909394.939 ns/op
+Iteration   3: 914001.376 ns/op
+Iteration   4: 913949.300 ns/op
+Iteration   5: 911790.383 ns/op
+Iteration   6: 953985.392 ns/op
+Iteration   7: 925484.273 ns/op
+Iteration   8: 905008.233 ns/op
+Iteration   9: 912821.461 ns/op
+Iteration  10: 916010.506 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  926697.076 ±(99.9%) 13032.647 ns/op [Average]
+  (min, avg, max) = (905008.233, 926697.076, 958175.897), stdev = 19506.654
+  CI (99.9%): [913664.430, 939729.723] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 0, eventsPerStream = 5000)
+
+# Run progress: 17.78% complete, ETA 00:33:44
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:34:04 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+4917929.690 ns/op
+# Warmup Iteration   2: 4577634.281 ns/op
+# Warmup Iteration   3: 4608353.996 ns/op
+# Warmup Iteration   4: 4561284.919 ns/op
+# Warmup Iteration   5: 4575785.492 ns/op
+Iteration   1: 4537684.524 ns/op
+Iteration   2: 4530886.271 ns/op
+Iteration   3: 4523386.454 ns/op
+Iteration   4: 4531686.736 ns/op
+Iteration   5: 4516246.201 ns/op
+Iteration   6: 4535122.506 ns/op
+Iteration   7: 4541023.884 ns/op
+Iteration   8: 4532389.733 ns/op
+Iteration   9: 4522945.773 ns/op
+Iteration  10: 4551930.325 ns/op
+
+# Run progress: 18.52% complete, ETA 00:37:38
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:35:19 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+5437570.052 ns/op
+# Warmup Iteration   2: 4585728.223 ns/op
+# Warmup Iteration   3: 4613361.103 ns/op
+# Warmup Iteration   4: 4644927.922 ns/op
+# Warmup Iteration   5: 4528627.262 ns/op
+Iteration   1: 4530047.688 ns/op
+Iteration   2: 4497300.169 ns/op
+Iteration   3: 4533675.326 ns/op
+Iteration   4: 4462796.625 ns/op
+Iteration   5: 4476920.177 ns/op
+Iteration   6: 4463819.236 ns/op
+Iteration   7: 4463948.621 ns/op
+Iteration   8: 4465498.757 ns/op
+Iteration   9: 4487390.805 ns/op
+Iteration  10: 4505871.676 ns/op
+
+# Run progress: 19.26% complete, ETA 00:41:07
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:36:35 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+5292626.716 ns/op
+# Warmup Iteration   2: 4696401.727 ns/op
+# Warmup Iteration   3: 4660281.536 ns/op
+# Warmup Iteration   4: 4669515.440 ns/op
+# Warmup Iteration   5: 4584912.650 ns/op
+Iteration   1: 4562887.122 ns/op
+Iteration   2: 4566165.440 ns/op
+Iteration   3: 4567945.096 ns/op
+Iteration   4: 4576589.420 ns/op
+Iteration   5: 4574030.986 ns/op
+Iteration   6: 4577819.613 ns/op
+Iteration   7: 4599680.852 ns/op
+Iteration   8: 4552833.687 ns/op
+Iteration   9: 4568051.499 ns/op
+Iteration  10: 4577525.314 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  4531136.684 ±(99.9%) 26014.452 ns/op [Average]
+  (min, avg, max) = (4462796.625, 4531136.684, 4599680.852), stdev = 38937.210
+  CI (99.9%): [4505122.232, 4557151.136] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 0, eventsPerStream = 10000)
+
+# Run progress: 20.00% complete, ETA 00:44:20
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:37:57 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+9504980.851 ns/op
+# Warmup Iteration   2: 9042898.525 ns/op
+# Warmup Iteration   3: 8947247.347 ns/op
+# Warmup Iteration   4: 8879413.342 ns/op
+# Warmup Iteration   5: 8925846.126 ns/op
+Iteration   1: 8912579.894 ns/op
+Iteration   2: 8911599.173 ns/op
+Iteration   3: 8902619.378 ns/op
+Iteration   4: 8888244.996 ns/op
+Iteration   5: 8875574.116 ns/op
+Iteration   6: 8847850.171 ns/op
+Iteration   7: 8854097.945 ns/op
+Iteration   8: 8932571.722 ns/op
+Iteration   9: 8876437.446 ns/op
+Iteration  10: 8896965.376 ns/op
+
+# Run progress: 20.74% complete, ETA 00:51:44
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:40:23 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+9431840.177 ns/op
+# Warmup Iteration   2: 9044036.373 ns/op
+# Warmup Iteration   3: 9042683.062 ns/op
+# Warmup Iteration   4: 8987335.494 ns/op
+# Warmup Iteration   5: 9006341.507 ns/op
+Iteration   1: 9045455.944 ns/op
+Iteration   2: 9056526.246 ns/op
+Iteration   3: 9011815.127 ns/op
+Iteration   4: 9004590.118 ns/op
+Iteration   5: 9021073.176 ns/op
+Iteration   6: 9025733.257 ns/op
+Iteration   7: 8998069.137 ns/op
+Iteration   8: 9028599.955 ns/op
+Iteration   9: 9133347.262 ns/op
+Iteration  10: 9028539.180 ns/op
+
+# Run progress: 21.48% complete, ETA 00:58:30
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:42:51 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+9773063.836 ns/op
+# Warmup Iteration   2: 9476549.891 ns/op
+# Warmup Iteration   3: 9181429.762 ns/op
+# Warmup Iteration   4: 9126258.460 ns/op
+# Warmup Iteration   5: 9105306.125 ns/op
+Iteration   1: 9152576.974 ns/op
+Iteration   2: 9131905.361 ns/op
+Iteration   3: 9120715.426 ns/op
+Iteration   4: 9098768.713 ns/op
+Iteration   5: 9094703.154 ns/op
+Iteration   6: 9097425.283 ns/op
+Iteration   7: 9091473.680 ns/op
+Iteration   8: 9100168.984 ns/op
+Iteration   9: 9095442.997 ns/op
+Iteration  10: 9077640.613 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  9010437.027 ±(99.9%) 64162.562 ns/op [Average]
+  (min, avg, max) = (8847850.171, 9010437.027, 9152576.974), stdev = 96035.510
+  CI (99.9%): [8946274.465, 9074599.589] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 3, eventsPerStream = 100)
+
+# Run progress: 22.22% complete, ETA 01:04:45
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:45:10 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+287170.091 ns/op
+# Warmup Iteration   2: 231539.790 ns/op
+# Warmup Iteration   3: 151247.953 ns/op
+# Warmup Iteration   4: 127336.941 ns/op
+# Warmup Iteration   5: 127100.815 ns/op
+Iteration   1: 129242.839 ns/op
+Iteration   2: 128402.070 ns/op
+Iteration   3: 126216.886 ns/op
+Iteration   4: 128289.313 ns/op
+Iteration   5: 126599.915 ns/op
+Iteration   6: 127625.786 ns/op
+Iteration   7: 127807.212 ns/op
+Iteration   8: 127412.893 ns/op
+Iteration   9: 129106.144 ns/op
+Iteration  10: 129396.802 ns/op
+
+# Run progress: 22.96% complete, ETA 01:03:00
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:45:27 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+260205.105 ns/op
+# Warmup Iteration   2: 243670.454 ns/op
+# Warmup Iteration   3: 154149.548 ns/op
+# Warmup Iteration   4: 127593.996 ns/op
+# Warmup Iteration   5: 127352.312 ns/op
+Iteration   1: 127243.767 ns/op
+Iteration   2: 126903.061 ns/op
+Iteration   3: 127982.877 ns/op
+Iteration   4: 126860.341 ns/op
+Iteration   5: 127073.311 ns/op
+Iteration   6: 126340.680 ns/op
+Iteration   7: 126680.510 ns/op
+Iteration   8: 126025.759 ns/op
+Iteration   9: 127201.221 ns/op
+Iteration  10: 126978.510 ns/op
+
+# Run progress: 23.70% complete, ETA 01:01:20
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:45:44 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+304150.225 ns/op
+# Warmup Iteration   2: 243779.541 ns/op
+# Warmup Iteration   3: 154995.898 ns/op
+# Warmup Iteration   4: 125270.950 ns/op
+# Warmup Iteration   5: 125811.915 ns/op
+Iteration   1: 125363.115 ns/op
+Iteration   2: 125608.732 ns/op
+Iteration   3: 127389.030 ns/op
+Iteration   4: 127420.095 ns/op
+Iteration   5: 126156.669 ns/op
+Iteration   6: 126181.160 ns/op
+Iteration   7: 124521.279 ns/op
+Iteration   8: 126872.315 ns/op
+Iteration   9: 126760.130 ns/op
+Iteration  10: 123653.932 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  126977.212 ±(99.9%) 851.776 ns/op [Average]
+  (min, avg, max) = (123653.932, 126977.212, 129396.802), stdev = 1274.899
+  CI (99.9%): [126125.435, 127828.988] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 3, eventsPerStream = 500)
+
+# Run progress: 24.44% complete, ETA 00:59:47
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:46:01 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+1342625.828 ns/op
+# Warmup Iteration   2: 1130067.294 ns/op
+# Warmup Iteration   3: 615296.880 ns/op
+# Warmup Iteration   4: 621777.903 ns/op
+# Warmup Iteration   5: 593556.933 ns/op
+Iteration   1: 567026.214 ns/op
+Iteration   2: 563443.075 ns/op
+Iteration   3: 564404.473 ns/op
+Iteration   4: 566715.382 ns/op
+Iteration   5: 568397.857 ns/op
+Iteration   6: 570587.832 ns/op
+Iteration   7: 563455.037 ns/op
+Iteration   8: 574375.351 ns/op
+Iteration   9: 570749.727 ns/op
+Iteration  10: 565326.451 ns/op
+
+# Run progress: 25.19% complete, ETA 00:58:24
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:46:20 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+1272546.611 ns/op
+# Warmup Iteration   2: 1072542.731 ns/op
+# Warmup Iteration   3: 598529.610 ns/op
+# Warmup Iteration   4: 618616.832 ns/op
+# Warmup Iteration   5: 604809.866 ns/op
+Iteration   1: 598478.293 ns/op
+Iteration   2: 600899.695 ns/op
+Iteration   3: 591952.247 ns/op
+Iteration   4: 594733.635 ns/op
+Iteration   5: 594840.657 ns/op
+Iteration   6: 598142.564 ns/op
+Iteration   7: 597414.161 ns/op
+Iteration   8: 596641.718 ns/op
+Iteration   9: 594271.703 ns/op
+Iteration  10: 598487.209 ns/op
+
+# Run progress: 25.93% complete, ETA 00:57:06
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:46:40 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+1416241.139 ns/op
+# Warmup Iteration   2: 1085462.453 ns/op
+# Warmup Iteration   3: 629264.477 ns/op
+# Warmup Iteration   4: 619908.813 ns/op
+# Warmup Iteration   5: 625664.131 ns/op
+Iteration   1: 616001.828 ns/op
+Iteration   2: 603937.884 ns/op
+Iteration   3: 598276.309 ns/op
+Iteration   4: 600859.839 ns/op
+Iteration   5: 604963.351 ns/op
+Iteration   6: 607754.463 ns/op
+Iteration   7: 605441.976 ns/op
+Iteration   8: 599137.769 ns/op
+Iteration   9: 603600.014 ns/op
+Iteration  10: 599015.499 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  589311.073 ±(99.9%) 11004.714 ns/op [Average]
+  (min, avg, max) = (563443.075, 589311.073, 616001.828), stdev = 16471.339
+  CI (99.9%): [578306.359, 600315.788] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 3, eventsPerStream = 1000)
+
+# Run progress: 26.67% complete, ETA 00:55:53
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:47:00 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+2348255.735 ns/op
+# Warmup Iteration   2: 1202390.369 ns/op
+# Warmup Iteration   3: 1192097.495 ns/op
+# Warmup Iteration   4: 1192866.526 ns/op
+# Warmup Iteration   5: 1193837.200 ns/op
+Iteration   1: 1213959.482 ns/op
+Iteration   2: 1200765.548 ns/op
+Iteration   3: 1187686.381 ns/op
+Iteration   4: 1186114.445 ns/op
+Iteration   5: 1194078.470 ns/op
+Iteration   6: 1187490.854 ns/op
+Iteration   7: 1200719.678 ns/op
+Iteration   8: 1182979.891 ns/op
+Iteration   9: 1180566.899 ns/op
+Iteration  10: 1186710.401 ns/op
+
+# Run progress: 27.41% complete, ETA 00:54:45
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:47:22 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+2409649.204 ns/op
+# Warmup Iteration   2: 1264424.149 ns/op
+# Warmup Iteration   3: 1258064.155 ns/op
+# Warmup Iteration   4: 1245651.427 ns/op
+# Warmup Iteration   5: 1258096.859 ns/op
+Iteration   1: 1261712.950 ns/op
+Iteration   2: 1250842.421 ns/op
+Iteration   3: 1232833.104 ns/op
+Iteration   4: 1243915.758 ns/op
+Iteration   5: 1235901.864 ns/op
+Iteration   6: 1234128.426 ns/op
+Iteration   7: 1249727.118 ns/op
+Iteration   8: 1236233.100 ns/op
+Iteration   9: 1240624.551 ns/op
+Iteration  10: 1236212.722 ns/op
+
+# Run progress: 28.15% complete, ETA 00:53:42
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:47:43 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+2465046.774 ns/op
+# Warmup Iteration   2: 1307504.172 ns/op
+# Warmup Iteration   3: 1279347.897 ns/op
+# Warmup Iteration   4: 1307187.472 ns/op
+# Warmup Iteration   5: 1264197.129 ns/op
+Iteration   1: 1292887.120 ns/op
+Iteration   2: 1335416.078 ns/op
+Iteration   3: 1295905.447 ns/op
+Iteration   4: 1303742.740 ns/op
+Iteration   5: 1285111.157 ns/op
+Iteration   6: 1270218.680 ns/op
+Iteration   7: 1241782.176 ns/op
+Iteration   8: 1246435.641 ns/op
+Iteration   9: 1319212.361 ns/op
+Iteration  10: 1246071.273 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  1239332.891 ±(99.9%) 28589.311 ns/op [Average]
+  (min, avg, max) = (1180566.899, 1239332.891, 1335416.078), stdev = 42791.138
+  CI (99.9%): [1210743.580, 1267922.202] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 3, eventsPerStream = 5000)
+
+# Run progress: 28.89% complete, ETA 00:52:42
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:48:11 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+7608027.673 ns/op
+# Warmup Iteration   2: 7169732.306 ns/op
+# Warmup Iteration   3: 7148981.540 ns/op
+# Warmup Iteration   4: 7104004.572 ns/op
+# Warmup Iteration   5: 7087972.244 ns/op
+Iteration   1: 7103134.919 ns/op
+Iteration   2: 7039691.732 ns/op
+Iteration   3: 7032290.406 ns/op
+Iteration   4: 7044653.897 ns/op
+Iteration   5: 7024421.537 ns/op
+Iteration   6: 7093798.127 ns/op
+Iteration   7: 7017720.165 ns/op
+Iteration   8: 7006463.421 ns/op
+Iteration   9: 7074168.903 ns/op
+Iteration  10: 6992880.087 ns/op
+
+# Run progress: 29.63% complete, ETA 00:55:20
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:50:04 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+7370106.201 ns/op
+# Warmup Iteration   2: 6926010.157 ns/op
+# Warmup Iteration   3: 6915070.495 ns/op
+# Warmup Iteration   4: 6876337.077 ns/op
+# Warmup Iteration   5: 6875221.761 ns/op
+Iteration   1: 6856185.166 ns/op
+Iteration   2: 6819891.183 ns/op
+Iteration   3: 6814854.073 ns/op
+Iteration   4: 6828276.155 ns/op
+Iteration   5: 6798785.654 ns/op
+Iteration   6: 6831709.868 ns/op
+Iteration   7: 6834875.244 ns/op
+Iteration   8: 6798830.658 ns/op
+Iteration   9: 6798571.302 ns/op
+Iteration  10: 6828886.220 ns/op
+
+# Run progress: 30.37% complete, ETA 00:57:38
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:51:54 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+7400995.294 ns/op
+# Warmup Iteration   2: 6988999.100 ns/op
+# Warmup Iteration   3: 7002822.413 ns/op
+# Warmup Iteration   4: 6910820.213 ns/op
+# Warmup Iteration   5: 6932144.415 ns/op
+Iteration   1: 6949656.576 ns/op
+Iteration   2: 6929870.762 ns/op
+Iteration   3: 6923291.038 ns/op
+Iteration   4: 6956454.689 ns/op
+Iteration   5: 6931622.583 ns/op
+Iteration   6: 6896430.427 ns/op
+Iteration   7: 6955188.706 ns/op
+Iteration   8: 6957975.257 ns/op
+Iteration   9: 6936823.686 ns/op
+Iteration  10: 6943324.585 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  6934024.234 ±(99.9%) 63850.567 ns/op [Average]
+  (min, avg, max) = (6798571.302, 6934024.234, 7103134.919), stdev = 95568.530
+  CI (99.9%): [6870173.667, 6997874.801] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 3, eventsPerStream = 10000)
+
+# Run progress: 31.11% complete, ETA 00:59:47
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:53:51 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+15209127.128 ns/op
+# Warmup Iteration   2: 14724714.803 ns/op
+# Warmup Iteration   3: 14790507.733 ns/op
+# Warmup Iteration   4: 14757044.213 ns/op
+# Warmup Iteration   5: 14600768.580 ns/op
+Iteration   1: 14627703.169 ns/op
+Iteration   2: 14702329.361 ns/op
+Iteration   3: 14621740.369 ns/op
+Iteration   4: 14564124.810 ns/op
+Iteration   5: 14668149.119 ns/op
+Iteration   6: 14657371.884 ns/op
+Iteration   7: 14621294.451 ns/op
+Iteration   8: 14572326.122 ns/op
+Iteration   9: 14600045.064 ns/op
+Iteration  10: 14599056.716 ns/op
+
+# Run progress: 31.85% complete, ETA 01:06:03
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 6:57:44 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+15512897.577 ns/op
+# Warmup Iteration   2: 15031250.704 ns/op
+# Warmup Iteration   3: 14893588.355 ns/op
+# Warmup Iteration   4: 14865957.062 ns/op
+# Warmup Iteration   5: 14739761.974 ns/op
+Iteration   1: 14776988.663 ns/op
+Iteration   2: 14814642.426 ns/op
+Iteration   3: 14766857.494 ns/op
+Iteration   4: 14769430.669 ns/op
+Iteration   5: 14976797.175 ns/op
+Iteration   6: 14795433.861 ns/op
+Iteration   7: 14924955.781 ns/op
+Iteration   8: 14878423.670 ns/op
+Iteration   9: 15010535.935 ns/op
+Iteration  10: 15070117.644 ns/op
+
+# Run progress: 32.59% complete, ETA 01:11:59
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:01:40 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+15720520.117 ns/op
+# Warmup Iteration   2: 15138431.178 ns/op
+# Warmup Iteration   3: 15230812.667 ns/op
+# Warmup Iteration   4: 15334176.398 ns/op
+# Warmup Iteration   5: 15321696.044 ns/op
+Iteration   1: 15253037.539 ns/op
+Iteration   2: 15314964.224 ns/op
+Iteration   3: 15280290.067 ns/op
+Iteration   4: 15087357.479 ns/op
+Iteration   5: 15085700.761 ns/op
+Iteration   6: 15184848.186 ns/op
+Iteration   7: 15184469.910 ns/op
+Iteration   8: 15066120.452 ns/op
+Iteration   9: 14962745.851 ns/op
+Iteration  10: 15196069.122 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  14887797.599 ±(99.9%) 161082.864 ns/op [Average]
+  (min, avg, max) = (14564124.810, 14887797.599, 15314964.224), stdev = 241101.266
+  CI (99.9%): [14726714.735, 15048880.463] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 9, eventsPerStream = 100)
+
+# Run progress: 33.33% complete, ETA 01:17:38
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:05:29 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+541165.684 ns/op
+# Warmup Iteration   2: 428940.690 ns/op
+# Warmup Iteration   3: 211885.363 ns/op
+# Warmup Iteration   4: 212512.363 ns/op
+# Warmup Iteration   5: 206949.159 ns/op
+Iteration   1: 205770.537 ns/op
+Iteration   2: 206122.783 ns/op
+Iteration   3: 205461.673 ns/op
+Iteration   4: 206545.604 ns/op
+Iteration   5: 204245.080 ns/op
+Iteration   6: 204875.717 ns/op
+Iteration   7: 205896.289 ns/op
+Iteration   8: 207245.401 ns/op
+Iteration   9: 205530.541 ns/op
+Iteration  10: 204766.121 ns/op
+
+# Run progress: 34.07% complete, ETA 01:15:38
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:05:46 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+562518.728 ns/op
+# Warmup Iteration   2: 452719.470 ns/op
+# Warmup Iteration   3: 223853.342 ns/op
+# Warmup Iteration   4: 232606.773 ns/op
+# Warmup Iteration   5: 223468.391 ns/op
+Iteration   1: 225636.775 ns/op
+Iteration   2: 224635.264 ns/op
+Iteration   3: 222673.218 ns/op
+Iteration   4: 224074.305 ns/op
+Iteration   5: 224506.713 ns/op
+Iteration   6: 225039.734 ns/op
+Iteration   7: 224437.827 ns/op
+Iteration   8: 222869.074 ns/op
+Iteration   9: 222827.486 ns/op
+Iteration  10: 240026.622 ns/op
+
+# Run progress: 34.81% complete, ETA 01:13:46
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:06:04 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=100, T4 distance=1, total=100000, AccountBlocked=3624 (3.6240%), AccountContactDetailsChanged=13127 (13.1270%), AccountHolderFirstNameChanged=7000 (7.0000%), AccountHolderLastNameChanged=7000 (7.0000%), AccountOpened=1000 (1.0000%), AccountUnblocked=3228 (3.2280%), MoneyDeposited=45795 (45.7950%), MoneyWithdrawn=19226 (19.2260%)
+582401.762 ns/op
+# Warmup Iteration   2: 467194.067 ns/op
+# Warmup Iteration   3: 236099.072 ns/op
+# Warmup Iteration   4: 232286.915 ns/op
+# Warmup Iteration   5: 227245.445 ns/op
+Iteration   1: 228581.192 ns/op
+Iteration   2: 219233.641 ns/op
+Iteration   3: 219044.817 ns/op
+Iteration   4: 222877.647 ns/op
+Iteration   5: 219894.809 ns/op
+Iteration   6: 220877.554 ns/op
+Iteration   7: 220332.668 ns/op
+Iteration   8: 221513.476 ns/op
+Iteration   9: 224655.523 ns/op
+Iteration  10: 232379.663 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  218085.925 ±(99.9%) 6539.968 ns/op [Average]
+  (min, avg, max) = (204245.080, 218085.925, 240026.622), stdev = 9788.717
+  CI (99.9%): [211545.957, 224625.893] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 9, eventsPerStream = 500)
+
+# Run progress: 35.56% complete, ETA 01:11:58
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:06:23 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+2332205.395 ns/op
+# Warmup Iteration   2: 1104712.197 ns/op
+# Warmup Iteration   3: 1061276.662 ns/op
+# Warmup Iteration   4: 1091458.702 ns/op
+# Warmup Iteration   5: 1069412.936 ns/op
+Iteration   1: 1091648.357 ns/op
+Iteration   2: 1087472.381 ns/op
+Iteration   3: 1052136.258 ns/op
+Iteration   4: 1042975.292 ns/op
+Iteration   5: 1053613.421 ns/op
+Iteration   6: 1044871.550 ns/op
+Iteration   7: 1049204.967 ns/op
+Iteration   8: 1031651.490 ns/op
+Iteration   9: 1061193.990 ns/op
+Iteration  10: 1033828.402 ns/op
+
+# Run progress: 36.30% complete, ETA 01:10:14
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:06:42 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+2193410.873 ns/op
+# Warmup Iteration   2: 1097315.770 ns/op
+# Warmup Iteration   3: 1093142.599 ns/op
+# Warmup Iteration   4: 1105887.382 ns/op
+# Warmup Iteration   5: 1094965.029 ns/op
+Iteration   1: 1090836.007 ns/op
+Iteration   2: 1092807.584 ns/op
+Iteration   3: 1090565.501 ns/op
+Iteration   4: 1093992.136 ns/op
+Iteration   5: 1088386.750 ns/op
+Iteration   6: 1086988.429 ns/op
+Iteration   7: 1082987.823 ns/op
+Iteration   8: 1082771.850 ns/op
+Iteration   9: 1078888.306 ns/op
+Iteration  10: 1089152.357 ns/op
+
+# Run progress: 37.04% complete, ETA 01:08:34
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:07:01 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=500, T4 distance=1, total=500000, AccountBlocked=16688 (3.3376%), AccountContactDetailsChanged=66301 (13.2602%), AccountHolderFirstNameChanged=35000 (7.0000%), AccountHolderLastNameChanged=35000 (7.0000%), AccountOpened=1000 (0.2000%), AccountUnblocked=16307 (3.2614%), MoneyDeposited=231227 (46.2454%), MoneyWithdrawn=98477 (19.6954%)
+2206381.136 ns/op
+# Warmup Iteration   2: 1058042.464 ns/op
+# Warmup Iteration   3: 1067299.379 ns/op
+# Warmup Iteration   4: 1063335.821 ns/op
+# Warmup Iteration   5: 1056956.679 ns/op
+Iteration   1: 1055266.375 ns/op
+Iteration   2: 1058346.716 ns/op
+Iteration   3: 1054921.398 ns/op
+Iteration   4: 1051327.255 ns/op
+Iteration   5: 1048287.184 ns/op
+Iteration   6: 1051581.718 ns/op
+Iteration   7: 1044400.347 ns/op
+Iteration   8: 1048718.966 ns/op
+Iteration   9: 1046835.762 ns/op
+Iteration  10: 1047908.902 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  1064452.249 ±(99.9%) 13769.918 ns/op [Average]
+  (min, avg, max) = (1031651.490, 1064452.249, 1093992.136), stdev = 20610.167
+  CI (99.9%): [1050682.331, 1078222.167] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 9, eventsPerStream = 1000)
+
+# Run progress: 37.78% complete, ETA 01:06:57
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:07:20 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+3649556.438 ns/op
+# Warmup Iteration   2: 2505369.471 ns/op
+# Warmup Iteration   3: 2491251.342 ns/op
+# Warmup Iteration   4: 2458791.389 ns/op
+# Warmup Iteration   5: 2466376.608 ns/op
+Iteration   1: 2516963.478 ns/op
+Iteration   2: 2481849.756 ns/op
+Iteration   3: 2512257.340 ns/op
+Iteration   4: 2466007.205 ns/op
+Iteration   5: 2464429.288 ns/op
+Iteration   6: 2466409.415 ns/op
+Iteration   7: 2464502.009 ns/op
+Iteration   8: 2470971.860 ns/op
+Iteration   9: 2464645.268 ns/op
+Iteration  10: 2470702.266 ns/op
+
+# Run progress: 38.52% complete, ETA 01:05:58
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:08:01 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+3631065.178 ns/op
+# Warmup Iteration   2: 2460340.685 ns/op
+# Warmup Iteration   3: 2433208.048 ns/op
+# Warmup Iteration   4: 2469942.610 ns/op
+# Warmup Iteration   5: 2426887.462 ns/op
+Iteration   1: 2445502.196 ns/op
+Iteration   2: 2411918.666 ns/op
+Iteration   3: 2408041.967 ns/op
+Iteration   4: 2431214.204 ns/op
+Iteration   5: 2414256.366 ns/op
+Iteration   6: 2429832.083 ns/op
+Iteration   7: 2422022.430 ns/op
+Iteration   8: 2386187.549 ns/op
+Iteration   9: 2399896.275 ns/op
+Iteration  10: 2415568.898 ns/op
+
+# Run progress: 39.26% complete, ETA 01:04:57
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:08:41 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=1000, T4 distance=1, total=1000000, AccountBlocked=33276 (3.3276%), AccountContactDetailsChanged=131869 (13.1869%), AccountHolderFirstNameChanged=71000 (7.1000%), AccountHolderLastNameChanged=71000 (7.1000%), AccountOpened=1000 (0.1000%), AccountUnblocked=32908 (3.2908%), MoneyDeposited=461713 (46.1713%), MoneyWithdrawn=197234 (19.7234%)
+3496263.407 ns/op
+# Warmup Iteration   2: 2339678.586 ns/op
+# Warmup Iteration   3: 2331458.220 ns/op
+# Warmup Iteration   4: 2380558.360 ns/op
+# Warmup Iteration   5: 2328928.053 ns/op
+Iteration   1: 2325885.410 ns/op
+Iteration   2: 2343869.938 ns/op
+Iteration   3: 2329145.332 ns/op
+Iteration   4: 2309843.666 ns/op
+Iteration   5: 2320684.986 ns/op
+Iteration   6: 2311988.334 ns/op
+Iteration   7: 2327195.878 ns/op
+Iteration   8: 2307359.423 ns/op
+Iteration   9: 2290296.180 ns/op
+Iteration  10: 2347830.184 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  2405242.595 ±(99.9%) 45276.559 ns/op [Average]
+  (min, avg, max) = (2290296.180, 2405242.595, 2516963.478), stdev = 67767.827
+  CI (99.9%): [2359966.036, 2450519.154] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 9, eventsPerStream = 5000)
+
+# Run progress: 40.00% complete, ETA 01:03:56
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:09:24 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+14559908.927 ns/op
+# Warmup Iteration   2: 13996388.031 ns/op
+# Warmup Iteration   3: 13883864.909 ns/op
+# Warmup Iteration   4: 13859900.423 ns/op
+# Warmup Iteration   5: 13854531.219 ns/op
+Iteration   1: 13854158.998 ns/op
+Iteration   2: 13874352.332 ns/op
+Iteration   3: 13901188.178 ns/op
+Iteration   4: 13869654.408 ns/op
+Iteration   5: 13810192.076 ns/op
+Iteration   6: 13776757.107 ns/op
+Iteration   7: 13815118.942 ns/op
+Iteration   8: 13852674.026 ns/op
+Iteration   9: 13804517.660 ns/op
+Iteration  10: 13751710.097 ns/op
+
+# Run progress: 40.74% complete, ETA 01:07:13
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:12:59 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+14119025.362 ns/op
+# Warmup Iteration   2: 13219589.478 ns/op
+# Warmup Iteration   3: 13197308.222 ns/op
+# Warmup Iteration   4: 13130230.592 ns/op
+# Warmup Iteration   5: 13287725.752 ns/op
+Iteration   1: 13204267.927 ns/op
+Iteration   2: 13292140.961 ns/op
+Iteration   3: 13199562.707 ns/op
+Iteration   4: 13241076.761 ns/op
+Iteration   5: 13143008.489 ns/op
+Iteration   6: 13180299.443 ns/op
+Iteration   7: 13225217.936 ns/op
+Iteration   8: 13163857.120 ns/op
+Iteration   9: 13107068.125 ns/op
+Iteration  10: 13121446.843 ns/op
+
+# Run progress: 41.48% complete, ETA 01:10:01
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:16:24 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=5000, T4 distance=1, total=5000000, AccountBlocked=165431 (3.3086%), AccountContactDetailsChanged=660692 (13.2138%), AccountHolderFirstNameChanged=353000 (7.0600%), AccountHolderLastNameChanged=353000 (7.0600%), AccountOpened=1000 (0.0200%), AccountUnblocked=165053 (3.3011%), MoneyDeposited=2311949 (46.2390%), MoneyWithdrawn=989875 (19.7975%)
+14998438.349 ns/op
+# Warmup Iteration   2: 13870659.245 ns/op
+# Warmup Iteration   3: 13884564.170 ns/op
+# Warmup Iteration   4: 13873141.014 ns/op
+# Warmup Iteration   5: 13937159.104 ns/op
+Iteration   1: 13947535.741 ns/op
+Iteration   2: 13894750.296 ns/op
+Iteration   3: 13951836.223 ns/op
+Iteration   4: 13912450.406 ns/op
+Iteration   5: 13922115.900 ns/op
+Iteration   6: 13915834.911 ns/op
+Iteration   7: 13830491.188 ns/op
+Iteration   8: 13880074.626 ns/op
+Iteration   9: 13861076.476 ns/op
+Iteration  10: 13803457.535 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  13636929.781 ±(99.9%) 218956.998 ns/op [Average]
+  (min, avg, max) = (13107068.125, 13636929.781, 13951836.223), stdev = 327724.551
+  CI (99.9%): [13417972.783, 13855886.779] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample
+# Parameters: (chainDepth = 9, eventsPerStream = 10000)
+
+# Run progress: 42.22% complete, ETA 01:12:51
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:20:06 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+30305228.873 ns/op
+# Warmup Iteration   2: 29883801.714 ns/op
+# Warmup Iteration   3: 31010833.823 ns/op
+# Warmup Iteration   4: 31309561.082 ns/op
+# Warmup Iteration   5: 30967709.222 ns/op
+Iteration   1: 30982953.259 ns/op
+Iteration   2: 30842227.373 ns/op
+Iteration   3: 29940351.879 ns/op
+Iteration   4: 29452736.789 ns/op
+Iteration   5: 29247056.003 ns/op
+Iteration   6: 28802303.496 ns/op
+Iteration   7: 28551079.580 ns/op
+Iteration   8: 28968125.203 ns/op
+Iteration   9: 28639760.140 ns/op
+Iteration  10: 28708178.612 ns/op
+
+# Run progress: 42.96% complete, ETA 01:20:51
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:27:45 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+30768648.798 ns/op
+# Warmup Iteration   2: 30499270.833 ns/op
+# Warmup Iteration   3: 30674116.338 ns/op
+# Warmup Iteration   4: 30462124.021 ns/op
+# Warmup Iteration   5: 30809433.150 ns/op
+Iteration   1: 30917303.460 ns/op
+Iteration   2: 30652606.636 ns/op
+Iteration   3: 30677981.928 ns/op
+Iteration   4: 30519420.131 ns/op
+Iteration   5: 30680952.368 ns/op
+Iteration   6: 30661498.207 ns/op
+Iteration   7: 30695336.071 ns/op
+Iteration   8: 30884889.118 ns/op
+Iteration   9: 30848246.237 ns/op
+Iteration  10: 30765859.193 ns/op
+
+# Run progress: 43.70% complete, ETA 01:28:35
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:35:38 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1000, events/stream=10000, T4 distance=1, total=10000000, AccountBlocked=329836 (3.2984%), AccountContactDetailsChanged=1321396 (13.2140%), AccountHolderFirstNameChanged=707000 (7.0700%), AccountHolderLastNameChanged=707000 (7.0700%), AccountOpened=1000 (0.0100%), AccountUnblocked=329463 (3.2946%), MoneyDeposited=4623590 (46.2359%), MoneyWithdrawn=1980715 (19.8072%)
+32024943.857 ns/op
+# Warmup Iteration   2: 31596049.014 ns/op
+# Warmup Iteration   3: 31323471.904 ns/op
+# Warmup Iteration   4: 31187372.468 ns/op
+# Warmup Iteration   5: 31153928.636 ns/op
+Iteration   1: 31053785.102 ns/op
+Iteration   2: 31162726.894 ns/op
+Iteration   3: 31372856.988 ns/op
+Iteration   4: 31433144.691 ns/op
+Iteration   5: 31244790.230 ns/op
+Iteration   6: 31313546.652 ns/op
+Iteration   7: 31875163.202 ns/op
+Iteration   8: 31509696.314 ns/op
+Iteration   9: 31432319.224 ns/op
+Iteration  10: 31430912.449 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.reconstructSample":
+  30508926.914 ±(99.9%) 655719.215 ns/op [Average]
+  (min, avg, max) = (28551079.580, 30508926.914, 31875163.202), stdev = 981449.727
+  CI (99.9%): [29853207.699, 31164646.130] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 0, eventsPerStream = 100)
+
+# Run progress: 44.44% complete, ETA 01:36:02
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:43:30 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+1.814 ns/op
+# Warmup Iteration   2: 1.795 ns/op
+# Warmup Iteration   3: 2.004 ns/op
+# Warmup Iteration   4: 2.024 ns/op
+# Warmup Iteration   5: 2.003 ns/op
+Iteration   1: 2.004 ns/op
+Iteration   2: 2.012 ns/op
+Iteration   3: 2.010 ns/op
+Iteration   4: 2.019 ns/op
+Iteration   5: 2.031 ns/op
+Iteration   6: 2.011 ns/op
+Iteration   7: 1.994 ns/op
+Iteration   8: 2.031 ns/op
+Iteration   9: 2.011 ns/op
+Iteration  10: 1.999 ns/op
+
+# Run progress: 45.19% complete, ETA 01:33:31
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:43:45 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+1.887 ns/op
+# Warmup Iteration   2: 1.800 ns/op
+# Warmup Iteration   3: 2.000 ns/op
+# Warmup Iteration   4: 1.981 ns/op
+# Warmup Iteration   5: 1.933 ns/op
+Iteration   1: 2.008 ns/op
+Iteration   2: 2.020 ns/op
+Iteration   3: 1.982 ns/op
+Iteration   4: 1.991 ns/op
+Iteration   5: 1.958 ns/op
+Iteration   6: 1.997 ns/op
+Iteration   7: 2.006 ns/op
+Iteration   8: 2.011 ns/op
+Iteration   9: 1.996 ns/op
+Iteration  10: 1.980 ns/op
+
+# Run progress: 45.93% complete, ETA 01:31:04
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:44:01 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+1.808 ns/op
+# Warmup Iteration   2: 1.852 ns/op
+# Warmup Iteration   3: 2.084 ns/op
+# Warmup Iteration   4: 2.086 ns/op
+# Warmup Iteration   5: 2.087 ns/op
+Iteration   1: 2.083 ns/op
+Iteration   2: 2.080 ns/op
+Iteration   3: 2.079 ns/op
+Iteration   4: 2.073 ns/op
+Iteration   5: 2.080 ns/op
+Iteration   6: 2.076 ns/op
+Iteration   7: 2.073 ns/op
+Iteration   8: 2.081 ns/op
+Iteration   9: 2.081 ns/op
+Iteration  10: 2.080 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  2.029 ±(99.9%) 0.026 ns/op [Average]
+  (min, avg, max) = (1.958, 2.029, 2.083), stdev = 0.039
+  CI (99.9%): [2.003, 2.054] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 0, eventsPerStream = 500)
+
+# Run progress: 46.67% complete, ETA 01:28:41
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:44:16 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+1.809 ns/op
+# Warmup Iteration   2: 1.839 ns/op
+# Warmup Iteration   3: 1.982 ns/op
+# Warmup Iteration   4: 2.011 ns/op
+# Warmup Iteration   5: 2.020 ns/op
+Iteration   1: 1.978 ns/op
+Iteration   2: 2.029 ns/op
+Iteration   3: 2.037 ns/op
+Iteration   4: 2.034 ns/op
+Iteration   5: 2.040 ns/op
+Iteration   6: 2.080 ns/op
+Iteration   7: 2.027 ns/op
+Iteration   8: 2.018 ns/op
+Iteration   9: 1.985 ns/op
+Iteration  10: 1.981 ns/op
+
+# Run progress: 47.41% complete, ETA 01:26:22
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:44:32 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+1.837 ns/op
+# Warmup Iteration   2: 1.808 ns/op
+# Warmup Iteration   3: 2.080 ns/op
+# Warmup Iteration   4: 2.083 ns/op
+# Warmup Iteration   5: 2.080 ns/op
+Iteration   1: 2.078 ns/op
+Iteration   2: 2.081 ns/op
+Iteration   3: 2.078 ns/op
+Iteration   4: 2.080 ns/op
+Iteration   5: 2.077 ns/op
+Iteration   6: 2.080 ns/op
+Iteration   7: 2.078 ns/op
+Iteration   8: 2.080 ns/op
+Iteration   9: 2.081 ns/op
+Iteration  10: 2.086 ns/op
+
+# Run progress: 48.15% complete, ETA 01:24:07
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:44:47 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+1.807 ns/op
+# Warmup Iteration   2: 1.799 ns/op
+# Warmup Iteration   3: 1.956 ns/op
+# Warmup Iteration   4: 1.961 ns/op
+# Warmup Iteration   5: 1.963 ns/op
+Iteration   1: 1.957 ns/op
+Iteration   2: 1.989 ns/op
+Iteration   3: 1.969 ns/op
+Iteration   4: 1.961 ns/op
+Iteration   5: 1.978 ns/op
+Iteration   6: 1.980 ns/op
+Iteration   7: 1.963 ns/op
+Iteration   8: 2.004 ns/op
+Iteration   9: 1.895 ns/op
+Iteration  10: 2.008 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  2.024 ±(99.9%) 0.035 ns/op [Average]
+  (min, avg, max) = (1.895, 2.024, 2.086), stdev = 0.052
+  CI (99.9%): [1.989, 2.059] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 0, eventsPerStream = 1000)
+
+# Run progress: 48.89% complete, ETA 01:21:56
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:45:02 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+1.875 ns/op
+# Warmup Iteration   2: 1.837 ns/op
+# Warmup Iteration   3: 2.039 ns/op
+# Warmup Iteration   4: 2.091 ns/op
+# Warmup Iteration   5: 2.054 ns/op
+Iteration   1: 2.077 ns/op
+Iteration   2: 2.080 ns/op
+Iteration   3: 1.874 ns/op
+Iteration   4: 2.075 ns/op
+Iteration   5: 2.079 ns/op
+Iteration   6: 2.077 ns/op
+Iteration   7: 2.083 ns/op
+Iteration   8: 2.076 ns/op
+Iteration   9: 2.083 ns/op
+Iteration  10: 2.076 ns/op
+
+# Run progress: 49.63% complete, ETA 01:19:48
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:45:18 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+1.816 ns/op
+# Warmup Iteration   2: 1.850 ns/op
+# Warmup Iteration   3: 1.948 ns/op
+# Warmup Iteration   4: 2.036 ns/op
+# Warmup Iteration   5: 2.051 ns/op
+Iteration   1: 2.031 ns/op
+Iteration   2: 1.934 ns/op
+Iteration   3: 2.018 ns/op
+Iteration   4: 1.989 ns/op
+Iteration   5: 1.940 ns/op
+Iteration   6: 1.998 ns/op
+Iteration   7: 2.045 ns/op
+Iteration   8: 2.015 ns/op
+Iteration   9: 2.002 ns/op
+Iteration  10: 2.018 ns/op
+
+# Run progress: 50.37% complete, ETA 01:17:44
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:45:33 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+1.816 ns/op
+# Warmup Iteration   2: 1.791 ns/op
+# Warmup Iteration   3: 2.013 ns/op
+# Warmup Iteration   4: 2.028 ns/op
+# Warmup Iteration   5: 2.038 ns/op
+Iteration   1: 2.043 ns/op
+Iteration   2: 1.983 ns/op
+Iteration   3: 2.027 ns/op
+Iteration   4: 2.023 ns/op
+Iteration   5: 2.020 ns/op
+Iteration   6: 1.926 ns/op
+Iteration   7: 2.021 ns/op
+Iteration   8: 2.030 ns/op
+Iteration   9: 2.030 ns/op
+Iteration  10: 2.018 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  2.023 ±(99.9%) 0.035 ns/op [Average]
+  (min, avg, max) = (1.874, 2.023, 2.083), stdev = 0.052
+  CI (99.9%): [1.988, 2.058] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 0, eventsPerStream = 5000)
+
+# Run progress: 51.11% complete, ETA 01:15:42
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:45:49 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+1.807 ns/op
+# Warmup Iteration   2: 1.801 ns/op
+# Warmup Iteration   3: 2.021 ns/op
+# Warmup Iteration   4: 1.999 ns/op
+# Warmup Iteration   5: 1.996 ns/op
+Iteration   1: 2.010 ns/op
+Iteration   2: 2.026 ns/op
+Iteration   3: 2.029 ns/op
+Iteration   4: 1.978 ns/op
+Iteration   5: 2.025 ns/op
+Iteration   6: 2.006 ns/op
+Iteration   7: 2.012 ns/op
+Iteration   8: 2.007 ns/op
+Iteration   9: 2.079 ns/op
+Iteration  10: 2.030 ns/op
+
+# Run progress: 51.85% complete, ETA 01:13:44
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:46:05 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+1.810 ns/op
+# Warmup Iteration   2: 1.795 ns/op
+# Warmup Iteration   3: 2.080 ns/op
+# Warmup Iteration   4: 2.083 ns/op
+# Warmup Iteration   5: 2.074 ns/op
+Iteration   1: 2.075 ns/op
+Iteration   2: 2.076 ns/op
+Iteration   3: 2.081 ns/op
+Iteration   4: 2.080 ns/op
+Iteration   5: 2.080 ns/op
+Iteration   6: 2.085 ns/op
+Iteration   7: 2.081 ns/op
+Iteration   8: 2.081 ns/op
+Iteration   9: 2.081 ns/op
+Iteration  10: 2.082 ns/op
+
+# Run progress: 52.59% complete, ETA 01:11:49
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:46:20 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+1.807 ns/op
+# Warmup Iteration   2: 1.868 ns/op
+# Warmup Iteration   3: 1.928 ns/op
+# Warmup Iteration   4: 2.005 ns/op
+# Warmup Iteration   5: 2.002 ns/op
+Iteration   1: 2.037 ns/op
+Iteration   2: 2.048 ns/op
+Iteration   3: 1.967 ns/op
+Iteration   4: 2.058 ns/op
+Iteration   5: 2.018 ns/op
+Iteration   6: 2.001 ns/op
+Iteration   7: 1.970 ns/op
+Iteration   8: 2.001 ns/op
+Iteration   9: 1.993 ns/op
+Iteration  10: 2.042 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  2.038 ±(99.9%) 0.026 ns/op [Average]
+  (min, avg, max) = (1.967, 2.038, 2.085), stdev = 0.038
+  CI (99.9%): [2.012, 2.064] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 0, eventsPerStream = 10000)
+
+# Run progress: 53.33% complete, ETA 01:09:56
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:46:36 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+1.903 ns/op
+# Warmup Iteration   2: 1.799 ns/op
+# Warmup Iteration   3: 2.031 ns/op
+# Warmup Iteration   4: 1.920 ns/op
+# Warmup Iteration   5: 2.013 ns/op
+Iteration   1: 2.013 ns/op
+Iteration   2: 2.018 ns/op
+Iteration   3: 1.984 ns/op
+Iteration   4: 2.000 ns/op
+Iteration   5: 2.037 ns/op
+Iteration   6: 2.010 ns/op
+Iteration   7: 2.054 ns/op
+Iteration   8: 2.027 ns/op
+Iteration   9: 2.030 ns/op
+Iteration  10: 1.998 ns/op
+
+# Run progress: 54.07% complete, ETA 01:08:06
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:46:51 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+1.926 ns/op
+# Warmup Iteration   2: 1.798 ns/op
+# Warmup Iteration   3: 2.020 ns/op
+# Warmup Iteration   4: 1.992 ns/op
+# Warmup Iteration   5: 1.988 ns/op
+Iteration   1: 1.946 ns/op
+Iteration   2: 2.003 ns/op
+Iteration   3: 2.025 ns/op
+Iteration   4: 2.018 ns/op
+Iteration   5: 2.016 ns/op
+Iteration   6: 2.006 ns/op
+Iteration   7: 1.995 ns/op
+Iteration   8: 1.997 ns/op
+Iteration   9: 1.972 ns/op
+Iteration  10: 2.018 ns/op
+
+# Run progress: 54.81% complete, ETA 01:06:19
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:47:07 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+1.951 ns/op
+# Warmup Iteration   2: 1.851 ns/op
+# Warmup Iteration   3: 2.082 ns/op
+# Warmup Iteration   4: 2.085 ns/op
+# Warmup Iteration   5: 2.083 ns/op
+Iteration   1: 2.080 ns/op
+Iteration   2: 2.082 ns/op
+Iteration   3: 2.081 ns/op
+Iteration   4: 2.085 ns/op
+Iteration   5: 2.083 ns/op
+Iteration   6: 2.080 ns/op
+Iteration   7: 2.079 ns/op
+Iteration   8: 2.078 ns/op
+Iteration   9: 2.078 ns/op
+Iteration  10: 2.081 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  2.032 ±(99.9%) 0.027 ns/op [Average]
+  (min, avg, max) = (1.946, 2.032, 2.085), stdev = 0.040
+  CI (99.9%): [2.006, 2.059] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 1, eventsPerStream = 100)
+
+# Run progress: 55.56% complete, ETA 01:04:34
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:47:22 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+16984.378 ns/op
+# Warmup Iteration   2: 12391.193 ns/op
+# Warmup Iteration   3: 8080.887 ns/op
+# Warmup Iteration   4: 8008.525 ns/op
+# Warmup Iteration   5: 7930.034 ns/op
+Iteration   1: 7980.574 ns/op
+Iteration   2: 7964.549 ns/op
+Iteration   3: 7941.543 ns/op
+Iteration   4: 7980.482 ns/op
+Iteration   5: 7981.393 ns/op
+Iteration   6: 7975.987 ns/op
+Iteration   7: 7982.093 ns/op
+Iteration   8: 7985.573 ns/op
+Iteration   9: 7982.014 ns/op
+Iteration  10: 7977.968 ns/op
+
+# Run progress: 56.30% complete, ETA 01:02:51
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:47:38 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+16820.673 ns/op
+# Warmup Iteration   2: 12088.833 ns/op
+# Warmup Iteration   3: 8042.102 ns/op
+# Warmup Iteration   4: 7910.774 ns/op
+# Warmup Iteration   5: 7946.969 ns/op
+Iteration   1: 7879.650 ns/op
+Iteration   2: 7901.665 ns/op
+Iteration   3: 7994.744 ns/op
+Iteration   4: 7932.223 ns/op
+Iteration   5: 7887.270 ns/op
+Iteration   6: 7872.842 ns/op
+Iteration   7: 7856.582 ns/op
+Iteration   8: 7918.231 ns/op
+Iteration   9: 7874.392 ns/op
+Iteration  10: 7903.936 ns/op
+
+# Run progress: 57.04% complete, ETA 01:01:11
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:47:54 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+16990.169 ns/op
+# Warmup Iteration   2: 12476.647 ns/op
+# Warmup Iteration   3: 8073.361 ns/op
+# Warmup Iteration   4: 7910.401 ns/op
+# Warmup Iteration   5: 7931.356 ns/op
+Iteration   1: 7933.198 ns/op
+Iteration   2: 7891.447 ns/op
+Iteration   3: 7868.495 ns/op
+Iteration   4: 7846.630 ns/op
+Iteration   5: 7851.664 ns/op
+Iteration   6: 7853.351 ns/op
+Iteration   7: 7833.875 ns/op
+Iteration   8: 7860.243 ns/op
+Iteration   9: 7833.661 ns/op
+Iteration  10: 7826.553 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  7912.428 ±(99.9%) 37.833 ns/op [Average]
+  (min, avg, max) = (7826.553, 7912.428, 7994.744), stdev = 56.627
+  CI (99.9%): [7874.594, 7950.261] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 1, eventsPerStream = 500)
+
+# Run progress: 57.78% complete, ETA 00:59:33
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:48:09 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+84481.443 ns/op
+# Warmup Iteration   2: 61506.501 ns/op
+# Warmup Iteration   3: 40381.806 ns/op
+# Warmup Iteration   4: 40509.538 ns/op
+# Warmup Iteration   5: 40282.642 ns/op
+Iteration   1: 40596.637 ns/op
+Iteration   2: 40469.467 ns/op
+Iteration   3: 40787.761 ns/op
+Iteration   4: 40336.781 ns/op
+Iteration   5: 40103.705 ns/op
+Iteration   6: 39935.456 ns/op
+Iteration   7: 40073.306 ns/op
+Iteration   8: 40103.588 ns/op
+Iteration   9: 40258.373 ns/op
+Iteration  10: 40091.852 ns/op
+
+# Run progress: 58.52% complete, ETA 00:57:56
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:48:25 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+85816.736 ns/op
+# Warmup Iteration   2: 62461.986 ns/op
+# Warmup Iteration   3: 40378.702 ns/op
+# Warmup Iteration   4: 40310.000 ns/op
+# Warmup Iteration   5: 40349.670 ns/op
+Iteration   1: 40244.269 ns/op
+Iteration   2: 40101.158 ns/op
+Iteration   3: 39811.748 ns/op
+Iteration   4: 40038.357 ns/op
+Iteration   5: 39918.121 ns/op
+Iteration   6: 39976.352 ns/op
+Iteration   7: 39964.356 ns/op
+Iteration   8: 40125.709 ns/op
+Iteration   9: 39945.100 ns/op
+Iteration  10: 39930.664 ns/op
+
+# Run progress: 59.26% complete, ETA 00:56:22
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:48:40 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+86113.293 ns/op
+# Warmup Iteration   2: 62694.461 ns/op
+# Warmup Iteration   3: 40879.348 ns/op
+# Warmup Iteration   4: 40440.829 ns/op
+# Warmup Iteration   5: 40959.260 ns/op
+Iteration   1: 40510.653 ns/op
+Iteration   2: 40896.437 ns/op
+Iteration   3: 40373.581 ns/op
+Iteration   4: 40622.640 ns/op
+Iteration   5: 40299.717 ns/op
+Iteration   6: 40126.768 ns/op
+Iteration   7: 40242.966 ns/op
+Iteration   8: 40379.068 ns/op
+Iteration   9: 40129.187 ns/op
+Iteration  10: 40367.439 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  40225.374 ±(99.9%) 179.088 ns/op [Average]
+  (min, avg, max) = (39811.748, 40225.374, 40896.437), stdev = 268.051
+  CI (99.9%): [40046.286, 40404.462] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 1, eventsPerStream = 1000)
+
+# Run progress: 60.00% complete, ETA 00:54:50
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:48:56 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+174036.171 ns/op
+# Warmup Iteration   2: 125170.526 ns/op
+# Warmup Iteration   3: 80538.063 ns/op
+# Warmup Iteration   4: 79530.152 ns/op
+# Warmup Iteration   5: 79327.868 ns/op
+Iteration   1: 79779.156 ns/op
+Iteration   2: 79314.354 ns/op
+Iteration   3: 80455.169 ns/op
+Iteration   4: 79869.248 ns/op
+Iteration   5: 80077.258 ns/op
+Iteration   6: 79971.679 ns/op
+Iteration   7: 79745.594 ns/op
+Iteration   8: 80543.157 ns/op
+Iteration   9: 79946.214 ns/op
+Iteration  10: 79656.857 ns/op
+
+# Run progress: 60.74% complete, ETA 00:53:20
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:49:11 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+173055.549 ns/op
+# Warmup Iteration   2: 123569.109 ns/op
+# Warmup Iteration   3: 80227.140 ns/op
+# Warmup Iteration   4: 80400.117 ns/op
+# Warmup Iteration   5: 79987.658 ns/op
+Iteration   1: 79527.983 ns/op
+Iteration   2: 78966.756 ns/op
+Iteration   3: 79442.055 ns/op
+Iteration   4: 80024.950 ns/op
+Iteration   5: 79170.018 ns/op
+Iteration   6: 78584.544 ns/op
+Iteration   7: 78749.578 ns/op
+Iteration   8: 78668.977 ns/op
+Iteration   9: 78962.079 ns/op
+Iteration  10: 78994.708 ns/op
+
+# Run progress: 61.48% complete, ETA 00:51:52
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:49:27 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+173430.728 ns/op
+# Warmup Iteration   2: 124050.496 ns/op
+# Warmup Iteration   3: 79543.597 ns/op
+# Warmup Iteration   4: 79735.446 ns/op
+# Warmup Iteration   5: 78895.481 ns/op
+Iteration   1: 79467.635 ns/op
+Iteration   2: 79237.356 ns/op
+Iteration   3: 78785.081 ns/op
+Iteration   4: 80291.396 ns/op
+Iteration   5: 79565.432 ns/op
+Iteration   6: 79651.618 ns/op
+Iteration   7: 78849.803 ns/op
+Iteration   8: 79416.848 ns/op
+Iteration   9: 79427.170 ns/op
+Iteration  10: 79395.455 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  79484.604 ±(99.9%) 352.484 ns/op [Average]
+  (min, avg, max) = (78584.544, 79484.604, 80543.157), stdev = 527.582
+  CI (99.9%): [79132.120, 79837.088] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 1, eventsPerStream = 5000)
+
+# Run progress: 62.22% complete, ETA 00:50:25
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:49:43 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+945035.194 ns/op
+# Warmup Iteration   2: 1171932.334 ns/op
+# Warmup Iteration   3: 475701.302 ns/op
+# Warmup Iteration   4: 459288.604 ns/op
+# Warmup Iteration   5: 451003.091 ns/op
+Iteration   1: 471832.203 ns/op
+Iteration   2: 477803.491 ns/op
+Iteration   3: 461772.798 ns/op
+Iteration   4: 463532.577 ns/op
+Iteration   5: 463494.821 ns/op
+Iteration   6: 444790.614 ns/op
+Iteration   7: 444598.438 ns/op
+Iteration   8: 450436.322 ns/op
+Iteration   9: 448739.271 ns/op
+Iteration  10: 445304.554 ns/op
+
+# Run progress: 62.96% complete, ETA 00:49:00
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:49:58 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+959422.235 ns/op
+# Warmup Iteration   2: 1157433.709 ns/op
+# Warmup Iteration   3: 518182.304 ns/op
+# Warmup Iteration   4: 488851.516 ns/op
+# Warmup Iteration   5: 485224.318 ns/op
+Iteration   1: 481043.778 ns/op
+Iteration   2: 481798.592 ns/op
+Iteration   3: 498576.577 ns/op
+Iteration   4: 498293.233 ns/op
+Iteration   5: 502601.268 ns/op
+Iteration   6: 473716.795 ns/op
+Iteration   7: 473044.340 ns/op
+Iteration   8: 473953.305 ns/op
+Iteration   9: 471009.429 ns/op
+Iteration  10: 471046.007 ns/op
+
+# Run progress: 63.70% complete, ETA 00:47:36
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:50:14 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+935225.806 ns/op
+# Warmup Iteration   2: 1159498.992 ns/op
+# Warmup Iteration   3: 459694.623 ns/op
+# Warmup Iteration   4: 450939.399 ns/op
+# Warmup Iteration   5: 442704.373 ns/op
+Iteration   1: 441530.326 ns/op
+Iteration   2: 451840.189 ns/op
+Iteration   3: 442141.042 ns/op
+Iteration   4: 440625.024 ns/op
+Iteration   5: 447904.137 ns/op
+Iteration   6: 440823.717 ns/op
+Iteration   7: 444555.596 ns/op
+Iteration   8: 442495.648 ns/op
+Iteration   9: 439165.484 ns/op
+Iteration  10: 448956.238 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  461247.527 ±(99.9%) 12738.059 ns/op [Average]
+  (min, avg, max) = (439165.484, 461247.527, 502601.268), stdev = 19065.729
+  CI (99.9%): [448509.468, 473985.587] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 1, eventsPerStream = 10000)
+
+# Run progress: 64.44% complete, ETA 00:46:15
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:50:30 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+2039422.858 ns/op
+# Warmup Iteration   2: 2301601.239 ns/op
+# Warmup Iteration   3: 1050079.408 ns/op
+# Warmup Iteration   4: 1014687.057 ns/op
+# Warmup Iteration   5: 1011548.428 ns/op
+Iteration   1: 1007025.254 ns/op
+Iteration   2: 979103.781 ns/op
+Iteration   3: 1035694.477 ns/op
+Iteration   4: 1082138.840 ns/op
+Iteration   5: 1021078.416 ns/op
+Iteration   6: 966376.485 ns/op
+Iteration   7: 955872.675 ns/op
+Iteration   8: 954562.080 ns/op
+Iteration   9: 980074.295 ns/op
+Iteration  10: 973603.641 ns/op
+
+# Run progress: 65.19% complete, ETA 00:44:54
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:50:45 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+2108184.975 ns/op
+# Warmup Iteration   2: 2366063.754 ns/op
+# Warmup Iteration   3: 1117042.627 ns/op
+# Warmup Iteration   4: 1012856.822 ns/op
+# Warmup Iteration   5: 1039405.724 ns/op
+Iteration   1: 1066967.710 ns/op
+Iteration   2: 1026190.579 ns/op
+Iteration   3: 1042422.589 ns/op
+Iteration   4: 1071220.630 ns/op
+Iteration   5: 1078756.367 ns/op
+Iteration   6: 1062893.107 ns/op
+Iteration   7: 1008600.140 ns/op
+Iteration   8: 1017913.008 ns/op
+Iteration   9: 997254.969 ns/op
+Iteration  10: 1009892.762 ns/op
+
+# Run progress: 65.93% complete, ETA 00:43:36
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:51:01 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+2080389.407 ns/op
+# Warmup Iteration   2: 2302276.322 ns/op
+# Warmup Iteration   3: 1052980.336 ns/op
+# Warmup Iteration   4: 983149.616 ns/op
+# Warmup Iteration   5: 1036874.015 ns/op
+Iteration   1: 1007270.624 ns/op
+Iteration   2: 1022443.616 ns/op
+Iteration   3: 1011190.956 ns/op
+Iteration   4: 991626.138 ns/op
+Iteration   5: 994767.105 ns/op
+Iteration   6: 987463.451 ns/op
+Iteration   7: 967280.196 ns/op
+Iteration   8: 975364.737 ns/op
+Iteration   9: 961105.725 ns/op
+Iteration  10: 961060.695 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  1007240.502 ±(99.9%) 25413.328 ns/op [Average]
+  (min, avg, max) = (954562.080, 1007240.502, 1082138.840), stdev = 38037.475
+  CI (99.9%): [981827.174, 1032653.829] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 3, eventsPerStream = 100)
+
+# Run progress: 66.67% complete, ETA 00:42:18
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:51:17 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+60439.117 ns/op
+# Warmup Iteration   2: 46521.407 ns/op
+# Warmup Iteration   3: 29463.442 ns/op
+# Warmup Iteration   4: 29304.684 ns/op
+# Warmup Iteration   5: 29519.939 ns/op
+Iteration   1: 29688.408 ns/op
+Iteration   2: 29528.672 ns/op
+Iteration   3: 29509.999 ns/op
+Iteration   4: 29554.231 ns/op
+Iteration   5: 29431.060 ns/op
+Iteration   6: 29290.923 ns/op
+Iteration   7: 29338.034 ns/op
+Iteration   8: 29432.332 ns/op
+Iteration   9: 29185.977 ns/op
+Iteration  10: 29242.060 ns/op
+
+# Run progress: 67.41% complete, ETA 00:41:02
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:51:32 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+60330.381 ns/op
+# Warmup Iteration   2: 47136.329 ns/op
+# Warmup Iteration   3: 29822.543 ns/op
+# Warmup Iteration   4: 29995.406 ns/op
+# Warmup Iteration   5: 29753.428 ns/op
+Iteration   1: 30065.067 ns/op
+Iteration   2: 30513.110 ns/op
+Iteration   3: 30318.667 ns/op
+Iteration   4: 30243.716 ns/op
+Iteration   5: 30155.796 ns/op
+Iteration   6: 30102.424 ns/op
+Iteration   7: 30041.749 ns/op
+Iteration   8: 29964.889 ns/op
+Iteration   9: 30315.204 ns/op
+Iteration  10: 30131.473 ns/op
+
+# Run progress: 68.15% complete, ETA 00:39:47
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:51:48 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+60722.670 ns/op
+# Warmup Iteration   2: 47685.820 ns/op
+# Warmup Iteration   3: 29762.619 ns/op
+# Warmup Iteration   4: 29601.098 ns/op
+# Warmup Iteration   5: 30121.815 ns/op
+Iteration   1: 29729.022 ns/op
+Iteration   2: 29847.969 ns/op
+Iteration   3: 30013.146 ns/op
+Iteration   4: 29596.909 ns/op
+Iteration   5: 29663.185 ns/op
+Iteration   6: 29671.710 ns/op
+Iteration   7: 29597.607 ns/op
+Iteration   8: 29655.004 ns/op
+Iteration   9: 29457.872 ns/op
+Iteration  10: 29688.618 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  29765.828 ±(99.9%) 237.741 ns/op [Average]
+  (min, avg, max) = (29185.977, 29765.828, 30513.110), stdev = 355.840
+  CI (99.9%): [29528.086, 30003.569] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 3, eventsPerStream = 500)
+
+# Run progress: 68.89% complete, ETA 00:38:33
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:52:03 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+305419.125 ns/op
+# Warmup Iteration   2: 236206.922 ns/op
+# Warmup Iteration   3: 148462.554 ns/op
+# Warmup Iteration   4: 147873.511 ns/op
+# Warmup Iteration   5: 148696.896 ns/op
+Iteration   1: 148340.816 ns/op
+Iteration   2: 148051.354 ns/op
+Iteration   3: 148085.255 ns/op
+Iteration   4: 147910.687 ns/op
+Iteration   5: 148814.787 ns/op
+Iteration   6: 148132.797 ns/op
+Iteration   7: 148191.524 ns/op
+Iteration   8: 148882.380 ns/op
+Iteration   9: 147644.672 ns/op
+Iteration  10: 148888.437 ns/op
+
+# Run progress: 69.63% complete, ETA 00:37:21
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:52:19 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+306387.021 ns/op
+# Warmup Iteration   2: 242378.338 ns/op
+# Warmup Iteration   3: 151229.520 ns/op
+# Warmup Iteration   4: 151708.327 ns/op
+# Warmup Iteration   5: 152135.188 ns/op
+Iteration   1: 151562.259 ns/op
+Iteration   2: 152114.556 ns/op
+Iteration   3: 151411.537 ns/op
+Iteration   4: 150978.249 ns/op
+Iteration   5: 151444.894 ns/op
+Iteration   6: 149629.203 ns/op
+Iteration   7: 150494.283 ns/op
+Iteration   8: 150016.412 ns/op
+Iteration   9: 150685.806 ns/op
+Iteration  10: 150264.887 ns/op
+
+# Run progress: 70.37% complete, ETA 00:36:10
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:52:35 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+305496.477 ns/op
+# Warmup Iteration   2: 239055.625 ns/op
+# Warmup Iteration   3: 151727.198 ns/op
+# Warmup Iteration   4: 149766.503 ns/op
+# Warmup Iteration   5: 151006.676 ns/op
+Iteration   1: 150725.885 ns/op
+Iteration   2: 151496.629 ns/op
+Iteration   3: 150841.627 ns/op
+Iteration   4: 151423.003 ns/op
+Iteration   5: 151527.379 ns/op
+Iteration   6: 150811.371 ns/op
+Iteration   7: 151085.635 ns/op
+Iteration   8: 149904.551 ns/op
+Iteration   9: 150877.893 ns/op
+Iteration  10: 149820.545 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  150001.977 ±(99.9%) 912.780 ns/op [Average]
+  (min, avg, max) = (147644.672, 150001.977, 152114.556), stdev = 1366.206
+  CI (99.9%): [149089.197, 150914.757] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 3, eventsPerStream = 1000)
+
+# Run progress: 71.11% complete, ETA 00:35:00
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:52:50 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+625046.021 ns/op
+# Warmup Iteration   2: 504496.145 ns/op
+# Warmup Iteration   3: 310176.061 ns/op
+# Warmup Iteration   4: 315100.413 ns/op
+# Warmup Iteration   5: 314253.936 ns/op
+Iteration   1: 315902.974 ns/op
+Iteration   2: 314562.619 ns/op
+Iteration   3: 314179.724 ns/op
+Iteration   4: 315523.407 ns/op
+Iteration   5: 313965.283 ns/op
+Iteration   6: 312917.858 ns/op
+Iteration   7: 313282.946 ns/op
+Iteration   8: 313348.401 ns/op
+Iteration   9: 312607.093 ns/op
+Iteration  10: 312927.830 ns/op
+
+# Run progress: 71.85% complete, ETA 00:33:51
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:53:06 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+622340.717 ns/op
+# Warmup Iteration   2: 494037.365 ns/op
+# Warmup Iteration   3: 302933.086 ns/op
+# Warmup Iteration   4: 301180.297 ns/op
+# Warmup Iteration   5: 300616.187 ns/op
+Iteration   1: 301322.986 ns/op
+Iteration   2: 304226.153 ns/op
+Iteration   3: 298378.614 ns/op
+Iteration   4: 303095.932 ns/op
+Iteration   5: 301491.169 ns/op
+Iteration   6: 298880.158 ns/op
+Iteration   7: 298707.035 ns/op
+Iteration   8: 296697.413 ns/op
+Iteration   9: 299407.827 ns/op
+Iteration  10: 297565.137 ns/op
+
+# Run progress: 72.59% complete, ETA 00:32:43
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:53:21 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+630329.734 ns/op
+# Warmup Iteration   2: 512423.165 ns/op
+# Warmup Iteration   3: 304528.442 ns/op
+# Warmup Iteration   4: 303882.589 ns/op
+# Warmup Iteration   5: 306584.191 ns/op
+Iteration   1: 304623.879 ns/op
+Iteration   2: 307933.099 ns/op
+Iteration   3: 305445.175 ns/op
+Iteration   4: 306038.201 ns/op
+Iteration   5: 303754.130 ns/op
+Iteration   6: 305573.699 ns/op
+Iteration   7: 304497.833 ns/op
+Iteration   8: 301645.413 ns/op
+Iteration   9: 304608.918 ns/op
+Iteration  10: 303770.531 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  306229.381 ±(99.9%) 4102.768 ns/op [Average]
+  (min, avg, max) = (296697.413, 306229.381, 315902.974), stdev = 6140.831
+  CI (99.9%): [302126.613, 310332.150] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 3, eventsPerStream = 5000)
+
+# Run progress: 73.33% complete, ETA 00:31:37
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:53:37 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+3519450.091 ns/op
+# Warmup Iteration   2: 4320207.478 ns/op
+# Warmup Iteration   3: 2151974.839 ns/op
+# Warmup Iteration   4: 1894749.958 ns/op
+# Warmup Iteration   5: 1858206.063 ns/op
+Iteration   1: 1875947.296 ns/op
+Iteration   2: 1912361.228 ns/op
+Iteration   3: 1858684.115 ns/op
+Iteration   4: 1908872.076 ns/op
+Iteration   5: 1892183.968 ns/op
+Iteration   6: 1898543.237 ns/op
+Iteration   7: 1787926.604 ns/op
+Iteration   8: 1765226.360 ns/op
+Iteration   9: 1785635.250 ns/op
+Iteration  10: 1777406.682 ns/op
+
+# Run progress: 74.07% complete, ETA 00:30:31
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:53:53 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+3475163.135 ns/op
+# Warmup Iteration   2: 4133298.053 ns/op
+# Warmup Iteration   3: 1960310.814 ns/op
+# Warmup Iteration   4: 1871717.873 ns/op
+# Warmup Iteration   5: 1930969.264 ns/op
+Iteration   1: 1918089.019 ns/op
+Iteration   2: 1889683.230 ns/op
+Iteration   3: 1893411.467 ns/op
+Iteration   4: 1886125.154 ns/op
+Iteration   5: 1858004.009 ns/op
+Iteration   6: 1875634.468 ns/op
+Iteration   7: 1847125.244 ns/op
+Iteration   8: 1837707.831 ns/op
+Iteration   9: 1835371.503 ns/op
+Iteration  10: 1862594.151 ns/op
+
+# Run progress: 74.81% complete, ETA 00:29:26
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:54:08 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+3541857.657 ns/op
+# Warmup Iteration   2: 4363199.752 ns/op
+# Warmup Iteration   3: 2166494.885 ns/op
+# Warmup Iteration   4: 2029125.227 ns/op
+# Warmup Iteration   5: 1988607.473 ns/op
+Iteration   1: 1963357.153 ns/op
+Iteration   2: 1981438.818 ns/op
+Iteration   3: 1974629.757 ns/op
+Iteration   4: 1985281.202 ns/op
+Iteration   5: 1970484.049 ns/op
+Iteration   6: 1972985.535 ns/op
+Iteration   7: 1911406.235 ns/op
+Iteration   8: 1862135.130 ns/op
+Iteration   9: 1860981.262 ns/op
+Iteration  10: 1865038.225 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  1883809.009 ±(99.9%) 40567.702 ns/op [Average]
+  (min, avg, max) = (1765226.360, 1883809.009, 1985281.202), stdev = 60719.831
+  CI (99.9%): [1843241.306, 1924376.711] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 3, eventsPerStream = 10000)
+
+# Run progress: 75.56% complete, ETA 00:28:23
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:54:24 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+7431985.696 ns/op
+# Warmup Iteration   2: 8632405.724 ns/op
+# Warmup Iteration   3: 4415186.070 ns/op
+# Warmup Iteration   4: 3870529.896 ns/op
+# Warmup Iteration   5: 3864085.019 ns/op
+Iteration   1: 3873589.988 ns/op
+Iteration   2: 3870255.649 ns/op
+Iteration   3: 3897276.751 ns/op
+Iteration   4: 3865771.938 ns/op
+Iteration   5: 3891988.385 ns/op
+Iteration   6: 3977564.591 ns/op
+Iteration   7: 3887817.124 ns/op
+Iteration   8: 3855960.442 ns/op
+Iteration   9: 3901712.027 ns/op
+Iteration  10: 3870628.691 ns/op
+
+# Run progress: 76.30% complete, ETA 00:27:20
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:54:40 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+7299159.384 ns/op
+# Warmup Iteration   2: 8161846.276 ns/op
+# Warmup Iteration   3: 3996382.088 ns/op
+# Warmup Iteration   4: 3779556.566 ns/op
+# Warmup Iteration   5: 3699289.247 ns/op
+Iteration   1: 3710146.693 ns/op
+Iteration   2: 4220880.072 ns/op
+Iteration   3: 3709232.574 ns/op
+Iteration   4: 3716502.533 ns/op
+Iteration   5: 3706853.241 ns/op
+Iteration   6: 3702040.756 ns/op
+Iteration   7: 3650695.266 ns/op
+Iteration   8: 3799253.023 ns/op
+Iteration   9: 3774526.470 ns/op
+Iteration  10: 3732963.485 ns/op
+
+# Run progress: 77.04% complete, ETA 00:26:18
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:54:56 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+7103719.077 ns/op
+# Warmup Iteration   2: 8313408.008 ns/op
+# Warmup Iteration   3: 3860589.300 ns/op
+# Warmup Iteration   4: 3613378.462 ns/op
+# Warmup Iteration   5: 3631136.786 ns/op
+Iteration   1: 3647181.044 ns/op
+Iteration   2: 3596241.086 ns/op
+Iteration   3: 3661118.007 ns/op
+Iteration   4: 3684079.180 ns/op
+Iteration   5: 3622477.256 ns/op
+Iteration   6: 3553042.578 ns/op
+Iteration   7: 3594246.878 ns/op
+Iteration   8: 3594139.491 ns/op
+Iteration   9: 3569091.740 ns/op
+Iteration  10: 3601289.514 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  3757952.216 ±(99.9%) 100102.938 ns/op [Average]
+  (min, avg, max) = (3553042.578, 3757952.216, 4220880.072), stdev = 149829.377
+  CI (99.9%): [3657849.278, 3858055.154] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 6, eventsPerStream = 100)
+
+# Run progress: 77.78% complete, ETA 00:25:17
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:55:11 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+146283.681 ns/op
+# Warmup Iteration   2: 123996.072 ns/op
+# Warmup Iteration   3: 74790.017 ns/op
+# Warmup Iteration   4: 75549.820 ns/op
+# Warmup Iteration   5: 75048.313 ns/op
+Iteration   1: 75357.079 ns/op
+Iteration   2: 75477.630 ns/op
+Iteration   3: 74714.385 ns/op
+Iteration   4: 74587.430 ns/op
+Iteration   5: 74889.132 ns/op
+Iteration   6: 75554.615 ns/op
+Iteration   7: 75751.363 ns/op
+Iteration   8: 75660.942 ns/op
+Iteration   9: 75278.793 ns/op
+Iteration  10: 75653.384 ns/op
+
+# Run progress: 78.52% complete, ETA 00:24:17
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:55:27 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+146810.561 ns/op
+# Warmup Iteration   2: 129279.124 ns/op
+# Warmup Iteration   3: 77503.582 ns/op
+# Warmup Iteration   4: 77952.378 ns/op
+# Warmup Iteration   5: 77769.276 ns/op
+Iteration   1: 77807.024 ns/op
+Iteration   2: 78053.193 ns/op
+Iteration   3: 77673.192 ns/op
+Iteration   4: 77885.718 ns/op
+Iteration   5: 77404.244 ns/op
+Iteration   6: 77791.757 ns/op
+Iteration   7: 77340.424 ns/op
+Iteration   8: 77499.530 ns/op
+Iteration   9: 77292.201 ns/op
+Iteration  10: 77213.802 ns/op
+
+# Run progress: 79.26% complete, ETA 00:23:18
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:55:42 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+145704.303 ns/op
+# Warmup Iteration   2: 129913.102 ns/op
+# Warmup Iteration   3: 77429.681 ns/op
+# Warmup Iteration   4: 77848.777 ns/op
+# Warmup Iteration   5: 78214.630 ns/op
+Iteration   1: 77951.990 ns/op
+Iteration   2: 77382.812 ns/op
+Iteration   3: 77283.804 ns/op
+Iteration   4: 78190.403 ns/op
+Iteration   5: 77681.801 ns/op
+Iteration   6: 78069.971 ns/op
+Iteration   7: 77496.963 ns/op
+Iteration   8: 77670.008 ns/op
+Iteration   9: 78140.138 ns/op
+Iteration  10: 77553.199 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  76876.898 ±(99.9%) 794.665 ns/op [Average]
+  (min, avg, max) = (74587.430, 76876.898, 78190.403), stdev = 1189.417
+  CI (99.9%): [76082.233, 77671.562] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 6, eventsPerStream = 500)
+
+# Run progress: 80.00% complete, ETA 00:22:19
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:55:58 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+729276.572 ns/op
+# Warmup Iteration   2: 615140.412 ns/op
+# Warmup Iteration   3: 373729.298 ns/op
+# Warmup Iteration   4: 375151.506 ns/op
+# Warmup Iteration   5: 373538.575 ns/op
+Iteration   1: 373033.459 ns/op
+Iteration   2: 370882.686 ns/op
+Iteration   3: 372134.840 ns/op
+Iteration   4: 370360.224 ns/op
+Iteration   5: 371492.576 ns/op
+Iteration   6: 369872.962 ns/op
+Iteration   7: 370665.833 ns/op
+Iteration   8: 370149.458 ns/op
+Iteration   9: 370191.137 ns/op
+Iteration  10: 370439.001 ns/op
+
+# Run progress: 80.74% complete, ETA 00:21:21
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:56:13 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+728577.183 ns/op
+# Warmup Iteration   2: 617514.691 ns/op
+# Warmup Iteration   3: 376405.498 ns/op
+# Warmup Iteration   4: 378488.042 ns/op
+# Warmup Iteration   5: 376876.399 ns/op
+Iteration   1: 376905.160 ns/op
+Iteration   2: 374870.966 ns/op
+Iteration   3: 378118.289 ns/op
+Iteration   4: 376279.557 ns/op
+Iteration   5: 379622.728 ns/op
+Iteration   6: 374299.616 ns/op
+Iteration   7: 375635.694 ns/op
+Iteration   8: 374968.997 ns/op
+Iteration   9: 375592.583 ns/op
+Iteration  10: 374773.883 ns/op
+
+# Run progress: 81.48% complete, ETA 00:20:24
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:56:29 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+733903.309 ns/op
+# Warmup Iteration   2: 624592.861 ns/op
+# Warmup Iteration   3: 373058.214 ns/op
+# Warmup Iteration   4: 376551.235 ns/op
+# Warmup Iteration   5: 376775.529 ns/op
+Iteration   1: 375512.797 ns/op
+Iteration   2: 374691.660 ns/op
+Iteration   3: 376960.989 ns/op
+Iteration   4: 373330.081 ns/op
+Iteration   5: 374761.802 ns/op
+Iteration   6: 371301.769 ns/op
+Iteration   7: 372933.459 ns/op
+Iteration   8: 373393.119 ns/op
+Iteration   9: 375824.820 ns/op
+Iteration  10: 375527.485 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  373817.588 ±(99.9%) 1753.033 ns/op [Average]
+  (min, avg, max) = (369872.962, 373817.588, 379622.728), stdev = 2623.858
+  CI (99.9%): [372064.555, 375570.621] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 6, eventsPerStream = 1000)
+
+# Run progress: 82.22% complete, ETA 00:19:28
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:56:45 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+1500032.007 ns/op
+# Warmup Iteration   2: 1336277.191 ns/op
+# Warmup Iteration   3: 771894.349 ns/op
+# Warmup Iteration   4: 776518.505 ns/op
+# Warmup Iteration   5: 752778.695 ns/op
+Iteration   1: 767203.484 ns/op
+Iteration   2: 754075.478 ns/op
+Iteration   3: 760827.310 ns/op
+Iteration   4: 758594.447 ns/op
+Iteration   5: 751518.941 ns/op
+Iteration   6: 745752.054 ns/op
+Iteration   7: 735852.467 ns/op
+Iteration   8: 741476.723 ns/op
+Iteration   9: 743309.706 ns/op
+Iteration  10: 740584.574 ns/op
+
+# Run progress: 82.96% complete, ETA 00:18:33
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:57:00 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+1521802.184 ns/op
+# Warmup Iteration   2: 1370488.230 ns/op
+# Warmup Iteration   3: 765181.289 ns/op
+# Warmup Iteration   4: 773581.862 ns/op
+# Warmup Iteration   5: 771906.461 ns/op
+Iteration   1: 771958.219 ns/op
+Iteration   2: 764595.435 ns/op
+Iteration   3: 775990.337 ns/op
+Iteration   4: 770561.633 ns/op
+Iteration   5: 769793.278 ns/op
+Iteration   6: 757221.896 ns/op
+Iteration   7: 753764.603 ns/op
+Iteration   8: 749559.473 ns/op
+Iteration   9: 748684.620 ns/op
+Iteration  10: 751064.910 ns/op
+
+# Run progress: 83.70% complete, ETA 00:17:38
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:57:16 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+1510039.425 ns/op
+# Warmup Iteration   2: 1341279.826 ns/op
+# Warmup Iteration   3: 766829.387 ns/op
+# Warmup Iteration   4: 769983.692 ns/op
+# Warmup Iteration   5: 769941.974 ns/op
+Iteration   1: 781729.324 ns/op
+Iteration   2: 771346.374 ns/op
+Iteration   3: 779290.998 ns/op
+Iteration   4: 772211.292 ns/op
+Iteration   5: 768043.940 ns/op
+Iteration   6: 762345.774 ns/op
+Iteration   7: 755150.163 ns/op
+Iteration   8: 752885.481 ns/op
+Iteration   9: 749628.240 ns/op
+Iteration  10: 751214.348 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  758541.184 ±(99.9%) 8158.647 ns/op [Average]
+  (min, avg, max) = (735852.467, 758541.184, 781729.324), stdev = 12211.479
+  CI (99.9%): [750382.537, 766699.831] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 6, eventsPerStream = 5000)
+
+# Run progress: 84.44% complete, ETA 00:16:44
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:57:31 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+8122433.968 ns/op
+# Warmup Iteration   2: 10078651.040 ns/op
+# Warmup Iteration   3: 4944170.222 ns/op
+# Warmup Iteration   4: 4494920.807 ns/op
+# Warmup Iteration   5: 4410295.744 ns/op
+Iteration   1: 4513584.216 ns/op
+Iteration   2: 4561823.968 ns/op
+Iteration   3: 4393959.851 ns/op
+Iteration   4: 4475911.067 ns/op
+Iteration   5: 4476261.214 ns/op
+Iteration   6: 4458327.378 ns/op
+Iteration   7: 4366068.313 ns/op
+Iteration   8: 4329527.211 ns/op
+Iteration   9: 4315754.659 ns/op
+Iteration  10: 4368510.140 ns/op
+
+# Run progress: 85.19% complete, ETA 00:15:50
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:57:47 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+8099744.105 ns/op
+# Warmup Iteration   2: 9934571.752 ns/op
+# Warmup Iteration   3: 4826798.913 ns/op
+# Warmup Iteration   4: 4388885.487 ns/op
+# Warmup Iteration   5: 4473839.563 ns/op
+Iteration   1: 4478393.545 ns/op
+Iteration   2: 4434052.735 ns/op
+Iteration   3: 4356377.709 ns/op
+Iteration   4: 4509517.018 ns/op
+Iteration   5: 4373909.760 ns/op
+Iteration   6: 4400549.943 ns/op
+Iteration   7: 4188055.013 ns/op
+Iteration   8: 4199142.628 ns/op
+Iteration   9: 4170975.333 ns/op
+Iteration  10: 4189230.423 ns/op
+
+# Run progress: 85.93% complete, ETA 00:14:58
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:58:03 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+8259452.803 ns/op
+# Warmup Iteration   2: 10358648.557 ns/op
+# Warmup Iteration   3: 5813689.220 ns/op
+# Warmup Iteration   4: 5021855.795 ns/op
+# Warmup Iteration   5: 5166534.067 ns/op
+Iteration   1: 4901928.917 ns/op
+Iteration   2: 4906014.312 ns/op
+Iteration   3: 5155541.119 ns/op
+Iteration   4: 5082377.386 ns/op
+Iteration   5: 5016113.145 ns/op
+Iteration   6: 4931351.507 ns/op
+Iteration   7: 4964250.307 ns/op
+Iteration   8: 4793601.493 ns/op
+Iteration   9: 4798094.718 ns/op
+Iteration  10: 4770065.667 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  4562642.356 ±(99.9%) 194346.935 ns/op [Average]
+  (min, avg, max) = (4170975.333, 4562642.356, 5155541.119), stdev = 290889.365
+  CI (99.9%): [4368295.422, 4756989.291] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 6, eventsPerStream = 10000)
+
+# Run progress: 86.67% complete, ETA 00:14:05
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:58:19 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+16428541.581 ns/op
+# Warmup Iteration   2: 19751038.137 ns/op
+# Warmup Iteration   3: 11104588.571 ns/op
+# Warmup Iteration   4: 9639469.381 ns/op
+# Warmup Iteration   5: 9650245.462 ns/op
+Iteration   1: 9593176.638 ns/op
+Iteration   2: 9607739.933 ns/op
+Iteration   3: 9499299.689 ns/op
+Iteration   4: 9576597.162 ns/op
+Iteration   5: 9463365.547 ns/op
+Iteration   6: 9412373.374 ns/op
+Iteration   7: 9463574.142 ns/op
+Iteration   8: 9483496.802 ns/op
+Iteration   9: 9461566.585 ns/op
+Iteration  10: 9676648.692 ns/op
+
+# Run progress: 87.41% complete, ETA 00:13:14
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:58:34 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+17699587.053 ns/op
+# Warmup Iteration   2: 19353790.365 ns/op
+# Warmup Iteration   3: 10120348.727 ns/op
+# Warmup Iteration   4: 9180697.073 ns/op
+# Warmup Iteration   5: 9305945.324 ns/op
+Iteration   1: 9105537.645 ns/op
+Iteration   2: 9192381.275 ns/op
+Iteration   3: 9290016.991 ns/op
+Iteration   4: 9406592.897 ns/op
+Iteration   5: 9130824.209 ns/op
+Iteration   6: 9230615.220 ns/op
+Iteration   7: 9169562.173 ns/op
+Iteration   8: 9182229.636 ns/op
+Iteration   9: 9087432.928 ns/op
+Iteration  10: 9118910.109 ns/op
+
+# Run progress: 88.15% complete, ETA 00:12:23
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:58:50 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+18021947.607 ns/op
+# Warmup Iteration   2: 20504995.796 ns/op
+# Warmup Iteration   3: 11937754.857 ns/op
+# Warmup Iteration   4: 9838280.873 ns/op
+# Warmup Iteration   5: 9828716.225 ns/op
+Iteration   1: 9905167.608 ns/op
+Iteration   2: 9770497.049 ns/op
+Iteration   3: 9781299.039 ns/op
+Iteration   4: 9912427.564 ns/op
+Iteration   5: 9866101.882 ns/op
+Iteration   6: 9752588.738 ns/op
+Iteration   7: 9913134.040 ns/op
+Iteration   8: 9701779.221 ns/op
+Iteration   9: 9832039.000 ns/op
+Iteration  10: 9856565.667 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  9514784.715 ±(99.9%) 185418.146 ns/op [Average]
+  (min, avg, max) = (9087432.928, 9514784.715, 9913134.040), stdev = 277525.173
+  CI (99.9%): [9329366.569, 9700202.861] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 9, eventsPerStream = 100)
+
+# Run progress: 88.89% complete, ETA 00:11:33
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:59:06 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+253122.880 ns/op
+# Warmup Iteration   2: 232584.912 ns/op
+# Warmup Iteration   3: 135766.762 ns/op
+# Warmup Iteration   4: 136230.524 ns/op
+# Warmup Iteration   5: 135100.634 ns/op
+Iteration   1: 135048.990 ns/op
+Iteration   2: 136086.970 ns/op
+Iteration   3: 136439.236 ns/op
+Iteration   4: 135445.043 ns/op
+Iteration   5: 136769.817 ns/op
+Iteration   6: 135372.116 ns/op
+Iteration   7: 135240.701 ns/op
+Iteration   8: 135305.366 ns/op
+Iteration   9: 135092.675 ns/op
+Iteration  10: 135106.550 ns/op
+
+# Run progress: 89.63% complete, ETA 00:10:43
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:59:21 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+254720.797 ns/op
+# Warmup Iteration   2: 236012.818 ns/op
+# Warmup Iteration   3: 135156.685 ns/op
+# Warmup Iteration   4: 135996.905 ns/op
+# Warmup Iteration   5: 135576.929 ns/op
+Iteration   1: 134889.364 ns/op
+Iteration   2: 136064.769 ns/op
+Iteration   3: 135214.963 ns/op
+Iteration   4: 136269.899 ns/op
+Iteration   5: 134963.431 ns/op
+Iteration   6: 135222.536 ns/op
+Iteration   7: 135201.751 ns/op
+Iteration   8: 134620.137 ns/op
+Iteration   9: 134648.211 ns/op
+Iteration  10: 135058.277 ns/op
+
+# Run progress: 90.37% complete, ETA 00:09:54
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:59:37 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=100, T4 distance=1, total=100, AccountBlocked=5 (5.0000%), AccountContactDetailsChanged=11 (11.0000%), AccountHolderFirstNameChanged=7 (7.0000%), AccountHolderLastNameChanged=7 (7.0000%), AccountOpened=1 (1.0000%), AccountUnblocked=4 (4.0000%), MoneyDeposited=47 (47.0000%), MoneyWithdrawn=18 (18.0000%)
+255960.848 ns/op
+# Warmup Iteration   2: 244348.969 ns/op
+# Warmup Iteration   3: 138379.207 ns/op
+# Warmup Iteration   4: 137646.536 ns/op
+# Warmup Iteration   5: 138791.713 ns/op
+Iteration   1: 138226.322 ns/op
+Iteration   2: 138463.949 ns/op
+Iteration   3: 138170.235 ns/op
+Iteration   4: 138417.686 ns/op
+Iteration   5: 139207.466 ns/op
+Iteration   6: 137668.731 ns/op
+Iteration   7: 137185.703 ns/op
+Iteration   8: 137362.090 ns/op
+Iteration   9: 136942.879 ns/op
+Iteration  10: 137246.490 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  136231.745 ±(99.9%) 900.560 ns/op [Average]
+  (min, avg, max) = (134620.137, 136231.745, 139207.466), stdev = 1347.915
+  CI (99.9%): [135331.186, 137132.305] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 9, eventsPerStream = 500)
+
+# Run progress: 91.11% complete, ETA 00:09:05
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 7:59:53 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+1295379.731 ns/op
+# Warmup Iteration   2: 1198585.000 ns/op
+# Warmup Iteration   3: 688247.796 ns/op
+# Warmup Iteration   4: 680865.576 ns/op
+# Warmup Iteration   5: 685272.953 ns/op
+Iteration   1: 683750.098 ns/op
+Iteration   2: 688450.213 ns/op
+Iteration   3: 690236.912 ns/op
+Iteration   4: 688003.556 ns/op
+Iteration   5: 688045.622 ns/op
+Iteration   6: 695890.066 ns/op
+Iteration   7: 684486.575 ns/op
+Iteration   8: 685275.091 ns/op
+Iteration   9: 684017.497 ns/op
+Iteration  10: 684986.991 ns/op
+
+# Run progress: 91.85% complete, ETA 00:08:17
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:00:08 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+1285594.246 ns/op
+# Warmup Iteration   2: 1166307.909 ns/op
+# Warmup Iteration   3: 671995.457 ns/op
+# Warmup Iteration   4: 676481.479 ns/op
+# Warmup Iteration   5: 676143.024 ns/op
+Iteration   1: 672310.854 ns/op
+Iteration   2: 674206.059 ns/op
+Iteration   3: 674928.850 ns/op
+Iteration   4: 669438.904 ns/op
+Iteration   5: 678091.879 ns/op
+Iteration   6: 674656.934 ns/op
+Iteration   7: 670074.295 ns/op
+Iteration   8: 671055.026 ns/op
+Iteration   9: 671362.689 ns/op
+Iteration  10: 673901.756 ns/op
+
+# Run progress: 92.59% complete, ETA 00:07:29
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:00:24 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=500, T4 distance=1, total=500, AccountBlocked=19 (3.8000%), AccountContactDetailsChanged=65 (13.0000%), AccountHolderFirstNameChanged=35 (7.0000%), AccountHolderLastNameChanged=35 (7.0000%), AccountOpened=1 (0.2000%), AccountUnblocked=18 (3.6000%), MoneyDeposited=228 (45.6000%), MoneyWithdrawn=99 (19.8000%)
+1289257.215 ns/op
+# Warmup Iteration   2: 1184085.608 ns/op
+# Warmup Iteration   3: 684293.548 ns/op
+# Warmup Iteration   4: 685547.209 ns/op
+# Warmup Iteration   5: 682062.174 ns/op
+Iteration   1: 680936.160 ns/op
+Iteration   2: 687494.721 ns/op
+Iteration   3: 681799.098 ns/op
+Iteration   4: 681495.450 ns/op
+Iteration   5: 686221.495 ns/op
+Iteration   6: 681331.094 ns/op
+Iteration   7: 682328.456 ns/op
+Iteration   8: 680898.116 ns/op
+Iteration   9: 682299.464 ns/op
+Iteration  10: 681759.683 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  680991.120 ±(99.9%) 4475.160 ns/op [Average]
+  (min, avg, max) = (669438.904, 680991.120, 695890.066), stdev = 6698.209
+  CI (99.9%): [676515.960, 685466.280] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 9, eventsPerStream = 1000)
+
+# Run progress: 93.33% complete, ETA 00:06:42
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:00:39 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+2657450.424 ns/op
+# Warmup Iteration   2: 2641492.034 ns/op
+# Warmup Iteration   3: 1428911.094 ns/op
+# Warmup Iteration   4: 1433403.155 ns/op
+# Warmup Iteration   5: 1441869.507 ns/op
+Iteration   1: 1413788.186 ns/op
+Iteration   2: 1434357.676 ns/op
+Iteration   3: 1437623.116 ns/op
+Iteration   4: 1454264.887 ns/op
+Iteration   5: 1413178.691 ns/op
+Iteration   6: 1405332.975 ns/op
+Iteration   7: 1385548.349 ns/op
+Iteration   8: 1388452.748 ns/op
+Iteration   9: 1386444.812 ns/op
+Iteration  10: 1394219.741 ns/op
+
+# Run progress: 94.07% complete, ETA 00:05:56
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:00:55 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+2676449.930 ns/op
+# Warmup Iteration   2: 2639729.844 ns/op
+# Warmup Iteration   3: 1428748.658 ns/op
+# Warmup Iteration   4: 1426344.047 ns/op
+# Warmup Iteration   5: 1424205.129 ns/op
+Iteration   1: 1413125.306 ns/op
+Iteration   2: 1422242.624 ns/op
+Iteration   3: 1448497.049 ns/op
+Iteration   4: 1426474.412 ns/op
+Iteration   5: 1425132.185 ns/op
+Iteration   6: 1404532.489 ns/op
+Iteration   7: 1394576.600 ns/op
+Iteration   8: 1396914.780 ns/op
+Iteration   9: 1396664.561 ns/op
+Iteration  10: 1393758.957 ns/op
+
+# Run progress: 94.81% complete, ETA 00:05:10
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:01:11 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=1000, T4 distance=1, total=1000, AccountBlocked=33 (3.3000%), AccountContactDetailsChanged=128 (12.8000%), AccountHolderFirstNameChanged=71 (7.1000%), AccountHolderLastNameChanged=71 (7.1000%), AccountOpened=1 (0.1000%), AccountUnblocked=33 (3.3000%), MoneyDeposited=447 (44.7000%), MoneyWithdrawn=216 (21.6000%)
+2684346.507 ns/op
+# Warmup Iteration   2: 2605320.294 ns/op
+# Warmup Iteration   3: 1422493.614 ns/op
+# Warmup Iteration   4: 1437638.148 ns/op
+# Warmup Iteration   5: 1471908.887 ns/op
+Iteration   1: 1453627.520 ns/op
+Iteration   2: 1436711.192 ns/op
+Iteration   3: 1432037.494 ns/op
+Iteration   4: 1436630.152 ns/op
+Iteration   5: 1430880.742 ns/op
+Iteration   6: 1427194.852 ns/op
+Iteration   7: 1407446.262 ns/op
+Iteration   8: 1415659.290 ns/op
+Iteration   9: 1421118.479 ns/op
+Iteration  10: 1417828.211 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  1417142.145 ±(99.9%) 13297.085 ns/op [Average]
+  (min, avg, max) = (1385548.349, 1417142.145, 1454264.887), stdev = 19902.452
+  CI (99.9%): [1403845.060, 1430439.230] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 9, eventsPerStream = 5000)
+
+# Run progress: 95.56% complete, ETA 00:04:24
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:01:26 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+14513857.643 ns/op
+# Warmup Iteration   2: 17038873.169 ns/op
+# Warmup Iteration   3: 9854931.186 ns/op
+# Warmup Iteration   4: 8409487.866 ns/op
+# Warmup Iteration   5: 8399529.300 ns/op
+Iteration   1: 8280325.727 ns/op
+Iteration   2: 8391263.408 ns/op
+Iteration   3: 8499763.161 ns/op
+Iteration   4: 8460168.193 ns/op
+Iteration   5: 8419683.361 ns/op
+Iteration   6: 8422958.168 ns/op
+Iteration   7: 8606635.795 ns/op
+Iteration   8: 8098350.694 ns/op
+Iteration   9: 8139967.724 ns/op
+Iteration  10: 8269996.471 ns/op
+
+# Run progress: 96.30% complete, ETA 00:03:39
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:01:42 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+14675085.826 ns/op
+# Warmup Iteration   2: 18217989.182 ns/op
+# Warmup Iteration   3: 10047292.470 ns/op
+# Warmup Iteration   4: 8329289.322 ns/op
+# Warmup Iteration   5: 8445698.731 ns/op
+Iteration   1: 8186835.089 ns/op
+Iteration   2: 8415384.252 ns/op
+Iteration   3: 8200270.025 ns/op
+Iteration   4: 8264759.377 ns/op
+Iteration   5: 8446190.311 ns/op
+Iteration   6: 8384134.842 ns/op
+Iteration   7: 8465343.454 ns/op
+Iteration   8: 8027600.144 ns/op
+Iteration   9: 7900328.457 ns/op
+Iteration  10: 7860669.883 ns/op
+
+# Run progress: 97.04% complete, ETA 00:02:54
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:01:58 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=5000, T4 distance=1, total=5000, AccountBlocked=177 (3.5400%), AccountContactDetailsChanged=642 (12.8400%), AccountHolderFirstNameChanged=353 (7.0600%), AccountHolderLastNameChanged=353 (7.0600%), AccountOpened=1 (0.0200%), AccountUnblocked=176 (3.5200%), MoneyDeposited=2286 (45.7200%), MoneyWithdrawn=1012 (20.2400%)
+15224705.970 ns/op
+# Warmup Iteration   2: 17676206.228 ns/op
+# Warmup Iteration   3: 10272218.306 ns/op
+# Warmup Iteration   4: 8842051.368 ns/op
+# Warmup Iteration   5: 8611463.496 ns/op
+Iteration   1: 8798804.991 ns/op
+Iteration   2: 8779398.947 ns/op
+Iteration   3: 8676740.198 ns/op
+Iteration   4: 8507883.754 ns/op
+Iteration   5: 8644578.836 ns/op
+Iteration   6: 8699307.035 ns/op
+Iteration   7: 8725552.765 ns/op
+Iteration   8: 8508428.602 ns/op
+Iteration   9: 8353745.867 ns/op
+Iteration  10: 8446504.882 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  8396052.480 ±(99.9%) 161715.396 ns/op [Average]
+  (min, avg, max) = (7860669.883, 8396052.480, 8798804.991), stdev = 242048.009
+  CI (99.9%): [8234337.085, 8557767.876] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-1-26.04.1-Ubuntu
+# VM invoker: /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+# VM options: -Xms4g -Xmx4g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 10 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents
+# Parameters: (chainDepth = 9, eventsPerStream = 10000)
+
+# Run progress: 97.78% complete, ETA 00:02:10
+# Fork: 1 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:02:13 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+30402351.424 ns/op
+# Warmup Iteration   2: 34635324.862 ns/op
+# Warmup Iteration   3: 18610098.400 ns/op
+# Warmup Iteration   4: 17904826.596 ns/op
+# Warmup Iteration   5: 17120436.373 ns/op
+Iteration   1: 16767279.750 ns/op
+Iteration   2: 17041206.932 ns/op
+Iteration   3: 16896459.383 ns/op
+Iteration   4: 17223570.051 ns/op
+Iteration   5: 17176617.254 ns/op
+Iteration   6: 17013242.763 ns/op
+Iteration   7: 16967129.017 ns/op
+Iteration   8: 16870727.367 ns/op
+Iteration   9: 17224058.356 ns/op
+Iteration  10: 17143234.814 ns/op
+
+# Run progress: 98.52% complete, ETA 00:01:26
+# Fork: 2 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:02:29 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+31054926.667 ns/op
+# Warmup Iteration   2: 34216098.700 ns/op
+# Warmup Iteration   3: 19336738.462 ns/op
+# Warmup Iteration   4: 16908109.083 ns/op
+# Warmup Iteration   5: 16898984.150 ns/op
+Iteration   1: 16608356.918 ns/op
+Iteration   2: 16700951.217 ns/op
+Iteration   3: 16811984.633 ns/op
+Iteration   4: 16761737.567 ns/op
+Iteration   5: 16577872.279 ns/op
+Iteration   6: 16627990.426 ns/op
+Iteration   7: 16791544.066 ns/op
+Iteration   8: 16836794.017 ns/op
+Iteration   9: 17070721.288 ns/op
+Iteration  10: 16726843.917 ns/op
+
+# Run progress: 99.26% complete, ETA 00:00:43
+# Fork: 3 of 3
+# Warmup Iteration   1: Dec 16, 2026 8:02:45 PM com.eventstore.generator.EventGenerator$1 hasNext
+INFO: Generated event mix: seed=12345, streams=1, events/stream=10000, T4 distance=1, total=10000, AccountBlocked=317 (3.1700%), AccountContactDetailsChanged=1352 (13.5200%), AccountHolderFirstNameChanged=707 (7.0700%), AccountHolderLastNameChanged=707 (7.0700%), AccountOpened=1 (0.0100%), AccountUnblocked=317 (3.1700%), MoneyDeposited=4633 (46.3300%), MoneyWithdrawn=1966 (19.6600%)
+30919951.727 ns/op
+# Warmup Iteration   2: 35930669.321 ns/op
+# Warmup Iteration   3: 21137925.229 ns/op
+# Warmup Iteration   4: 18024414.929 ns/op
+# Warmup Iteration   5: 17680395.860 ns/op
+Iteration   1: 18111277.643 ns/op
+Iteration   2: 17988457.036 ns/op
+Iteration   3: 18676161.426 ns/op
+Iteration   4: 17936861.161 ns/op
+Iteration   5: 18589913.764 ns/op
+Iteration   6: 18409774.255 ns/op
+Iteration   7: 18223205.145 ns/op
+Iteration   8: 18346945.218 ns/op
+Iteration   9: 17782712.123 ns/op
+Iteration  10: 18076524.571 ns/op
+
+
+Result "com.eventstore.benchmark.H1JmhBenchmarks.upcastEvents":
+  17332671.812 ±(99.9%) 450992.540 ns/op [Average]
+  (min, avg, max) = (16577872.279, 17332671.812, 18676161.426), stdev = 675024.454
+  CI (99.9%): [16881679.272, 17783664.352] (assumes normal distribution)
+
+
+# Run complete. Total time: 01:36:21
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                            (chainDepth)  (eventsPerStream)  Mode  Cnt         Score        Error  Units
+H1JmhBenchmarks.deserializePayloads           N/A                100  avgt   30     41099.934 ±    140.553  ns/op
+H1JmhBenchmarks.deserializePayloads           N/A                500  avgt   30    205304.236 ±    573.923  ns/op
+H1JmhBenchmarks.deserializePayloads           N/A               1000  avgt   30    418043.981 ±   2340.912  ns/op
+H1JmhBenchmarks.deserializePayloads           N/A               5000  avgt   30   2050124.606 ±  12364.433  ns/op
+H1JmhBenchmarks.deserializePayloads           N/A              10000  avgt   30   4120608.040 ±  53419.383  ns/op
+H1JmhBenchmarks.reconstructSample               0                100  avgt   30     90160.590 ±   1164.384  ns/op
+H1JmhBenchmarks.reconstructSample               0                500  avgt   30    430049.577 ±   5578.451  ns/op
+H1JmhBenchmarks.reconstructSample               0               1000  avgt   30    926697.076 ±  13032.647  ns/op
+H1JmhBenchmarks.reconstructSample               0               5000  avgt   30   4531136.684 ±  26014.452  ns/op
+H1JmhBenchmarks.reconstructSample               0              10000  avgt   30   9010437.027 ±  64162.562  ns/op
+H1JmhBenchmarks.reconstructSample               3                100  avgt   30    126977.212 ±    851.776  ns/op
+H1JmhBenchmarks.reconstructSample               3                500  avgt   30    589311.073 ±  11004.714  ns/op
+H1JmhBenchmarks.reconstructSample               3               1000  avgt   30   1239332.891 ±  28589.311  ns/op
+H1JmhBenchmarks.reconstructSample               3               5000  avgt   30   6934024.234 ±  63850.567  ns/op
+H1JmhBenchmarks.reconstructSample               3              10000  avgt   30  14887797.599 ± 161082.864  ns/op
+H1JmhBenchmarks.reconstructSample               9                100  avgt   30    218085.925 ±   6539.968  ns/op
+H1JmhBenchmarks.reconstructSample               9                500  avgt   30   1064452.249 ±  13769.918  ns/op
+H1JmhBenchmarks.reconstructSample               9               1000  avgt   30   2405242.595 ±  45276.559  ns/op
+H1JmhBenchmarks.reconstructSample               9               5000  avgt   30  13636929.781 ± 218956.998  ns/op
+H1JmhBenchmarks.reconstructSample               9              10000  avgt   30  30508926.914 ± 655719.215  ns/op
+H1JmhBenchmarks.upcastEvents                    0                100  avgt   30         2.029 ±      0.026  ns/op
+H1JmhBenchmarks.upcastEvents                    0                500  avgt   30         2.024 ±      0.035  ns/op
+H1JmhBenchmarks.upcastEvents                    0               1000  avgt   30         2.023 ±      0.035  ns/op
+H1JmhBenchmarks.upcastEvents                    0               5000  avgt   30         2.038 ±      0.026  ns/op
+H1JmhBenchmarks.upcastEvents                    0              10000  avgt   30         2.032 ±      0.027  ns/op
+H1JmhBenchmarks.upcastEvents                    1                100  avgt   30      7912.428 ±     37.833  ns/op
+H1JmhBenchmarks.upcastEvents                    1                500  avgt   30     40225.374 ±    179.088  ns/op
+H1JmhBenchmarks.upcastEvents                    1               1000  avgt   30     79484.604 ±    352.484  ns/op
+H1JmhBenchmarks.upcastEvents                    1               5000  avgt   30    461247.527 ±  12738.059  ns/op
+H1JmhBenchmarks.upcastEvents                    1              10000  avgt   30   1007240.502 ±  25413.328  ns/op
+H1JmhBenchmarks.upcastEvents                    3                100  avgt   30     29765.828 ±    237.741  ns/op
+H1JmhBenchmarks.upcastEvents                    3                500  avgt   30    150001.977 ±    912.780  ns/op
+H1JmhBenchmarks.upcastEvents                    3               1000  avgt   30    306229.381 ±   4102.768  ns/op
+H1JmhBenchmarks.upcastEvents                    3               5000  avgt   30   1883809.009 ±  40567.702  ns/op
+H1JmhBenchmarks.upcastEvents                    3              10000  avgt   30   3757952.216 ± 100102.938  ns/op
+H1JmhBenchmarks.upcastEvents                    6                100  avgt   30     76876.898 ±    794.665  ns/op
+H1JmhBenchmarks.upcastEvents                    6                500  avgt   30    373817.588 ±   1753.033  ns/op
+H1JmhBenchmarks.upcastEvents                    6               1000  avgt   30    758541.184 ±   8158.647  ns/op
+H1JmhBenchmarks.upcastEvents                    6               5000  avgt   30   4562642.356 ± 194346.935  ns/op
+H1JmhBenchmarks.upcastEvents                    6              10000  avgt   30   9514784.715 ± 185418.146  ns/op
+H1JmhBenchmarks.upcastEvents                    9                100  avgt   30    136231.745 ±    900.560  ns/op
+H1JmhBenchmarks.upcastEvents                    9                500  avgt   30    680991.120 ±   4475.160  ns/op
+H1JmhBenchmarks.upcastEvents                    9               1000  avgt   30   1417142.145 ±  13297.085  ns/op
+H1JmhBenchmarks.upcastEvents                    9               5000  avgt   30   8396052.480 ± 161715.396  ns/op
+H1JmhBenchmarks.upcastEvents                    9              10000  avgt   30  17332671.812 ± 450992.540  ns/op
+
+Benchmark result is saved to results/reference/pilot/20261216T182633Z/jmh-results.json
