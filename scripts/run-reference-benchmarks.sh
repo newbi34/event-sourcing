@@ -148,7 +148,9 @@ metadata = {
     "suite": suite,
     "runIdUtc": run_id,
     "gitCommit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-    "gitDirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),
+    "gitDirty": bool(subprocess.check_output(
+        ["git", "status", "--porcelain", "--untracked-files=normal", "--", ":/", ":(top,exclude)results"],
+        text=True).strip()),
     "hostname": socket.gethostname(),
     "operatingSystem": platform.freedesktop_os_release()["PRETTY_NAME"],
     "kernel": platform.release(),

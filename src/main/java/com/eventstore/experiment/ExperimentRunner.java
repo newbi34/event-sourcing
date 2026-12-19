@@ -4,6 +4,7 @@ import com.eventstore.config.DatabaseConfig;
 import com.eventstore.generator.EventGenerator;
 import com.eventstore.store.IsolatedEventStore;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.sun.management.HotSpotDiagnosticMXBean;
 import jdk.jfr.Configuration;
 import jdk.jfr.Recording;
 
@@ -21,6 +22,8 @@ import java.util.UUID;
 
 /** Runs the PostgreSQL end-to-end experiments in eksperimenti.md. */
 public final class ExperimentRunner {
+    private static final long REQUIRED_HEAP_BYTES = 4L * 1024 * 1024 * 1024;
+
     private ExperimentRunner() {}
 
     public static void main(String[] args) throws Exception {
@@ -62,6 +65,7 @@ public final class ExperimentRunner {
             return;
         }
 
+        requireFixedHeap();
         var settings = new Settings(smoke, smoke ? 0 : 3, smoke ? 1 : 10, smoke ? Math.min(cycles, 2) : cycles);
         DatabaseConfig config = DatabaseConfig.load();
         Path absoluteOutput = output.toAbsolutePath().normalize();
@@ -83,7 +87,8 @@ public final class ExperimentRunner {
                         || argument.startsWith("-XX:+Use"))
                 .toList());
         environment.put("gitCommit", gitValue("rev-parse", "HEAD"));
-        String gitStatus = gitValue("status", "--porcelain");
+        String gitStatus = gitValue("status", "--porcelain", "--untracked-files=normal",
+                "--", ":/", ":(top,exclude)results");
         environment.put("gitDirty", gitStatus == null ? null : !gitStatus.isBlank());
         environment.put("jfr", profile);
         environment.put("warmups", settings.warmups());
@@ -133,6 +138,15 @@ public final class ExperimentRunner {
         }
         if (invalid > 0) {
             throw new IllegalStateException(invalid + " measured repetitions failed; see trials.jsonl");
+        }
+    }
+
+    private static void requireFixedHeap() {
+        var vm = ManagementFactory.getPlatformMXBean(HotSpotDiagnosticMXBean.class);
+        if (vm == null
+                || Long.parseLong(vm.getVMOption("InitialHeapSize").getValue()) != REQUIRED_HEAP_BYTES
+                || Long.parseLong(vm.getVMOption("MaxHeapSize").getValue()) != REQUIRED_HEAP_BYTES) {
+            throw new IllegalStateException("Start ExperimentRunner with -Xms4g -Xmx4g.");
         }
     }
 

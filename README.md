@@ -290,14 +290,14 @@ To run the H6 and H7 upcasting cases, use
 The component JMH suite adds PostgreSQL stream reads, read-and-replay,
 transactional batched `append`, bulk JDBC batch inserts, and hit/miss/stale-version
 checks against a benchmark-only lazy-transformation evidence table. It also
-measures the first T1 transform-and-persist path, a later evidence-hit read, and
-the actual T1 upcaster in memory. Database benchmarks require the configured
+measures copied reads, lazy first reads, lazy cached reads (all including replay),
+and the T1 upcaster in memory. Database benchmarks require the configured
 PostgreSQL instance to be running.
 
 Each JMH trial creates a uniquely named schema and drops only that schema at
 trial teardown. Write benchmarks truncate their isolated events table between
-iterations. The lazy benchmarks still use the original benchmark-local
-implementation. The component suite excludes snapshots and projection rebuilds.
+iterations. The lazy read-and-replay benchmarks use the production
+`EventStore.readStreamLazily` path. The component suite excludes snapshots and projection rebuilds.
 The H7 suite measures in-memory projection rebuilds separately.
 
 Run the development component suite on Windows in PowerShell:
@@ -395,6 +395,33 @@ runs and copy them off the VM before releasing it. Stopping the VM pauses
 compute charges. Persistent disks and some networking resources can continue
 to incur charges. [Compute Engine VM billing](https://docs.cloud.google.com/compute/docs/instances/stop-start-instance)
 
+### Git provenance of measurements
+
+Both the reference JMH and end-to-end runners record `gitCommit` and `gitDirty`
+in `environment.json`. The dirty check includes tracked changes and untracked
+files throughout the repository, excluding generated artifacts under `results/`.
+The runners perform this check automatically. To inspect the state yourself,
+you can run the following command. Empty output indicates a clean working tree
+under this definition.
+
+```bash
+git status --porcelain --untracked-files=normal -- :/ ':(top,exclude)results'
+```
+
+The archived v2 measurements used the earlier, unfiltered `git status` check.
+Commit `674f412` removed the result directories from `.gitignore`; its GC
+runner wrote `system.txt` before checking Git status. At `d598758`, the
+components runner likewise wrote `postgres-settings.txt` before the check.
+Components, pilot and projections results were then committed in `f64cded`
+(`refrence-results-v2`), and the three December 17 experiment runs in `fccac7d`.
+The first of those experiments reported a clean tree, followed by two dirty
+runs at the same commit. The result commits contain only changes under
+`results/`, and the benchmark Java sources and `pom.xml` did not change between
+`674f412` and `fccac7d`. These facts explain the likely false-positive dirty
+flags. The historical metadata did not record the changed paths, so the exact
+working-tree state cannot be established retrospectively. The original flags
+are retained in the archived `environment.json` files.
+
 ## End-to-end experiment runner
 
 The PostgreSQL runner defines the 105 cases in the RQ1 and H1–H7 run matrix
@@ -404,13 +431,17 @@ The account needs permission to create schemas. Each case uses the fixed seed,
 warms its source streams before each repetition, and resets derived storage
 between repetitions.
 
-List the case IDs without connecting to PostgreSQL, then use a suite or an exact
-case ID to select the work.
+Build the benchmark jar once, then launch the experiment in its own JVM with a
+fixed 4 GiB heap, matching the reference JMH forks. The runner verifies the
+initial and maximum heap sizes before starting a run. `--list` displays case
+IDs without connecting to PostgreSQL. Use a suite or an exact case ID to select
+the work.
 
 ```powershell
-mvn compile exec:java "-Dexec.mainClass=com.eventstore.experiment.ExperimentRunner" "-Dexec.args=all --list"
-mvn compile exec:java "-Dexec.mainClass=com.eventstore.experiment.ExperimentRunner" "-Dexec.args=all --smoke"
-mvn compile exec:java "-Dexec.mainClass=com.eventstore.experiment.ExperimentRunner" "-Dexec.args=h2 --cycles 20"
+mvn -Pbenchmarks -DskipTests clean package
+java -cp target/benchmarks.jar com.eventstore.experiment.ExperimentRunner all --list
+java -Xms4g -Xmx4g -cp target/benchmarks.jar com.eventstore.experiment.ExperimentRunner all --smoke
+java -Xms4g -Xmx4g -cp target/benchmarks.jar com.eventstore.experiment.ExperimentRunner h2 --cycles 20
 ```
 
 Normal runs use three warmups and ten measured repetitions. Smoke runs use up
@@ -438,6 +469,8 @@ Use the reference launcher for end-to-end timings and a separate launch for JFR
 profiling. Export the same database settings used for the component benchmarks.
 
 ```bash
+bash scripts/run-reference-benchmarks.sh experiment h1
+bash scripts/run-reference-benchmarks.sh experiment h5
 bash scripts/run-reference-benchmarks.sh experiment h2 --cycles 50
 bash scripts/run-reference-benchmarks.sh profile h5
 ```
@@ -464,7 +497,9 @@ python3 scripts/cost-model.py --output results/reference/cost-model.txt
 
 Use `--upcast-results` to select a separate JMH run for the upcasting fits.
 The forecasts use the fitted latency difference from depth zero at each
-length. They interpolate per-event rates between measured lengths. The checked-in
+length. They interpolate per-event rates between measured lengths. The diagnostic
+deserialization and in-memory reconstruction rates are reported alongside the
+database measurements, as described in the component comparison above. The checked-in
 `results/cost-model.txt` records the historical pilot that used the earlier loop.
 
 H2, H3, and H7 estimate one bulk migration by scaling the PostgreSQL stream-read
@@ -473,7 +508,7 @@ calibration range. H3 uses `copiedReadAndReplay`, `lazyFirstReadAndReplay`, and
 `lazyCachedReadAndReplay` from the component suite. Copied and lazy reads replay
 events produced by the same three-step migration. The H3 section in the archived
 `results/reference/cost-model.txt` describes the earlier lock-based cached read.
-The script leaves H3 pending until the updated component suite has been run.
+The script leaves H3 pending if those component timings are missing.
 H4 averages the fitted cost over the eligible
 full stream and snapshot-tail lengths and reports the specification's
 `F = 2E/S` alongside the component estimate.

@@ -422,6 +422,7 @@ def generate_report(
     pilot_path, pilot = latest_results(pilot_directory, require_complete=not development)
     component_path, components = latest_results(component_directory, require_complete=not development)
 
+    deserialize_rows = parameter_rows(pilot, "deserializePayloads", pilot_path)
     reconstruct_rows = parameter_rows(pilot, "reconstructSample", pilot_path)
     if upcast_source is None:
         upcast_path, upcast_results = pilot_path, pilot
@@ -440,25 +441,28 @@ def generate_report(
     db_read_rows = parameter_rows(
         components, "readStreamFromPostgres", component_path
     )
-    db_replay_rows = parameter_rows(
+    db_read_and_replay_rows = parameter_rows(
         components, "readAndReplayFromPostgres", component_path
     )
     batch_rows = parameter_rows(
         components, "appendStreamWithJdbcBatch", component_path
     )
-    base_reconstruction = [
+    in_memory_reconstruction = [
         (params, score)
         for params, score in reconstruct_rows
         if require_parameter(params, "chainDepth", "reconstructSample") == 0
     ]
-    base_intercept, base_per_event, base_r2 = get_linear_model(
-        base_reconstruction, benchmark_suffix="reconstructSample"
+    deserialize_fit = get_linear_model(
+        deserialize_rows, benchmark_suffix="deserializePayloads"
+    )
+    in_memory_reconstruction_fit = get_linear_model(
+        in_memory_reconstruction, benchmark_suffix="reconstructSample"
     )
     db_read_fit = get_linear_model(
         db_read_rows, benchmark_suffix="readStreamFromPostgres"
     )
-    db_replay_fit = get_linear_model(
-        db_replay_rows, benchmark_suffix="readAndReplayFromPostgres"
+    db_read_and_replay_fit = get_linear_model(
+        db_read_and_replay_rows, benchmark_suffix="readAndReplayFromPostgres"
     )
     batch_fit = get_linear_model(
         batch_rows, benchmark_suffix="appendStreamWithJdbcBatch"
@@ -482,10 +486,12 @@ def generate_report(
         return max(0.0, per_event * events * depth)
 
     def db_read(events: int) -> float:
+        # Includes parsing the JSON payload and constructing StoredEvent objects.
         return max(0.0, db_read_fit[0] + db_read_fit[1] * events)
 
-    def db_replay(events: int) -> float:
-        return max(0.0, db_replay_fit[0] + db_replay_fit[1] * events)
+    def db_read_and_replay(events: int) -> float:
+        # Use the jointly measured operation so the parsing cost is counted once.
+        return max(0.0, db_read_and_replay_fit[0] + db_read_and_replay_fit[1] * events)
 
     def batch_write(events: int) -> float:
         return max(0.0, batch_fit[0] + batch_fit[1] * events)
@@ -507,6 +513,11 @@ def generate_report(
     print("    k=full replays per aggregate; k*=break-even replay count; versions=schema versions.")
     print("    P_s=projection-rebuild cost for strategy s.")
     print("    H7 base=read+replay cost; upcast premium=extra transform cost; copy migration=one-time copy cost.")
+    print("    PostgreSQL read includes JSON deserialization and StoredEvent construction.")
+    print("    In-memory reconstruction includes JSON deserialization, synthetic event IDs, event construction and replay.")
+    print("    The in-memory reconstruction and payload-only deserialization fits are diagnostic.")
+    print("    Aggregate reads use the measured PostgreSQL read+replay fit directly; "
+          "upcasting adds the fitted transformation premium.")
     max_calibrated_read = max(int(params["eventsPerStream"]) for params, _ in db_read_rows)
     max_calibrated_write = max(int(params["eventsPerStream"]) for params, _ in batch_rows)
     print("    Copy migration prices one whole-table scan and one bulk write using stream-level fits.")
@@ -518,17 +529,21 @@ def generate_report(
 
     print("Fitted rates:")
     print(
-        f"  In-memory base replay: {base_intercept:,.1f} ns/aggregate + "
-        f"{base_per_event:,.2f} ns/event (R2={base_r2:.4f})"
+        f"  In-memory JSON payload deserialization: {deserialize_fit[0]:,.1f} ns/stream + "
+        f"{deserialize_fit[1]:,.2f} ns/event (R2={deserialize_fit[2]:.4f})"
+    )
+    print(
+        f"  In-memory reconstruction (depth 0): {in_memory_reconstruction_fit[0]:,.1f} ns/aggregate + "
+        f"{in_memory_reconstruction_fit[1]:,.2f} ns/event (R2={in_memory_reconstruction_fit[2]:.4f})"
     )
     print_upcast_fits(upcast_fits)
     print(
-        f"  PostgreSQL read: {db_read_fit[0]:,.0f} ns/stream + "
+        f"  PostgreSQL read (includes JSON deserialization): {db_read_fit[0]:,.0f} ns/stream + "
         f"{db_read_fit[1]:,.2f} ns/event (R2={db_read_fit[2]:.4f})"
     )
     print(
-        f"  PostgreSQL read+replay: {db_replay_fit[0]:,.0f} ns/stream + "
-        f"{db_replay_fit[1]:,.2f} ns/event (R2={db_replay_fit[2]:.4f})"
+        f"  PostgreSQL read+replay (measured together): {db_read_and_replay_fit[0]:,.0f} ns/stream + "
+        f"{db_read_and_replay_fit[1]:,.2f} ns/event (R2={db_read_and_replay_fit[2]:.4f})"
     )
     print(
         f"  PostgreSQL batch write: {batch_fit[0]:,.0f} ns/stream + "
@@ -565,7 +580,7 @@ def generate_report(
         lazy_first = by_events(parameter_rows(components, H3_LAZY_FIRST, component_path), events, H3_LAZY_FIRST)
         lazy_repeat = by_events(parameter_rows(components, H3_LAZY_CACHED, component_path), events, H3_LAZY_CACHED)
         print_h3_forecast(
-            H2_H3_AGGREGATE_COUNT, events, upcast_premium, db_replay(events),
+            H2_H3_AGGREGATE_COUNT, events, upcast_premium, db_read_and_replay(events),
             bulk_migration(H2_H3_AGGREGATE_COUNT, events, upcast_premium), copied_repeat, lazy_first, lazy_repeat,
         )
     print()
@@ -609,7 +624,7 @@ def generate_report(
         print("    Numeric H7 totals require measured projection rebuild costs.")
     else:
         print(f"    Projection measurements: {projection_path}")
-    print("    A projection pass adds one fitted history read and one measured in-memory rebuild of both projections.")
+    print("    A separate projection pass reads the history again and rebuilds both projections in memory.")
     print("    Upcasting and copy-and-transform rebuild from the same upgraded payloads. "
           "Upcasting also transforms once per projection pass.")
     print("    Copy-and-transform pays for one migrated projection pass during startup.")
@@ -617,7 +632,7 @@ def generate_report(
           "The cost of scanning events that skip a step is uncalibrated.")
     print("    Projection writes and whole-sample scaling effects are unmeasured.")
     for events in (500, 5_000):
-        base = db_replay(events)
+        base = db_read_and_replay(events)
         projection_read = db_read(events)
         for versions in (3, 10):
             baseline_projection = projections.get((events, 1))
