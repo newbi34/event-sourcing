@@ -1,0 +1,26 @@
+{
+  "mode" : "experiment",
+  "seed" : 12345,
+  "startedUtc" : "2026-12-18T17:13:43.059182310Z",
+  "os" : "Linux 7.0.0-1021-gcp",
+  "architecture" : "amd64",
+  "availableProcessors" : 4,
+  "maxJavaHeapBytes" : 4192206848,
+  "java" : "21.0.13.1+2-1-26.04.1-Ubuntu",
+  "jvm" : "OpenJDK 64-Bit Server VM",
+  "jvmArguments" : [ ],
+  "gitCommit" : "fccac7dcd0e6d70cfc570a59029250719e5f032d",
+  "gitDirty" : true,
+  "jfr" : false,
+  "warmups" : 3,
+  "repetitions" : 10,
+  "cycles" : 10,
+  "cases" : [ "h1-upcasting-e100-v1-attributes-s0-w0-full-r1.0", "h1-upcasting-e100-v4-attributes-s0-w0-full-r1.0", "h1-upcasting-e100-v10-attributes-s0-w0-full-r1.0", "h1-upcasting-e500-v1-attributes-s0-w0-full-r1.0", "h1-upcasting-e500-v4-attributes-s0-w0-full-r1.0", "h1-upcasting-e500-v10-attributes-s0-w0-full-r1.0", "h1-upcasting-e1000-v1-attributes-s0-w0-full-r1.0", "h1-upcasting-e1000-v4-attributes-s0-w0-full-r1.0", "h1-upcasting-e1000-v10-attributes-s0-w0-full-r1.0", "h1-upcasting-e5000-v1-attributes-s0-w0-full-r1.0", "h1-upcasting-e5000-v4-attributes-s0-w0-full-r1.0", "h1-upcasting-e5000-v10-attributes-s0-w0-full-r1.0", "h1-upcasting-e10000-v1-attributes-s0-w0-full-r1.0", "h1-upcasting-e10000-v4-attributes-s0-w0-full-r1.0", "h1-upcasting-e10000-v10-attributes-s0-w0-full-r1.0" ],
+  "postgresql" : {
+    "effective_cache_size" : "524288 8kB",
+    "server_version" : "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+    "shared_buffers" : "524288 8kB",
+    "synchronous_commit" : "on",
+    "work_mem" : "4096 kB"
+  }
+}
