@@ -1,0 +1,55 @@
+{
+  "mode": "experiment",
+  "seed": 12345,
+  "startedUtc": "2026-12-20T19:41:32.197058230Z",
+  "os": "Linux 7.0.0-1021-gcp",
+  "architecture": "amd64",
+  "availableProcessors": 4,
+  "maxJavaHeapBytes": 4294967296,
+  "java": "21.0.13.1+2-1-26.04.1-Ubuntu",
+  "jvm": "OpenJDK 64-Bit Server VM",
+  "jvmArguments": [
+    "-Xms4g",
+    "-Xmx4g"
+  ],
+  "gitCommit": "234b19723254332c482ded905f8c8a6aa057ccd8",
+  "gitDirty": false,
+  "jfr": false,
+  "warmups": 3,
+  "repetitions": 10,
+  "cycles": 10,
+  "cases": [
+    "h7-weak_schema-e500-v3-attributes-s0-w0-full-r1.0",
+    "h7-weak_schema-e500-v10-attributes-s0-w0-full-r1.0",
+    "h7-weak_schema-e5000-v3-attributes-s0-w0-full-r1.0",
+    "h7-weak_schema-e5000-v10-attributes-s0-w0-full-r1.0",
+    "h7-versioned_events-e500-v3-attributes-s0-w0-full-r1.0",
+    "h7-versioned_events-e500-v10-attributes-s0-w0-full-r1.0",
+    "h7-versioned_events-e5000-v3-attributes-s0-w0-full-r1.0",
+    "h7-versioned_events-e5000-v10-attributes-s0-w0-full-r1.0",
+    "h7-upcasting-e500-v3-attributes-s0-w0-full-r1.0",
+    "h7-upcasting-e500-v10-attributes-s0-w0-full-r1.0",
+    "h7-upcasting-e5000-v3-attributes-s0-w0-full-r1.0",
+    "h7-upcasting-e5000-v10-attributes-s0-w0-full-r1.0",
+    "h7-copy_and_transform-e500-v3-attributes-s0-w0-full-r1.0",
+    "h7-copy_and_transform-e500-v10-attributes-s0-w0-full-r1.0",
+    "h7-copy_and_transform-e5000-v3-attributes-s0-w0-full-r1.0",
+    "h7-copy_and_transform-e5000-v10-attributes-s0-w0-full-r1.0"
+  ],
+  "postgresql": {
+    "effective_cache_size": "524288 8kB",
+    "server_version": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+    "shared_buffers": "524288 8kB",
+    "synchronous_commit": "on",
+    "work_mem": "4096 kB"
+  },
+  "environment": "reference-linux",
+  "hardware": {
+    "machineType": "n2-standard-4",
+    "zone": "europe-west3-c",
+    "region": "europe-west3",
+    "postgresqlWalDiskType": "pd-ssd",
+    "postgresqlWalProvisionedIops": null,
+    "postgresqlWalProvisionedThroughputMiBps": null
+  }
+}
