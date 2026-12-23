@@ -86,6 +86,14 @@ fi
 
 run_id=$(date -u +%Y%m%dT%H%M%SZ)
 output="results/reference/$suite/$run_id"
+if [[ $suite == experiment || $suite == profile ]]; then
+    for argument in "${experiment_args[@]}"; do
+        if [[ $argument == --posthoc ]]; then
+            output="results/reference/posthoc/$suite/$run_id"
+            break
+        fi
+    done
+fi
 mkdir -p "$(dirname "$output")"
 
 if [[ $suite == components || $suite == experiment || $suite == profile ]]; then

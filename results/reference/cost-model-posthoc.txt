@@ -1,0 +1,61 @@
+POST-HOC ANALYSIS - original hypothesis decisions use cost-model-v2.txt
+  Upcasting JMH: results\reference\pilot\20261219T132643Z\jmh-results.json
+  Component JMH: results\reference\components\20261219T124659Z\jmh-results.json
+  Projection JMH: results\reference\projections\20261219T152037Z\jmh-results.json
+  All fit times are ns; displayed workload totals are seconds.
+
+H1: quadratic extra time per event a*d + b*d^2 (subtract depth-zero score)
+  E=  100: a=72.362, b=8.803 ns
+  E=  500: a=74.930, b=8.461 ns
+  E= 1000: a=65.547, b=10.511 ns
+  E= 5000: a=89.061, b=11.808 ns
+  E=10000: a=79.950, b=13.682 ns
+
+H2: M / (transform premium - extra copied read/replay cost)
+  Depth 3 read difference is measured; other depths scale by added JSON bytes.
+  Bulk migration still extrapolates the original read/write fits.
+  Original read/replay=269.682 us; depth-3 copy=344.176 us
+  depth=3: M=11.814 s, transform=29.632 us/aggregate, extra read=74.494 us/aggregate; k*=no finite crossing
+  depth=9: M=12.882 s, transform=136.434 us/aggregate, extra read=216.832 us/aggregate; k*=no finite crossing
+
+H3: separate recurring read/replay measurements for all three strategies
+H3 forecast: 10,000 aggregates, 100 events each, 3 upcast steps.
+    Read+replay: copied 344,176 ns, lazy cache hit 410,678 ns, lazy first read 4,801,741 ns.
+    Access counts use the expected occupancy for uniform and Zipf(s=1) sampling.
+    Uniform H3.3: M_L=4,391,063, M_B=1,181,383, c=344,176 ns, R*=0.313.
+    R* = -ln(1 - M_B/M_L) assumes a common recurring read cost.
+    Reads per aggregate for lazy to match or beat upcasting: 149 with a common recurring cost, no finite crossing with separate read costs.
+  distribution R   distinct %  upcast(s)  copy-and-transform(s)  lazy(s)   predicted winner
+  uniform       0.1       9.52      0.299                12.158    4.590   upcasting
+  uniform      0.25      22.12      0.748                12.674   10.740   upcasting
+  uniform       0.5      39.35      1.497                13.535   19.332   upcasting
+  uniform         1      63.21      2.993                15.256   31.864   upcasting
+  uniform         2      86.47      5.986                18.697   46.182   upcasting
+  uniform         5      99.33     14.966                29.023   64.149   upcasting
+  uniform        10     100.00     29.931                46.231   84.976   upcasting
+  zipf          0.1       5.12      0.299                12.158    2.657   upcasting
+  zipf            1      28.13      2.993                15.256   16.461   upcasting
+  zipf           10      85.62     29.931                46.231   78.663   upcasting
+  zipf          100     100.00    299.314               355.990  454.589   upcasting
+    Uniform lazy-to-copy brackets using the table's separate read costs: 0.25–0.5
+  Uniform crossing with separate recurring read costs: R*=0.3071
+  Lazy JMH used a short text ID; the original H3 used full case names.
+
+H7: mixed native versions, separate source/copied read costs and projection passes
+  Transform cost for native revision v is p(target-1) - p(v-1).
+  Read penalties scale with the mean number of added JSON bytes.
+  The measured replay-read difference is also a proxy for the projection read penalty.
+  E=500, versions=3: transform=24.193 us/pass, extra copied read=61.064 us/pass
+    M=7.138 s; recurring weak/versioned proxy=2.623 s, upcast=2.670 s, copy=2.744 s
+    upcast/copy k*=no finite crossing; weak/versioned proxy/copy k*=no finite crossing
+  E=500, versions=10: transform=212.480 us/pass, extra copied read=322.502 us/pass
+    M=8.294 s; recurring weak/versioned proxy=4.036 s, upcast=4.460 s, copy=4.680 s
+    upcast/copy k*=no finite crossing; weak/versioned proxy/copy k*=no finite crossing
+  E=5000, versions=3: transform=298.418 us/pass, extra copied read=593.457 us/pass
+    M=70.998 s; recurring weak/versioned proxy=25.860 s, upcast=26.458 s, copy=27.048 s
+    upcast/copy k*=no finite crossing; weak/versioned proxy/copy k*=no finite crossing
+  E=5000, versions=10: transform=2788.169 us/pass, extra copied read=3135.188 us/pass
+    M=82.929 s; recurring weak/versioned proxy=39.614 s, upcast=45.214 s, copy=45.908 s
+    upcast/copy k*=no finite crossing; weak/versioned proxy/copy k*=no finite crossing
+
+Limitations: copied reads above/below three additions, native mixed history, projection read penalties and bulk payload-size effects lack direct calibration. These are exploratory extrapolations for sensitivity analysis; original v2 decisions remain fixed.

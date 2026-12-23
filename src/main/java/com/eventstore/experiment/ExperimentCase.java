@@ -8,7 +8,7 @@ record ExperimentCase(
         String suite, Strategy strategy, int events, int versions, Change change,
         int snapshotInterval, int window, Distribution distribution, double accessesPerAccount) {
     enum Strategy { WEAK_SCHEMA, VERSIONED_EVENTS, UPCASTING, LAZY_TRANSFORMATION, COPY_AND_TRANSFORM }
-    enum Change { ATTRIBUTES, T1, T3, T4 }
+    enum Change { ATTRIBUTES, T1, T3, T4, RENAME }
     enum Distribution { FULL, UNIFORM, ZIPF }
 
     String id() {
@@ -85,6 +85,19 @@ record ExperimentCase(
             }
         }
         return List.copyOf(cases);
+    }
+
+    static List<ExperimentCase> posthocMatrix(String suite) {
+        return switch (suite) {
+            case "h2" -> List.of(
+                    full("h2", Strategy.UPCASTING, 100, 10, Change.RENAME, 0, 0),
+                    full("h2", Strategy.COPY_AND_TRANSFORM, 100, 10, Change.RENAME, 0, 0));
+            case "rq1", "h3" -> matrix().stream().filter(test -> test.suite().equals(suite)).toList();
+            case "h4" -> matrix().stream().filter(test -> test.suite().equals(suite))
+                    .sorted(java.util.Comparator.comparing(test -> test.strategy() == Strategy.COPY_AND_TRANSFORM ? 0 : 1))
+                    .toList();
+            default -> throw new IllegalArgumentException("Post-hoc experiments are available for h2, h3, h4 and rq1");
+        };
     }
 
     private static ExperimentCase full(String suite, Strategy strategy, int events, int versions,

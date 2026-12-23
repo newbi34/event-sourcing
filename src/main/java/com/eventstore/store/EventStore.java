@@ -197,11 +197,30 @@ public final class EventStore implements AutoCloseable {
     public List<StoredEvent> readStreamLazily(
             UUID aggregateId, long afterSequenceNumber, String migrationId, int version,
             EventStreamUpcaster upcaster) throws SQLException {
-        validateRead(aggregateId, afterSequenceNumber);
         Objects.requireNonNull(migrationId, "migrationId");
-        Objects.requireNonNull(upcaster, "upcaster");
-        if (migrationId.isBlank() || version < 1) {
+        if (migrationId.isBlank()) {
             throw new IllegalArgumentException("Lazy transformation requires a migration ID and a positive version");
+        }
+        return readStreamLazilyWithId(aggregateId, afterSequenceNumber, migrationId, version, upcaster);
+    }
+
+    /** Uses a numeric migration ID in schemas with INTEGER migration_id columns. */
+    public List<StoredEvent> readStreamLazily(
+            UUID aggregateId, long afterSequenceNumber, int migrationId, int version,
+            EventStreamUpcaster upcaster) throws SQLException {
+        if (migrationId < 1) {
+            throw new IllegalArgumentException("Migration ID must be positive");
+        }
+        return readStreamLazilyWithId(aggregateId, afterSequenceNumber, migrationId, version, upcaster);
+    }
+
+    private List<StoredEvent> readStreamLazilyWithId(
+            UUID aggregateId, long afterSequenceNumber, Object migrationId, int version,
+            EventStreamUpcaster upcaster) throws SQLException {
+        validateRead(aggregateId, afterSequenceNumber);
+        Objects.requireNonNull(upcaster, "upcaster");
+        if (version < 1) {
+            throw new IllegalArgumentException("Lazy transformation requires a positive version");
         }
 
         try (Connection connection = dataSource.getConnection()) {
@@ -236,7 +255,7 @@ public final class EventStore implements AutoCloseable {
     }
 
     private Optional<List<StoredEvent>> readCurrentLazyStream(
-            Connection connection, UUID aggregateId, long afterSequenceNumber, String migrationId,
+            Connection connection, UUID aggregateId, long afterSequenceNumber, Object migrationId,
             int version) throws SQLException {
         // A left join keeps a valid cache hit visible even when the requested tail is empty.
         String sql = """
@@ -253,7 +272,7 @@ public final class EventStore implements AutoCloseable {
                 """;
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setLong(1, afterSequenceNumber);
-            statement.setString(2, migrationId);
+            statement.setObject(2, migrationId);
             statement.setObject(3, aggregateId);
             statement.setInt(4, version);
             try (ResultSet rows = statement.executeQuery()) {
@@ -273,12 +292,12 @@ public final class EventStore implements AutoCloseable {
     }
 
     private static boolean hasCurrentTransformation(
-            Connection connection, UUID aggregateId, String migrationId, int version,
+            Connection connection, UUID aggregateId, Object migrationId, int version,
             long sourceSequence) throws SQLException {
         String sql = "SELECT 1 FROM lazy_transform_evidence "
                 + "WHERE migration_id = ? AND aggregate_id = ? AND version = ? AND source_sequence_number = ?";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, migrationId);
+            statement.setObject(1, migrationId);
             statement.setObject(2, aggregateId);
             statement.setInt(3, version);
             statement.setLong(4, sourceSequence);
@@ -289,12 +308,12 @@ public final class EventStore implements AutoCloseable {
     }
 
     private List<StoredEvent> readLazyStream(
-            Connection connection, UUID aggregateId, String migrationId, long afterSequenceNumber)
+            Connection connection, UUID aggregateId, Object migrationId, long afterSequenceNumber)
             throws SQLException {
         String sql = "SELECT " + SELECT_COLUMNS + " FROM lazy_transformed_events "
                 + "WHERE migration_id = ? AND aggregate_id = ? AND sequence_number > ? ORDER BY sequence_number";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, migrationId);
+            statement.setObject(1, migrationId);
             statement.setObject(2, aggregateId);
             statement.setLong(3, afterSequenceNumber);
             return readEvents(statement);
@@ -302,7 +321,7 @@ public final class EventStore implements AutoCloseable {
     }
 
     private void cacheTransformation(
-            Connection connection, UUID aggregateId, String migrationId, int version,
+            Connection connection, UUID aggregateId, Object migrationId, int version,
             long sourceSequence, List<StoredEvent> events) throws SQLException {
         String deleteSql = "DELETE FROM lazy_transformed_events WHERE migration_id = ? AND aggregate_id = ?";
         String insertSql = """
@@ -319,14 +338,14 @@ public final class EventStore implements AutoCloseable {
         try (PreparedStatement delete = connection.prepareStatement(deleteSql);
              PreparedStatement insert = connection.prepareStatement(insertSql);
              PreparedStatement evidence = connection.prepareStatement(evidenceSql)) {
-            delete.setString(1, migrationId);
+            delete.setObject(1, migrationId);
             delete.setObject(2, aggregateId);
             delete.executeUpdate();
-            insert.setString(8, migrationId);
+            insert.setObject(8, migrationId);
             if (batchStoredEvents(insert, events, 0) > 0) {
                 insert.executeBatch();
             }
-            evidence.setString(1, migrationId);
+            evidence.setObject(1, migrationId);
             evidence.setObject(2, aggregateId);
             evidence.setInt(3, version);
             evidence.setLong(4, sourceSequence);

@@ -413,14 +413,168 @@ def print_gc_metrics(results: list[dict[str, Any]]) -> None:
         print(f"  {events:>6,}  {depth:>5}  {allocated:>18,.0f}  {count:>11.0f}  {time:>8.0f}")
 
 
+def quadratic_upcast_fits(rows):
+    """Fit the extra time per event as a*d + b*d^2, constrained to zero at depth zero."""
+    groups = {}
+    for params, score in rows:
+        groups.setdefault(int(params["eventsPerStream"]), {})[int(params["chainDepth"])] = score
+    fits = {}
+    for events, scores in sorted(groups.items()):
+        points = [(d, (score - scores[0]) / events) for d, score in sorted(scores.items())]
+        s2 = sum(d**2 for d, _ in points)
+        s3 = sum(d**3 for d, _ in points)
+        s4 = sum(d**4 for d, _ in points)
+        sy1 = sum(d * y for d, y in points)
+        sy2 = sum(d**2 * y for d, y in points)
+        determinant = s2 * s4 - s3**2
+        a = (sy1 * s4 - sy2 * s3) / determinant
+        b = (s2 * sy2 - s3 * sy1) / determinant
+        fits[events] = (a, b)
+    return fits
+
+
+def version_counts(events: int, versions: int, count: int) -> list[int]:
+    """Count native event versions in the fixed H7 mixed-history fixture."""
+    counts = [0] * versions
+    whole_groups, extra_streams = divmod(count, versions)
+    for first in range(1, versions + 1):
+        streams = whole_groups + (first <= extra_streams)
+        width = versions - first + 1
+        for offset in range(width):
+            start = (offset * events + width - 1) // width
+            end = ((offset + 1) * events + width - 1) // width
+            counts[first + offset - 1] += streams * (end - start)
+    return counts
+
+
+def print_posthoc_model(upcast_results, upcast_path, components, component_path, projection_path, projections,
+                        db_read_fit, batch_fit):
+    print("POST-HOC ANALYSIS - original hypothesis decisions use cost-model-v2.txt")
+    for label, path in (("Upcasting JMH", upcast_path), ("Component JMH", component_path),
+                        ("Projection JMH", projection_path)):
+        if path is not None:
+            print(f"  {label}: {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}")
+    print("  All fit times are ns; displayed workload totals are seconds.")
+    rows = parameter_rows(upcast_results, "upcastEvents", upcast_path)
+    fits = quadratic_upcast_fits(rows)
+    print("\nH1: quadratic extra time per event a*d + b*d^2 (subtract depth-zero score)")
+    for events, (a, b) in fits.items():
+        print(f"  E={events:>5}: a={a:.3f}, b={b:.3f} ns")
+
+    def transform(events, depth):
+        a, b = fits[events]
+        return events * (a * depth + b * depth**2)
+
+    def score(method, events):
+        return by_events(parameter_rows(components, method, component_path), events, method)
+
+    def bulk_migration(count, events, premium):
+        total = count * events
+        return db_read_fit[0] + db_read_fit[1] * total + count * premium + batch_fit[0] + batch_fit[1] * total
+
+    # Compact JSON field lengths (including punctuation and null). Only depth 3
+    # has a measured copied read/replay; extrapolation assumes proportional cost.
+    attributes = ("sourceSystem", "channel", "correlationId", "causationId", "actorId",
+                  "requestId", "tenantId", "traceId", "externalReference")
+    field_bytes = [sum(len(name) + 8 for name in attributes[:depth]) for depth in range(10)]
+
+    def read_costs(events):
+        original = score("readAndReplayFromPostgres", events)
+        copied = score("copiedReadAndReplay", events)
+        return original, copied - original
+
+    print("\nH2: M / (transform premium - extra copied read/replay cost)")
+    print("  Depth 3 read difference is measured; other depths scale by added JSON bytes.")
+    print("  Bulk migration still extrapolates the original read/write fits.")
+    original, delta3 = read_costs(100)
+    print(f"  Original read/replay={original / 1000:.3f} us; depth-3 copy={(original + delta3) / 1000:.3f} us")
+    for depth in (3, 9):
+        premium = transform(100, depth)
+        read_delta = delta3 * field_bytes[depth] / field_bytes[3]
+        migration = bulk_migration(H2_H3_AGGREGATE_COUNT, 100, premium)
+        print(f"  depth={depth}: M={seconds(migration)} s, transform={premium / 1000:.3f} us/aggregate,"
+              f" extra read={read_delta / 1000:.3f} us/aggregate;"
+              f" k*={replay_crossing(migration, H2_H3_AGGREGATE_COUNT * (premium - read_delta))}")
+
+    print("\nH3: separate recurring read/replay measurements for all three strategies")
+    premium = transform(100, 3)
+    migration = bulk_migration(H2_H3_AGGREGATE_COUNT, 100, premium)
+    lazy_first = score(H3_LAZY_FIRST, 100)
+    lazy_repeat = score(H3_LAZY_CACHED, 100)
+    copied_repeat = original + delta3
+    print_h3_forecast(H2_H3_AGGREGATE_COUNT, 100, premium, original, migration,
+                      copied_repeat, lazy_first, lazy_repeat)
+    # Solve the uniform crossing with separate recurring read costs.
+    def uniform_difference(ratio):
+        return (ratio * (lazy_repeat - copied_repeat)
+                - math.expm1(-ratio) * (lazy_first - lazy_repeat) - migration / H2_H3_AGGREGATE_COUNT)
+
+    if lazy_repeat >= copied_repeat and lazy_first > lazy_repeat:
+        low, high = 0.0, 100.0
+        if uniform_difference(high) > 0:
+            for _ in range(60):
+                middle = (low + high) / 2
+                if uniform_difference(middle) < 0:
+                    low = middle
+                else:
+                    high = middle
+            print(f"  Uniform crossing with separate recurring read costs: R*={(low + high) / 2:.4f}")
+    print("  Lazy JMH used a short text ID; the original H3 used full case names.")
+
+    print("\nH7: mixed native versions, separate source/copied read costs and projection passes")
+    print("  Transform cost for native revision v is p(target-1) - p(v-1).")
+    print("  Read penalties scale with the mean number of added JSON bytes.")
+    print("  The measured replay-read difference is also a proxy for the projection read penalty.")
+    for events in (500, 5_000):
+        base, delta3 = read_costs(events)
+        projection_read = db_read_fit[0] + db_read_fit[1] * events
+        for versions in (3, 10):
+            baseline_projection = projections.get((events, 1))
+            migrated_projection = projections.get((events, versions))
+            if baseline_projection is None or migrated_projection is None:
+                print(f"  E={events}, versions={versions}: awaiting projection measurements")
+                continue
+            counts = version_counts(events, versions, H7_AGGREGATE_COUNT)
+            total = events * H7_AGGREGATE_COUNT
+            native_bytes = sum(count * field_bytes[v] for v, count in enumerate(counts)) / total
+            native_delta = delta3 * native_bytes / field_bytes[3]
+            copy_delta = delta3 * field_bytes[versions - 1] / field_bytes[3]
+            transform_cost = sum(count * (transform(events, versions - 1) - transform(events, v))
+                                 for v, count in enumerate(counts)) / total
+            projection_copy = projection_read + copy_delta + migrated_projection
+            migration = bulk_migration(H7_AGGREGATE_COUNT, events, transform_cost) / H7_AGGREGATE_COUNT
+            migration += projection_copy
+            weak_cycle = base + projection_read + 2 * native_delta + baseline_projection
+            copy_cycle = base + copy_delta + projection_copy
+            upcast_cycle = base + projection_read + 2 * (native_delta + transform_cost) + migrated_projection
+            print(f"  E={events}, versions={versions}: transform={transform_cost / 1000:.3f} us/pass,"
+                  f" extra copied read={(copy_delta - native_delta) / 1000:.3f} us/pass")
+            print(f"    M={seconds(migration * H7_AGGREGATE_COUNT)} s; recurring weak/versioned proxy="
+                  f"{seconds(weak_cycle * H7_AGGREGATE_COUNT)} s, upcast={seconds(upcast_cycle * H7_AGGREGATE_COUNT)} s,"
+                  f" copy={seconds(copy_cycle * H7_AGGREGATE_COUNT)} s")
+            print(f"    upcast/copy k*={replay_crossing(migration, upcast_cycle - copy_cycle)};"
+                  f" weak/versioned proxy/copy k*={replay_crossing(migration, weak_cycle - copy_cycle)}")
+    print("\nLimitations: copied reads above/below three additions, native mixed history,"
+          " projection read penalties and bulk payload-size effects lack direct calibration."
+          " These are exploratory extrapolations for sensitivity analysis; original v2 decisions remain fixed.")
+
+
 def generate_report(
     upcast_source: Path | None, residual_plot: Path | None, projection_source: Path | None = None,
-    development: bool = False,
+    development: bool = False, posthoc: bool = False,
 ) -> None:
-    pilot_directory = PILOT_RESULTS if development else REFERENCE_RESULTS / "pilot"
-    component_directory = COMPONENT_RESULTS if development else REFERENCE_RESULTS / "components"
-    pilot_path, pilot = latest_results(pilot_directory, require_complete=not development)
-    component_path, components = latest_results(component_directory, require_complete=not development)
+    if posthoc:
+        # Pin the calibration used in the original v3 result review.
+        pilot_path = REFERENCE_RESULTS / "pilot/20261219T132643Z/jmh-results.json"
+        component_path = REFERENCE_RESULTS / "components/20261219T124659Z/jmh-results.json"
+        projection_source = projection_source or REFERENCE_RESULTS / "projections/20261219T152037Z/jmh-results.json"
+        pilot = json.loads(pilot_path.read_text(encoding="utf-8-sig"))
+        components = json.loads(component_path.read_text(encoding="utf-8-sig"))
+    else:
+        pilot_directory = PILOT_RESULTS if development else REFERENCE_RESULTS / "pilot"
+        component_directory = COMPONENT_RESULTS if development else REFERENCE_RESULTS / "components"
+        pilot_path, pilot = latest_results(pilot_directory, require_complete=not development)
+        component_path, components = latest_results(component_directory, require_complete=not development)
 
     deserialize_rows = parameter_rows(pilot, "deserializePayloads", pilot_path)
     reconstruct_rows = parameter_rows(pilot, "reconstructSample", pilot_path)
@@ -467,6 +621,10 @@ def generate_report(
     batch_fit = get_linear_model(
         batch_rows, benchmark_suffix="appendStreamWithJdbcBatch"
     )
+    if posthoc:
+        print_posthoc_model(upcast_results, upcast_path, components, component_path, projection_path,
+                            projections, db_read_fit, batch_fit)
+        return
     lengths = list(upcast_fits)
 
     def rate(length: int) -> float:
@@ -697,9 +855,13 @@ def main() -> None:
     parser.add_argument("--projection-results", type=Path, help="override H7 projection JMH JSON")
     parser.add_argument("--development-results", action="store_true",
                         help="read historical development result directories for exploratory analysis")
+    parser.add_argument("--posthoc", action="store_true",
+                        help="fit quadratic upcasting and account for different recurring read costs")
     arguments = parser.parse_args()
     if arguments.upcast_only and arguments.upcast_results is None:
         parser.error("--upcast-only requires --upcast-results")
+    if arguments.posthoc and (arguments.upcast_only or arguments.development_results):
+        parser.error("--posthoc uses the full reference calibration")
 
     output_path = arguments.output
     report_buffer = io.StringIO()
@@ -716,12 +878,12 @@ def main() -> None:
         else:
             try:
                 generate_report(arguments.upcast_results, arguments.residual_plot,
-                                arguments.projection_results, arguments.development_results)
+                                arguments.projection_results, arguments.development_results, arguments.posthoc)
             except (OSError, ValueError) as error:
                 parser.exit(1, f"{error}\n")
             output_path = output_path or (
                 ROOT / "results" / "development-cost-model.txt" if arguments.development_results
-                else REFERENCE_RESULTS / "cost-model.txt"
+                else REFERENCE_RESULTS / ("cost-model-posthoc.txt" if arguments.posthoc else "cost-model.txt")
             )
     report = report_buffer.getvalue()
 

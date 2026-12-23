@@ -5,6 +5,8 @@ import com.eventstore.generator.EventGenerator;
 import com.eventstore.store.IsolatedEventStore;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,12 +18,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnabledIfEnvironmentVariable(named = "EVENTSTORE_TEST_POSTGRES", matches = "true")
 class ExperimentTrialTest {
-    @Test
-    void checksUnaccessedAggregateWithoutCreatingExtraLazyCacheEntries() throws Exception {
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void checksUnaccessedAggregateWithoutCreatingExtraLazyCacheEntries(boolean posthoc) throws Exception {
         ExperimentCase test = new ExperimentCase("h3", ExperimentCase.Strategy.LAZY_TRANSFORMATION,
                 100, 4, ExperimentCase.Change.ATTRIBUTES, 0, 0, ExperimentCase.Distribution.UNIFORM, 0.1);
         IsolatedEventStore.run(DatabaseConfig.load(), (store, sql) -> {
-            var trial = new ExperimentTrial(test, new ExperimentRunner.Settings(true, 0, 1, 1), store, sql);
+            var trial = new ExperimentTrial(test, new ExperimentRunner.Settings(true, 0, 1, 1, posthoc), store, sql);
             var metrics = new HashMap<String, Long>();
             trial.run(metrics);
             assertEquals(1L, metrics.get("cached_aggregates"));
@@ -29,6 +32,13 @@ class ExperimentTrialTest {
             try (var rows = sql.executeQuery("SELECT count(*) FROM lazy_transform_evidence")) {
                 assertTrue(rows.next());
                 assertEquals(1L, rows.getLong(1));
+            }
+            if (posthoc) {
+                try (var rows = sql.executeQuery("SELECT migration_id, pg_typeof(migration_id)::text FROM lazy_transform_evidence")) {
+                    assertTrue(rows.next());
+                    assertEquals(1, rows.getInt(1));
+                    assertEquals("integer", rows.getString(2));
+                }
             }
 
             assertEquals(3, sql.executeUpdate("""
@@ -42,6 +52,21 @@ class ExperimentTrialTest {
             assertTrue(failure.getMessage().contains("Final account state or projection differs"));
             assertTrue(rejectedMetrics.containsKey("verification_ns"));
         });
+    }
+
+    @Test
+    void renameControlPreservesStoredJsonbSize() throws Exception {
+        for (ExperimentCase test : ExperimentCase.posthocMatrix("h2")) {
+            IsolatedEventStore.run(DatabaseConfig.load(), (store, sql) -> {
+                var trial = new ExperimentTrial(test, new ExperimentRunner.Settings(true, 0, 1, 2, true), store, sql);
+                var metrics = new HashMap<String, Long>();
+                trial.run(metrics);
+                if (test.strategy() == ExperimentCase.Strategy.COPY_AND_TRANSFORM) {
+                    assertEquals(metrics.get("source_payload_bytes"), metrics.get("copied_payload_bytes"));
+                }
+                assertEquals(400L, metrics.get("cycle_2_events_replayed"));
+            });
+        }
     }
 
     @Test

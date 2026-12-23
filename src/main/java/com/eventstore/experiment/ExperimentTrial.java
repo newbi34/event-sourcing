@@ -34,6 +34,7 @@ import static com.eventstore.generator.EventGenerator.DEFAULT_SEED;
 
 final class ExperimentTrial {
     private static final List<String> OPTIONAL_ATTRIBUTES = OptionalAttributeUpcasting.attributes();
+    private static final int POSTHOC_MIGRATION_ID = 1;
     private final ExperimentCase test;
     private final ExperimentRunner.Settings settings;
     private final EventStore store;
@@ -45,6 +46,7 @@ final class ExperimentTrial {
     private final long sourceEvents;
     private final int[] accesses;
     private final AccountEventSchema schema;
+    private final boolean integerMigrationId;
 
     ExperimentTrial(ExperimentCase test, ExperimentRunner.Settings settings, EventStore store, Statement sql)
             throws SQLException {
@@ -52,6 +54,10 @@ final class ExperimentTrial {
         this.settings = settings;
         this.store = store;
         tables = new ExperimentTables(sql);
+        integerMigrationId = settings.posthoc() && (test.suite().equals("h3") || test.suite().equals("rq1"));
+        if (integerMigrationId) {
+            tables.useIntegerMigrationIds();
+        }
         schema = switch (test.strategy()) {
             case WEAK_SCHEMA -> AccountEventSchema.WEAK_SCHEMA;
             case VERSIONED_EVENTS -> AccountEventSchema.ADDITIVE_VERSIONED_EVENTS;
@@ -92,6 +98,15 @@ final class ExperimentTrial {
     private GeneratedAggregate recordFixture(GeneratedAggregate aggregate) {
         int firstVersion = 1 + accounts.size() % test.versions();
         accounts.add(aggregate.aggregateId());
+        if (test.change() == ExperimentCase.Change.RENAME) {
+            List<NewEvent> events = new ArrayList<>(aggregate.events().size());
+            for (NewEvent event : aggregate.events()) {
+                ObjectNode data = event.data().deepCopy();
+                data.putNull(EqualLengthRenaming.field(1));
+                events.add(new NewEvent(event.eventType(), event.version(), data));
+            }
+            return new GeneratedAggregate(aggregate.aggregateId(), events);
+        }
         if (!test.writesNativeVersions()) {
             return aggregate;
         }
@@ -143,6 +158,8 @@ final class ExperimentTrial {
         return Map.ofEntries(
                 Map.entry("case", test.id()), Map.entry("suite", test.suite()),
                 Map.entry("strategy", test.strategy()), Map.entry("versions", test.versions()),
+                Map.entry("analysisPhase", settings.posthoc() ? "posthoc" : "primary"),
+                Map.entry("migrationIdType", integerMigrationId ? "integer" : "text"),
                 Map.entry("repetition", repetition), Map.entry("warmup", warmup),
                 Map.entry("aggregates", accounts.size()), Map.entry("nominalEventsPerStream", test.events()),
                 Map.entry("effectiveEventsPerStream", effectiveLength), Map.entry("sourceEvents", sourceEvents),
@@ -216,6 +233,9 @@ final class ExperimentTrial {
         metrics.put("accessed_aggregates", (long) reconstructed.size());
         metrics.put("accessed_aggregates_basis_points", 10_000L * reconstructed.size() / accounts.size());
         metrics.put("storage_after_bytes", tables.relationBytes());
+        if (integerMigrationId || test.change() == ExperimentCase.Change.RENAME) {
+            tables.recordStorageBreakdown(metrics, test.change() == ExperimentCase.Change.RENAME);
+        }
         metrics.put("heap_pool_peak_sum_bytes",
                 heapPools.stream().mapToLong(pool -> pool.getPeakUsage().getUsed()).sum());
         if (test.strategy() == LAZY_TRANSFORMATION) {
@@ -254,9 +274,14 @@ final class ExperimentTrial {
             case WEAK_SCHEMA, VERSIONED_EVENTS -> store::readStream;
             case UPCASTING -> (id, offset) -> transformation.upcast(store.readStream(id, offset));
             case COPY_AND_TRANSFORM -> (id, offset) -> store.readCopiedStream("copied_events", id, offset);
-            case LAZY_TRANSFORMATION -> (id, offset) -> store.readStreamLazily(
-                    id, offset, test.id(), test.versions(), transformation);
+            case LAZY_TRANSFORMATION -> (id, offset) -> readLazy(id, offset, transformation);
         };
+    }
+
+    private List<StoredEvent> readLazy(UUID id, long offset, EventStreamUpcaster transformation) throws SQLException {
+        return integerMigrationId
+                ? store.readStreamLazily(id, offset, POSTHOC_MIGRATION_ID, test.versions(), transformation)
+                : store.readStreamLazily(id, offset, test.id(), test.versions(), transformation);
     }
 
     private Map<UUID, BankAccountState> reconstruct(
@@ -320,14 +345,16 @@ final class ExperimentTrial {
         for (UUID id : accounts) {
             boolean cached = test.strategy() == LAZY_TRANSFORMATION && reconstructed.containsKey(id);
             boolean storedResult = test.strategy() == COPY_AND_TRANSFORM || cached;
-            List<StoredEvent> source = !storedResult || checkLineage ? store.readStream(id, 0) : List.of();
+            boolean checkRenames = test.change() == ExperimentCase.Change.RENAME;
+            List<StoredEvent> source = !storedResult || checkLineage || checkRenames
+                    ? store.readStream(id, 0) : List.of();
             List<StoredEvent> result = switch (test.strategy()) {
                 case WEAK_SCHEMA, VERSIONED_EVENTS -> source;
                 case UPCASTING -> upcaster.upcast(source);
                 case COPY_AND_TRANSFORM -> reader.read(id, 0);
                 // Verify accessed streams from the cache and untouched streams in memory.
                 case LAZY_TRANSFORMATION -> cached
-                        ? store.readStreamLazily(id, 0, test.id(), test.versions(), stream -> {
+                        ? readLazy(id, 0, stream -> {
                             throw new IllegalStateException("Missing current lazy transformation for " + id);
                         })
                         : upcaster.upcast(source);
@@ -338,6 +365,25 @@ final class ExperimentTrial {
             }
             if (checkLineage) {
                 verifyLineage(source, result);
+            }
+            if (checkRenames) {
+                verifyRenames(source, result);
+            }
+        }
+    }
+
+    private void verifyRenames(List<StoredEvent> source, List<StoredEvent> result) {
+        if (source.size() != result.size()) {
+            throw new IllegalStateException("Rename control changed the number of events");
+        }
+        for (int i = 0; i < source.size(); i++) {
+            StoredEvent event = source.get(i);
+            ObjectNode data = ((ObjectNode) event.data()).deepCopy();
+            data.set(EqualLengthRenaming.field(test.versions()), data.remove(EqualLengthRenaming.field(1)));
+            StoredEvent expected = new StoredEvent(event.eventId(), event.aggregateId(), event.sequenceNumber(),
+                    event.eventType(), test.versions(), event.timestamp(), data);
+            if (!expected.equals(result.get(i))) {
+                throw new IllegalStateException("Rename control changed event contents or identity: " + event.eventId());
             }
         }
     }
@@ -420,6 +466,7 @@ final class ExperimentTrial {
 
         private Transformation(ExperimentCase test) {
             delegate = switch (test.change()) {
+                case RENAME -> EqualLengthRenaming.toVersion(test.versions());
                 case T3 -> new AccountEventUpcaster(AccountEventUpcaster.Transformation.T3_SPLIT_CONTACT_DETAILS);
                 case T4 -> new AccountEventUpcaster(AccountEventUpcaster.Transformation.T4_MERGE_HOLDER_NAME,
                         test.window(), count -> peak = Math.max(peak, count));

@@ -44,6 +44,28 @@ final class ExperimentTables {
                 + "account_projection, customer_projection, experiment_snapshots");
     }
 
+    void useIntegerMigrationIds() throws SQLException {
+        // The runner creates a fresh isolated schema for every case.
+        sql.execute("ALTER TABLE lazy_transformed_events ALTER COLUMN migration_id TYPE INTEGER USING migration_id::integer");
+        sql.execute("ALTER TABLE lazy_transform_evidence ALTER COLUMN migration_id TYPE INTEGER USING migration_id::integer");
+    }
+
+    void recordStorageBreakdown(Map<String, Long> metrics, boolean comparePayloads) throws SQLException {
+        for (String table : List.of("events", "copied_events", "lazy_transformed_events", "lazy_transform_evidence")) {
+            metrics.put(table + "_bytes", scalar("SELECT pg_total_relation_size('" + table + "')"));
+        }
+        if (comparePayloads) {
+            metrics.put("source_payload_bytes", scalar("SELECT sum(pg_column_size(data)) FROM events"));
+            if (metrics.get("copied_events") != null) {
+                long bytes = scalar("SELECT sum(pg_column_size(data)) FROM copied_events");
+                metrics.put("copied_payload_bytes", bytes);
+                if (bytes != metrics.get("source_payload_bytes")) {
+                    throw new IllegalStateException("Rename control changed total JSONB payload size");
+                }
+            }
+        }
+    }
+
     long scalar(String query) throws SQLException {
         try (var rows = sql.executeQuery(query)) {
             rows.next();

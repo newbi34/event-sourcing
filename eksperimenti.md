@@ -189,6 +189,12 @@ Ta faktor se uporablja pri primerjavi weak schema in versioned events.
 | G2 | 4 |
 | G3 | 10 |
 
+**Odstopanje pri izvedbi H6 in H7.** V dejanski matriki zagonov je srednji nivo
+G2 enak 3. Pri H6 so bile uporabljene verzije 1, 3 in 10, pri H7 pa 3 in 10.
+Prvotni načrt je navajal 4 verzije. Meritev zato ne ponavljamo. Pri interpretaciji
+navedemo dejansko uporabljene nivoje. Tri verzije še vedno izpolnjujejo pogoj
+zgodnje faze H7 (do 4 verzije).
+
 Pri versioned events bo vsaka verzija zahtevala ustrezen handler. Pri weak schema bo preverjena združljivost med različnimi oblikami dogodkov.
 
 ---
@@ -649,3 +655,29 @@ Ocene trajanja so načrtovalske, ne izmerjene vrednosti. Predpostavljajo efektiv
 | H7 | Vzorec 1.000 agregatov s fiksnim semenom; 2 števili verzij (3, 10) × 2 dolžini tokov (500, 5.000 dogodkov na agregat) × 4 strategije (weak schema, versioning, upcasting, copy-and-transform); samo dodajanje atributov | 16 | 10 | 160 | 7 |
 
 **Skupna ocenjena poraba časa: 65 ur.** To ustreza povprečno približno 9,3 ure na dan v obdobju 14.–20. 12. in je izvedljivo ob predpripravljeni implementaciji ter nočnih oziroma neprekinjenih zagonih.
+
+## 13. Naknadna analiza in dodatne meritve
+
+Odločitve o prvotnih hipotezah temeljijo na napovedih v `results/reference/cost-model-v2.txt`
+in prvotnih referenčnih meritvah. Po analizi teh meritev je pripravljen naknadni
+model s kvadratno zvezo med globino verige in dodatnim časom transformacije ter
+ločeno ceno branja izvirnih, pretvorjenih in leno shranjenih dogodkov. Za upcasting
+in copy-and-transform se točka preloma oceni kot
+k* = M / (T_transform − ΔT_branje), če je imenovalec pozitiven.
+
+Za H4 se poroča absolutna razlika časa rekonstrukcije na agregat s 95-% intervalom
+zaupanja. F ostane merilo prvotne hipoteze. Če interval imenovalca vsebuje nič,
+ocena faktorja ni zanesljivo določena.
+
+Dodatni zagoni na isti referenčni VM preverijo razlage iz prvotnih meritev.
+Vsaka konfiguracija ima tri ogrevalne in deset merjenih ponovitev.
+
+| Naknadni eksperiment | Sprememba glede na prvotni zagon |
+|---|---|
+| H2 | 9 zaporednih preimenovanj neobveznega atributa z enako dolgimi imeni (`rename0` do `rename9`). Izvorni dogodek vsebuje en tak atribut. Obe strategiji uporabita isto verigo, 10.000 agregatov s 100 dogodki in 50 ciklov popolne rekonstrukcije. Preveri se velikost JSONB pred in po migraciji. |
+| H3 in RQ1 | V izoliranih tabelah za lazy transformation se uporabi celoštevilski `migration_id` (vrednost 1). Porazdelitve dostopa, seme, verzije in konfiguracije ostanejo enake prvotnim meritvam. |
+| H4 | Vseh 16 prvotnih konfiguracij se izvede v isti JVM, najprej blok copy-and-transform, nato upcasting. Preveri se vpliv vrstnega reda. |
+
+Naknadne meritve se označijo z `--posthoc` in shranijo pod
+`results/reference/posthoc/experiment/`. Ocenjeni dodatni čas na VM je približno
+20 ur. Izidi prvotnih hipotez ostanejo vezani na prvotni zagon in model v2.

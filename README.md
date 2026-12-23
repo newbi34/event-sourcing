@@ -483,6 +483,70 @@ transient disk peaks, PostgreSQL process memory, and allocation attribution.
 The runner reports timings and counts for analysis. Handler counts, LOC, and
 hypothesis decisions remain part of the analysis.
 
+### Reference experiment results
+
+The following directories under `results/reference/experiment/` contain the
+reference runs for RQ1 and hypotheses H1–H7. Every full run has three warmups
+and ten valid measured repetitions per configuration.
+
+| Experiment | Results directory | Measured trials | Status |
+|---|---|---:|---|
+| RQ1 – baseline strategy comparison | [20261219T162616Z](results/reference/experiment/20261219T162616Z/) | 50 | Reference |
+| H1 – upcasting cost | [20261219T175229Z](results/reference/experiment/20261219T175229Z/) | 150 | Reference |
+| H2 – copy-and-transform break-even | [20261219T202536Z](results/reference/experiment/20261219T202536Z/) | 40 | Reference (50 replay cycles) |
+| H3 – access distribution and lazy transformation | [20261219T234127Z](results/reference/experiment/20261219T234127Z/) | 330 | Reference |
+| H4 – snapshots | [20261220T085146Z](results/reference/experiment/20261220T085146Z/) | 160 | Reference |
+| H5 – event splitting and merging | [20261220T150230Z](results/reference/experiment/20261220T150230Z/) | 100 | Reference |
+| H6 – weak schema and versioned events | [20261220T160837Z](results/reference/experiment/20261220T160837Z/) | 60 | Reference |
+| H7 – early and late system stages | [20261220T194124Z](results/reference/experiment/20261220T194124Z/) | 160 | Reference (10 replay cycles) |
+| RQ1 and H1–H7 – smoke run | [20261219T124405Z](results/reference/experiment/20261219T124405Z/) | 105 | Pilot (one repetition per configuration) |
+
+Use the full reference runs' `trials.jsonl` files for the hypothesis analysis.
+The smoke run and earlier development runs under `results/experiments/` are
+pilot measurements.
+
+### Post-hoc experiments
+
+The original hypothesis decisions use the forecasts in
+[cost-model-v2.txt](results/reference/cost-model-v2.txt). The additional experiments
+test explanations suggested by the measured results. Run them sequentially on
+the same reference VM with the usual PostgreSQL settings.
+
+```bash
+bash scripts/run-reference-benchmarks.sh experiment h2 --posthoc --cycles 50
+bash scripts/run-reference-benchmarks.sh experiment h3 --posthoc
+bash scripts/run-reference-benchmarks.sh experiment rq1 --posthoc
+bash scripts/run-reference-benchmarks.sh experiment h4 --posthoc
+```
+
+| Follow-up | Change |
+|---|---|
+| H2 | Nine successive equal-length renames of a single optional field present in every source event. Each step copies the payload and advances the version. The runner checks event identity, contents and copied JSONB payload size. |
+| H3 and RQ1 | The isolated lazy cache uses an `INTEGER` migration ID (value 1) in both tables and their indexes. The original cases and access traces are reused. |
+| H4 | The original 16 configurations run with the copy-and-transform block first, followed by upcasting. |
+
+These runs are written to `results/reference/posthoc/experiment/`. Their
+environment metadata records the analysis phase, migration ID type and case
+order. Use `--smoke` with the same commands for a small correctness check.
+The `--posthoc` switch selects these follow-up variants explicitly.
+
+The analysis script recomputes the original trials' recurring costs, break-even
+estimates and 95% bootstrap intervals, absolute H4 differences, H5 gaps and
+H6.4 declaration counts.
+
+```bash
+python3 scripts/analyze-reference-results.py
+python3 scripts/cost-model.py --posthoc
+```
+
+The revised model uses the saved December 19 JMH calibrations, fits a quadratic
+transformation premium and uses separate source, copied and lazy read costs.
+Its exploratory estimates are saved in
+[cost-model-posthoc.txt](results/reference/cost-model-posthoc.txt). Only the
+three-step copied read/replay was calibrated, so the model extrapolates other
+depths using added payload bytes. The measured recurring differences provide
+an additional retrospective check on the model.
+
 ## Cost-model forecasts
 
 Use the standard-library Python script to fit costs to completed reference VM
@@ -538,10 +602,10 @@ Choose another output file with `--output`:
 py .\scripts\cost-model.py --output results\forecasts\cost-model.txt
 ```
 
-These are component-based estimates, not validation of the hypotheses. H2/H3/H4/H7
-end-to-end benchmark suites still require measurements. Snapshot, projection
-storage I/O, and strategy-specific weak-schema/versioned-event costs remain
-unmeasured. The script reports those limitations alongside its forecasts.
+These are component-based estimates. The end-to-end reference results above
+provide the hypothesis measurements. Snapshot, projection storage I/O and
+strategy-specific weak-schema/versioned-event costs are outside the component
+calibration. The script reports those limitations alongside its forecasts.
 `EventStore.copyAndTransform(targetTable, upcaster)` provides the table migration
 path. It reads the source table through one ordered cursor, transforms one aggregate
 at a time, and batches destination inserts across stream boundaries in chunks of

@@ -31,6 +31,7 @@ public final class ExperimentRunner {
         boolean smoke = false;
         boolean list = false;
         boolean profile = false;
+        boolean posthoc = false;
         int cycles = 10;
         Path output = Path.of("results", "experiments",
                 Instant.now().toString().replace(":", "") + "-" + UUID.randomUUID().toString().substring(0, 8));
@@ -39,6 +40,7 @@ public final class ExperimentRunner {
                 case "--smoke" -> smoke = true;
                 case "--list" -> list = true;
                 case "--jfr" -> profile = true;
+                case "--posthoc" -> posthoc = true;
                 case "--cycles" -> {
                     if (++i == args.length) {
                         throw usage();
@@ -54,7 +56,7 @@ public final class ExperimentRunner {
                 default -> throw usage();
             }
         }
-        List<ExperimentCase> cases = ExperimentCase.matrix().stream()
+        List<ExperimentCase> cases = posthoc ? ExperimentCase.posthocMatrix(selection) : ExperimentCase.matrix().stream()
                 .filter(test -> "all".equals(selection) || test.suite().equals(selection) || test.id().equals(selection))
                 .toList();
         if (cases.isEmpty() || cycles < 1) {
@@ -66,7 +68,8 @@ public final class ExperimentRunner {
         }
 
         requireFixedHeap();
-        var settings = new Settings(smoke, smoke ? 0 : 3, smoke ? 1 : 10, smoke ? Math.min(cycles, 2) : cycles);
+        var settings = new Settings(smoke, smoke ? 0 : 3, smoke ? 1 : 10,
+                smoke ? Math.min(cycles, 2) : cycles, posthoc);
         DatabaseConfig config = DatabaseConfig.load();
         Path absoluteOutput = output.toAbsolutePath().normalize();
         Files.createDirectories(absoluteOutput.getParent());
@@ -74,6 +77,9 @@ public final class ExperimentRunner {
         ObjectMapper json = new ObjectMapper();
         var environment = new LinkedHashMap<String, Object>();
         environment.put("mode", smoke ? "smoke" : "experiment");
+        environment.put("analysisPhase", posthoc ? "posthoc" : "primary");
+        environment.put("migrationIdType", posthoc && (selection.equals("h3") || selection.equals("rq1"))
+                ? "integer" : "text");
         environment.put("seed", EventGenerator.DEFAULT_SEED);
         environment.put("startedUtc", Instant.now().toString());
         environment.put("os", System.getProperty("os.name") + " " + System.getProperty("os.version"));
@@ -184,8 +190,12 @@ public final class ExperimentRunner {
     private static IllegalArgumentException usage() {
         return new IllegalArgumentException(
                 "Usage: ExperimentRunner [all|rq1|h1|h2|h3|h4|h5|h6|h7|case-id] "
-                        + "[--list] [--smoke] [--cycles N] [--jfr] [--output path]");
+                        + "[--list] [--smoke] [--cycles N] [--jfr] [--posthoc] [--output path]");
     }
 
-    record Settings(boolean smoke, int warmups, int repetitions, int cycles) {}
+    record Settings(boolean smoke, int warmups, int repetitions, int cycles, boolean posthoc) {
+        Settings(boolean smoke, int warmups, int repetitions, int cycles) {
+            this(smoke, warmups, repetitions, cycles, false);
+        }
+    }
 }
