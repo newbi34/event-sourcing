@@ -505,6 +505,10 @@ Use the full reference runs' `trials.jsonl` files for the hypothesis analysis.
 The smoke run and earlier development runs under `results/experiments/` are
 pilot measurements.
 
+The [H6.4 complexity analysis](results/reference/h6-complexity.md) reports
+version-specific handler counts, lines of code and fitted slopes at 1, 3
+and 10 versions. It also explains how handler reuse affects H7.
+
 ### Post-hoc experiments
 
 The original hypothesis decisions use the forecasts in
@@ -519,11 +523,16 @@ bash scripts/run-reference-benchmarks.sh experiment rq1 --posthoc
 bash scripts/run-reference-benchmarks.sh experiment h4 --posthoc
 ```
 
-| Follow-up | Change |
-|---|---|
-| H2 | Nine successive equal-length renames of a single optional field present in every source event. Each step copies the payload and advances the version. The runner checks event identity, contents and copied JSONB payload size. |
-| H3 and RQ1 | The isolated lazy cache uses an `INTEGER` migration ID (value 1) in both tables and their indexes. The original cases and access traces are reused. |
-| H4 | The original 16 configurations run with the copy-and-transform block first, followed by upcasting. |
+| Follow-up | Results directory | Measured trials | Change |
+|---|---|---:|---|
+| H2 – copy-and-transform break-even | [20261223T154150Z](results/reference/posthoc/experiment/20261223T154150Z/) | 20 | Nine equal-length renames of one optional field per event. The runner checks event identity, contents and copied JSONB payload size. |
+| H3 – access distribution and lazy transformation | [20261223T174646Z](results/reference/posthoc/experiment/20261223T174646Z/) | 330 | Integer migration ID with the original access traces. |
+| RQ1 – baseline strategy comparison | [20261224T110642Z](results/reference/posthoc/experiment/20261224T110642Z/) | 50 | Integer migration ID in the five-strategy comparison. |
+| H4 – snapshots | [20261224T124255Z](results/reference/posthoc/experiment/20261224T124255Z/) | 160 | All 16 configurations run with copy-and-transform first, followed by upcasting. |
+
+H3 and RQ1 use an `INTEGER` migration ID (value 1) in both lazy cache tables
+and their indexes. The [follow-up analysis](results/reference/posthoc/analysis.md)
+compares these runs with the original measurements.
 
 These runs are written to `results/reference/posthoc/experiment/`. Their
 environment metadata records the analysis phase, migration ID type and case
