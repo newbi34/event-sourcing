@@ -1,0 +1,46 @@
+{
+  "mode": "experiment",
+  "analysisPhase": "posthoc",
+  "migrationIdType": "integer",
+  "seed": 12345,
+  "startedUtc": "2026-12-24T11:06:51.920645874Z",
+  "os": "Linux 7.0.0-1021-gcp",
+  "architecture": "amd64",
+  "availableProcessors": 4,
+  "maxJavaHeapBytes": 4294967296,
+  "java": "21.0.13.1+2-1-26.04.1-Ubuntu",
+  "jvm": "OpenJDK 64-Bit Server VM",
+  "jvmArguments": [
+    "-Xms4g",
+    "-Xmx4g"
+  ],
+  "gitCommit": "13ccdd230f74ee24eb6a002201cd58d68fdc970d",
+  "gitDirty": false,
+  "jfr": false,
+  "warmups": 3,
+  "repetitions": 10,
+  "cycles": 10,
+  "cases": [
+    "rq1-weak_schema-e100-v4-attributes-s0-w0-full-r1.0",
+    "rq1-versioned_events-e100-v4-attributes-s0-w0-full-r1.0",
+    "rq1-upcasting-e100-v4-attributes-s0-w0-full-r1.0",
+    "rq1-lazy_transformation-e100-v4-attributes-s0-w0-full-r1.0",
+    "rq1-copy_and_transform-e100-v4-attributes-s0-w0-full-r1.0"
+  ],
+  "postgresql": {
+    "effective_cache_size": "524288 8kB",
+    "server_version": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+    "shared_buffers": "524288 8kB",
+    "synchronous_commit": "on",
+    "work_mem": "4096 kB"
+  },
+  "environment": "reference-linux",
+  "hardware": {
+    "machineType": "n2-standard-4",
+    "zone": "europe-west3-c",
+    "region": "europe-west3",
+    "postgresqlWalDiskType": "pd-ssd",
+    "postgresqlWalProvisionedIops": null,
+    "postgresqlWalProvisionedThroughputMiBps": null
+  }
+}
